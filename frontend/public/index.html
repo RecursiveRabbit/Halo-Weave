@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attention Heatmap - Token Visualization</title>
+    <link rel="stylesheet" href="../src/styles/main.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>Attention Heatmap Visualizer</h1>
+            <div class="status">
+                <span class="status-indicator" id="connectionStatus"></span>
+                <span id="statusText">Disconnected</span>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Chat Interface -->
+            <div class="chat-panel">
+                <div class="chat-messages" id="chatMessages">
+                    <div class="welcome-message">
+                        <h2>Welcome to Attention Heatmap</h2>
+                        <p>Track how language models pay attention to tokens in real-time.</p>
+                        <p>Bright tokens = high attention, faded tokens = low attention</p>
+                    </div>
+                </div>
+
+                <!-- Attention Visualization -->
+                <div class="attention-display" id="attentionDisplay">
+                    <!-- Tokens will be rendered here with attention heatmap -->
+                </div>
+
+                <!-- Input Area -->
+                <div class="input-area">
+                    <textarea
+                        id="userInput"
+                        placeholder="Type your message..."
+                        rows="3"
+                    ></textarea>
+                    <button id="sendButton" class="send-button">
+                        <span>Send</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Settings Panel -->
+            <div class="settings-panel">
+                <h3>System Prompt</h3>
+
+                <div class="setting-group">
+                    <label for="systemPrompt">System Prompt</label>
+                    <textarea
+                        id="systemPrompt"
+                        rows="3"
+                        style="width: 100%; resize: vertical; font-family: inherit; padding: 8px; border: 1px solid var(--border); border-radius: 4px; background: var(--bg-secondary); color: var(--text);"
+                    >You are a helpful AI assistant.</textarea>
+                    <small style="color: var(--text-secondary); font-size: 0.75rem;">Sets the AI's behavior and personality</small>
+                </div>
+
+                <h3>Generation Settings</h3>
+
+                <div class="setting-group">
+                    <label for="modelName">Model</label>
+                    <select id="modelName">
+                        <option value="Qwen/Qwen2.5-14B-Instruct" selected>Qwen2.5-14B-Instruct (Recommended)</option>
+                        <option value="Qwen/Qwen2.5-7B-Instruct">Qwen2.5-7B-Instruct (Faster)</option>
+                        <option value="mistralai/Mistral-7B-Instruct-v0.3">Mistral-7B-Instruct</option>
+                        <option value="meta-llama/Llama-3.2-3B-Instruct">Llama-3.2-3B-Instruct</option>
+                        <option value="gpt2">GPT-2 (Legacy, not for chat)</option>
+                    </select>
+                </div>
+
+                <div class="setting-group">
+                    <label for="maxLength">Max Length: <span id="maxLengthValue">200</span></label>
+                    <input type="range" id="maxLength" min="10" max="512" value="200">
+                </div>
+
+                <div class="setting-group">
+                    <label for="temperature">Temperature: <span id="temperatureValue">0.8</span></label>
+                    <input type="range" id="temperature" min="0.1" max="2.0" step="0.1" value="0.8">
+                </div>
+
+                <div class="setting-group">
+                    <label for="topP">Top-P: <span id="topPValue">0.9</span></label>
+                    <input type="range" id="topP" min="0.1" max="1.0" step="0.05" value="0.9">
+                </div>
+
+                <h3>Attention Settings</h3>
+
+                <div class="setting-group">
+                    <label for="decayMode">Decay Mode</label>
+                    <select id="decayMode">
+                        <option value="additive" selected>Additive (Accumulate)</option>
+                        <option value="none">None (Current Only)</option>
+                        <option value="exponential">Exponential</option>
+                        <option value="linear">Linear</option>
+                        <option value="recency_weighted">Recency Weighted</option>
+                    </select>
+                </div>
+
+                <div class="setting-group">
+                    <label for="decayRate">Decay Rate: <span id="decayRateValue">0.0010</span></label>
+                    <input type="range" id="decayRate" min="0.0001" max="0.01" step="0.0001" value="0.001">
+                    <small style="color: var(--text-secondary); font-size: 0.75rem;">Amount subtracted per step (Additive mode)</small>
+                </div>
+
+                <div class="setting-group">
+                    <label for="aggregationMode">Aggregation</label>
+                    <select id="aggregationMode">
+                        <option value="mean">Mean (All Layers)</option>
+                        <option value="max">Max</option>
+                        <option value="last_layer">Last Layer Only</option>
+                        <option value="weighted_layers">Weighted Layers</option>
+                    </select>
+                </div>
+
+                <div class="setting-group">
+                    <label>
+                        <input type="checkbox" id="normalize" checked>
+                        Normalize Scores
+                    </label>
+                </div>
+
+                <div class="setting-group">
+                    <label for="scalingMode">Gradient Scaling</label>
+                    <select id="scalingMode">
+                        <option value="linear">Linear</option>
+                        <option value="log">Logarithmic (Expand Small)</option>
+                        <option value="power" selected>Power (Expand Range)</option>
+                        <option value="percentile">Percentile Boost</option>
+                    </select>
+                </div>
+
+                <div class="setting-group">
+                    <label for="scalingFactor">Scaling Sensitivity: <span id="scalingFactorValue">2.0</span></label>
+                    <input type="range" id="scalingFactor" min="0.5" max="5.0" step="0.5" value="2.0">
+                </div>
+
+                <div class="setting-group">
+                    <label for="boostMultiplier">Boost Multiplier: <span id="boostMultiplierValue">10.0</span></label>
+                    <input type="range" id="boostMultiplier" min="1" max="100" step="5" value="10">
+                    <small style="color: var(--text-secondary); font-size: 0.75rem;">Higher = More Contrast</small>
+                </div>
+
+                <div class="setting-group">
+                    <label>
+                        <input type="checkbox" id="streamMode" checked>
+                        Real-time Streaming
+                    </label>
+                </div>
+
+                <h3>Replay Controls</h3>
+                <div class="replay-controls" id="replayControls" style="display: none;">
+                    <button id="replayButton" class="control-button">Replay</button>
+                    <button id="pauseButton" class="control-button">Pause</button>
+                    <div class="setting-group">
+                        <label for="replaySpeed">Speed: <span id="replaySpeedValue">1.0x</span></label>
+                        <input type="range" id="replaySpeed" min="0.1" max="3.0" step="0.1" value="1.0">
+                    </div>
+                </div>
+
+                <button id="clearButton" class="clear-button">Clear Chat</button>
+            </div>
+        </div>
+
+        <!-- Legend -->
+        <div class="legend">
+            <h4>Attention Legend</h4>
+            <div class="legend-bar">
+                <span>Low</span>
+                <div class="gradient-bar"></div>
+                <span>High</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script type="module" src="../src/services/api.js"></script>
+    <script type="module" src="../src/components/heatmap.js"></script>
+    <script type="module" src="../src/components/chat.js"></script>
+    <script type="module">
+        // Main initialization
+        import { ChatInterface } from '../src/components/chat.js';
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const chatInterface = new ChatInterface();
+            chatInterface.initialize();
+        });
+    </script>
+</body>
+</html>
