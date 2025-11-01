@@ -212,6 +212,90 @@ Then open `http://localhost:8080/public/index.html`
 - Must output attention tensors (`output_attentions=True`)
 - Should have chat template support (or falls back to simple format)
 
+## CRITICAL: Attention Aggregation Needs Complete Refactor
+
+**Status**: ⚠️ BROKEN - Base generation works, attention visualization is fundamentally wrong
+
+**What Works:**
+- ✅ Token dictionary architecture (no duplication)
+- ✅ ConversationState (single source of truth)
+- ✅ Cross-turn tokenization (no retokenization)
+- ✅ Model generation and streaming
+
+**What's Broken:**
+- ❌ Attention score accumulation across generations
+- ❌ Brightness visualization (tokens drop to ~0.07 immediately)
+- ❌ Decay mechanisms (unclear if working at all)
+- ❌ Normalization (may be hiding actual attention patterns)
+
+**Current Behavior (WRONG):**
+1. New token appears at brightness 1.0 (correct - fail bright)
+2. Previous token immediately drops to ~0.07 (WRONG - should accumulate or decay slowly)
+3. Unclear if attention from turn N+1 adds to attention from turn N
+4. Tokens stay dim once they drop (no recovery even with high attention)
+
+**Root Cause:**
+The entire `AttentionTracker.update_attention()` and aggregation logic needs to be rewritten from scratch. Current implementation:
+- Mixes time-based decay with generation-based decay
+- Unclear what `attention_scores` represents (raw? normalized? aggregated?)
+- Decay modes may not be working correctly
+- Min-max normalization may be compressing all values to near-zero
+
+**Requirements for Refactor:**
+
+1. **Clear Data Flow:**
+   ```
+   Raw Attention Tensor (from model)
+     ↓
+   Aggregate across layers/heads (mean/max/weighted)
+     ↓
+   Update cumulative scores per token
+     ↓
+   Apply decay (if enabled)
+     ↓
+   Normalize for visualization (optional)
+   ```
+
+2. **Generation-by-Generation Accumulation:**
+   - Token at position P gets attention in generation G1: score = A1
+   - Same token gets attention in generation G2: score = A1 + A2 (or A1 * decay + A2)
+   - Brightness should reflect accumulated attention over all generations
+   - Tokens attended to more frequently should stay brighter longer
+
+3. **Fail Bright Principle:**
+   - New tokens: brightness = 1.0 (we don't know their importance yet)
+   - First attention update: brightness = actual_attention (now we know)
+   - Subsequent updates: brightness = accumulated_attention ± decay
+
+4. **Decay Strategies (User Configurable):**
+   - `none`: No decay, show raw accumulated attention
+   - `linear`: Subtract fixed amount per generation
+   - `exponential`: Multiply by decay factor per generation
+   - `additive`: Add new attention, subtract decay (current default)
+   - `recency_weighted`: Recent attention weighted more heavily
+
+5. **Transparency:**
+   - User should be able to see RAW scores (before normalization)
+   - User should be able to see NORMALIZED scores (for visualization)
+   - User should understand what each decay mode does
+   - No hidden transformations or "clever" math
+
+6. **Testing Approach:**
+   - Create simple 3-turn conversation
+   - Token "Hello" at position 0
+   - Log raw attention for "Hello" at each generation step
+   - Verify accumulation/decay matches expected behavior
+   - User should be able to predict brightness from attention values
+
+**Action Items:**
+1. Add logging to show raw attention values at each step
+2. Test accumulation manually (turn off normalization, check raw scores)
+3. Rewrite `update_attention()` with clear, documented steps
+4. Add unit tests for accumulation and decay logic
+5. Expose raw scores in UI for debugging
+
+**DO NOT "fix" the current code - it needs a complete architectural rethink.**
+
 ## Known Limitations
 
 1. **No quantization support** - 4-bit/8-bit quantization breaks attention extraction

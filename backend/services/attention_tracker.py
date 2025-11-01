@@ -179,9 +179,9 @@ class AttentionTracker:
         # Extract attention scores for all tokens
         attention_scores = self.extract_attention(attentions, new_position)
 
-        # Update cumulative attention with decay
+        # Update cumulative attention with decay for CONTEXT tokens only (not the new token)
         context_attentions = []
-        for pos in range(len(attention_scores)):
+        for pos in range(new_position):  # Only process context, not the new token
             old_data = self.attention_history[pos]
             new_score = float(attention_scores[pos])
             old_data["count"] += 1
@@ -222,12 +222,13 @@ class AttentionTracker:
         if self.config.normalize:
             context_attentions = self._normalize_scores(context_attentions)
 
-        # New token attention (use normalized score if enabled)
+        # New token attention - ALWAYS 1.0 (fail bright principle)
+        # New tokens start at maximum brightness until attention is computed
         new_token_attention = TokenAttention(
             token=token_obj.token,
             token_id=token_obj.token_id,
             position=new_position,
-            attention_score=1.0 if self.config.normalize else attention_scores[-1]
+            attention_score=1.0  # Always fail bright for new tokens
         )
 
         # Create generation step
