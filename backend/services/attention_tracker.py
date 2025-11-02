@@ -206,13 +206,17 @@ class AttentionTracker:
             old_data["score"] = updated_score
             old_data["last_update"] = current_time
 
-            # Get token from conversation state
+            # Get token from conversation state and preserve all metadata
             conv_token = conversation_tokens[pos]
             context_attentions.append(TokenAttention(
                 token=conv_token.token,
                 token_id=conv_token.token_id,
                 position=pos,
-                attention_score=updated_score
+                attention_score=updated_score,
+                turn_id=conv_token.turn_id,
+                message_role=conv_token.message_role,
+                sentence_id=conv_token.sentence_id,
+                line_id=conv_token.line_id
             ))
 
         # Skip normalization - scores are already in [0, 1] range
@@ -225,7 +229,11 @@ class AttentionTracker:
             token=token_obj.token,
             token_id=token_obj.token_id,
             position=new_position,
-            attention_score=1.0  # Always fail bright for new tokens
+            attention_score=1.0,  # Always fail bright for new tokens
+            turn_id=token_obj.turn_id,
+            message_role=token_obj.message_role,
+            sentence_id=token_obj.sentence_id,
+            line_id=token_obj.line_id
         )
 
         # Create generation step
@@ -324,7 +332,11 @@ class AttentionTracker:
                 token_id=ta.token_id,
                 position=ta.position,
                 attention_score=scaled_score,
-                raw_attention=ta.raw_attention
+                raw_attention=ta.raw_attention,
+                turn_id=ta.turn_id,
+                message_role=ta.message_role,
+                sentence_id=ta.sentence_id,
+                line_id=ta.line_id
             ))
 
         return normalized

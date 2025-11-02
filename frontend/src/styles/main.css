@@ -235,6 +235,48 @@ body {
     font-weight: 600;
 }
 
+/* Grouped Token Display */
+.attention-turn {
+    margin: 1rem 0;
+    padding: 0.5rem;
+    border-left: 3px solid var(--border);
+    background: var(--bg-secondary);
+    border-radius: 4px;
+}
+
+.attention-turn.turn-user {
+    border-left-color: #22c55e;
+}
+
+.attention-turn.turn-assistant {
+    border-left-color: #6366f1;
+}
+
+.attention-turn.turn-system {
+    border-left-color: #f59e0b;
+}
+
+.turn-header {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    margin-bottom: 0.5rem;
+    padding: 0.25rem 0.5rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.attention-sentence {
+    display: block;
+    margin: 0.5rem 0;
+    padding: 0.25rem 0;
+}
+
+.attention-sentence:hover {
+    background: rgba(99, 102, 241, 0.05);
+    border-radius: 4px;
+}
+
 /* Input Area */
 .input-area {
     padding: 1rem;

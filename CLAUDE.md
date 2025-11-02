@@ -309,6 +309,76 @@ Clamp to [0, 1]
 Display (no normalization needed)
 ```
 
+## Token Grouping for Context Pruning (IN PROGRESS - UNTESTED)
+
+**Status**: ⚠️ IMPLEMENTED BUT NOT TESTED - 2025-11-02
+
+**Goal**: Prepare for attention-based context pruning by organizing tokens into semantic groups (turns, sentences, lines). This enables intelligent deletion of low-attention context to extend effective context window.
+
+### Architecture
+
+**Enhanced Token Metadata** (`backend/models/config.py`):
+```python
+class TokenAttention:
+    token: str
+    token_id: int
+    position: int
+    attention_score: float
+    # NEW: Grouping metadata
+    turn_id: int          # Which conversation turn (0, 1, 2...)
+    message_role: str     # "system", "user", "assistant"
+    sentence_id: int      # Sentence within message
+    line_id: int          # Line within message
+```
+
+**Automatic Grouping** (`backend/services/text_generator.py`):
+- ConversationState automatically assigns grouping metadata during tokenization
+- Sentence boundaries detected by punctuation (`.!?`) and newlines
+- Turn counter increments after each assistant response
+- Metadata preserved through entire attention tracking pipeline
+
+**Pruning Analysis** (`backend/services/pruning_analyzer.py`):
+- `aggregate_by_sentence()` - Aggregate attention by sentence using **MAX** (peak brightness)
+- `aggregate_by_turn()` - Aggregate attention by conversation turn
+- `get_prunable_sentences()` - Find sentences with uniformly low attention
+- `generate_pruning_report()` - Full analysis with potential token savings
+
+**Key Principle: MAX Aggregation**
+```python
+sentence_score = max(token.attention_score for token in sentence)
+# Only prune if ALL tokens in sentence are dim
+# A single bright token = sentence is valuable
+```
+
+**Frontend Visualization** (`frontend/src/components/heatmap.js`, `frontend/src/styles/main.css`):
+- Tokens grouped by turn and sentence in UI
+- Color-coded borders: green=user, blue=assistant, orange=system
+- Sentence-level hover highlights
+- Clean visual separation for easy scanning
+
+### What This Enables
+
+1. **Intelligent Pruning**: Delete entire sentences/turns where ALL tokens are uniformly dim
+2. **Structure Preservation**: Never prune mid-sentence or break conversation flow
+3. **Conservative Defaults**: Preserve last N turns, only remove old low-attention content
+4. **Future Optimization**: Foundation for context window extension via attention-based culling
+
+### Testing TODO
+
+- [ ] Test token grouping displays correctly in frontend
+- [ ] Verify sentence_id increments at punctuation boundaries
+- [ ] Verify turn_id increments after assistant responses
+- [ ] Test PruningAnalyzer.aggregate_by_sentence() returns correct max values
+- [ ] Test prunable sentence detection with various thresholds
+- [ ] Validate metadata preserved through attention updates
+
+### Next Steps (After Testing)
+
+1. Add `/api/pruning_analysis` endpoint to expose pruning recommendations
+2. Implement actual pruning in ConversationState.prune_sentences()
+3. Test with long conversations (1000+ tokens)
+4. Measure context window extension vs attention quality trade-offs
+
 ## Known Limitations
 
 1. **No quantization support** - 4-bit/8-bit quantization breaks attention extraction
@@ -316,6 +386,7 @@ Display (no normalization needed)
 3. **Single GPU only** - Forces cuda:0, no multi-GPU support
 4. **Memory intensive** - bfloat16 uses ~2x memory of quantized models
 5. **Min-max normalization** - Hides absolute accumulation values (by design for visual clarity)
+6. **Context length limited** - Without pruning, limited to ~500-700 tokens before OOM
 
 ## Future Improvements (Ideas)
 
@@ -327,8 +398,10 @@ Display (no normalization needed)
 
 ---
 
-**Last Updated**: 2025-11-01
+**Last Updated**: 2025-11-02
 **GPU Tested On**: NVIDIA RTX 4090 (24GB VRAM)
 **Python Version**: 3.12
 **CUDA Version**: 12.8
-**Status**: Attention visualization fully functional ✅
+**Status**:
+- ✅ Attention visualization fully functional
+- ⚠️ Token grouping implemented but UNTESTED

@@ -46,6 +46,30 @@ export class HeatmapVisualizer {
     }
 
     /**
+     * Group tokens by turn and sentence for structured display
+     */
+    groupTokens(tokens) {
+        const grouped = {};
+
+        for (const token of tokens) {
+            const turnId = token.turn_id || 0;
+            const sentenceId = token.sentence_id || 0;
+            const role = token.message_role || 'user';
+
+            if (!grouped[turnId]) {
+                grouped[turnId] = { role, sentences: {} };
+            }
+            if (!grouped[turnId].sentences[sentenceId]) {
+                grouped[turnId].sentences[sentenceId] = [];
+            }
+
+            grouped[turnId].sentences[sentenceId].push(token);
+        }
+
+        return grouped;
+    }
+
+    /**
      * Render tokens with attention heatmap
      */
     render() {
@@ -57,12 +81,40 @@ export class HeatmapVisualizer {
             return;
         }
 
-        // Create token elements
+        // Group tokens by turn and sentence
+        const grouped = this.groupTokens(this.tokens);
         const fragment = document.createDocumentFragment();
 
-        for (const token of this.tokens) {
-            const tokenElement = this.createTokenElement(token);
-            fragment.appendChild(tokenElement);
+        // Render each turn
+        for (const turnId of Object.keys(grouped).sort((a, b) => Number(a) - Number(b))) {
+            const turnData = grouped[turnId];
+            const turnDiv = document.createElement('div');
+            turnDiv.className = `attention-turn turn-${turnData.role}`;
+            turnDiv.setAttribute('data-turn', turnId);
+
+            // Add turn header
+            const turnHeader = document.createElement('div');
+            turnHeader.className = 'turn-header';
+            turnHeader.textContent = `Turn ${turnId} - ${turnData.role}`;
+            turnDiv.appendChild(turnHeader);
+
+            // Render each sentence within the turn
+            for (const sentenceId of Object.keys(turnData.sentences).sort((a, b) => Number(a) - Number(b))) {
+                const sentenceTokens = turnData.sentences[sentenceId];
+                const sentenceDiv = document.createElement('div');
+                sentenceDiv.className = 'attention-sentence';
+                sentenceDiv.setAttribute('data-sentence', sentenceId);
+
+                // Add all tokens in this sentence
+                for (const token of sentenceTokens) {
+                    const tokenElement = this.createTokenElement(token);
+                    sentenceDiv.appendChild(tokenElement);
+                }
+
+                turnDiv.appendChild(sentenceDiv);
+            }
+
+            fragment.appendChild(turnDiv);
         }
 
         this.container.appendChild(fragment);

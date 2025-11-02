@@ -36,6 +36,10 @@ class ConversationState:
         self.processed_messages: List[ChatMessage] = []
         self.system_prompt: Optional[str] = None
 
+        # Track grouping metadata
+        self.current_turn_id: int = 0
+        self.current_message_role: str = "user"
+
     def add_new_messages(
         self,
         all_messages: List[ChatMessage],
@@ -71,9 +75,21 @@ class ConversationState:
 
         # Add generation prompt if requested (for starting assistant response)
         if add_generation_prompt and len(all_messages) > 0:
+            # Set role to assistant for generation prompt
+            self.current_message_role = "assistant"
+
             # Add the start of assistant response: <|im_start|>assistant\n
             prompt_text = "<|im_start|>assistant\n"
             prompt_ids = self.tokenizer.encode(prompt_text, add_special_tokens=False)
+
+            # Get sentence/line from last token if available
+            if self.tokens:
+                last_token = self.tokens[-1]
+                sentence_id = last_token.sentence_id
+                line_id = last_token.line_id + 1  # New line for assistant
+            else:
+                sentence_id = 0
+                line_id = 0
 
             # Add these as temporary tokens (they get replaced by actual generation)
             for token_id in prompt_ids:
@@ -84,7 +100,11 @@ class ConversationState:
                     token=token_text,
                     token_id=token_id,
                     position=len(self.tokens),
-                    attention_score=1.0
+                    attention_score=1.0,
+                    turn_id=self.current_turn_id,
+                    message_role=self.current_message_role,
+                    sentence_id=sentence_id,
+                    line_id=line_id
                 )
                 self.tokens.append(token_obj)
 
@@ -96,8 +116,45 @@ class ConversationState:
 
         return input_ids
 
+    def _segment_text(self, text: str) -> List[Tuple[int, int, str]]:
+        """
+        Segment text into sentences and lines for grouping.
+
+        Returns:
+            List of (sentence_id, line_id, sentence_text) tuples
+        """
+        segments = []
+        lines = text.split('\n')
+
+        sentence_id = 0
+        for line_id, line in enumerate(lines):
+            if not line.strip():
+                # Empty line - keep for structure but don't increment sentence
+                continue
+
+            # Simple sentence splitting on . ! ? followed by space or end
+            # This is intentionally simple - can be improved with nltk/spacy later
+            import re
+            sentence_pattern = r'[.!?]+(?:\s+|$)'
+            sentence_parts = re.split(sentence_pattern, line)
+
+            for part in sentence_parts:
+                if part.strip():
+                    segments.append((sentence_id, line_id, part.strip()))
+                    sentence_id += 1
+
+            # If no sentences found (no punctuation), treat whole line as one sentence
+            if not any(part.strip() for part in sentence_parts):
+                segments.append((sentence_id, line_id, line.strip()))
+                sentence_id += 1
+
+        return segments
+
     def _add_message_tokens(self, message: ChatMessage):
         """Tokenize a single message and add to token list"""
+        # Update current role for this message
+        self.current_message_role = message.role
+
         # Format message using the model's chat format manually
         # For Qwen: <|im_start|>role\ncontent<|im_end|>\n
         # For other models: fallback to simple format
@@ -113,29 +170,71 @@ class ConversationState:
         # Tokenize the formatted message
         token_ids = self.tokenizer.encode(formatted, add_special_tokens=False)
 
+        # Simple sentence/line tracking by looking for punctuation and newlines
+        sentence_id = 0
+        line_id = 0
+
         # Create token objects (fail bright: start at 1.0)
         for token_id in token_ids:
             token_text = self.tokenizer.decode([token_id])
             # Remove control characters
             token_text = ''.join(char for char in token_text if ord(char) >= 32 or char in '\n\t')
 
+            # Update sentence/line counters based on token content
+            if '\n' in token_text:
+                line_id += 1
+                # Newline can also end a sentence
+                sentence_id += 1
+            elif any(punct in token_text for punct in ['.', '!', '?']):
+                sentence_id += 1
+
             position = len(self.tokens)
             token_obj = TokenAttention(
                 token=token_text,
                 token_id=token_id,
                 position=position,
-                attention_score=1.0  # FAIL BRIGHT: Start at maximum
+                attention_score=1.0,  # FAIL BRIGHT: Start at maximum
+                turn_id=self.current_turn_id,
+                message_role=self.current_message_role,
+                sentence_id=sentence_id,
+                line_id=line_id
             )
             self.tokens.append(token_obj)
+
+        # After processing a full user+assistant exchange, increment turn
+        if message.role == "assistant":
+            self.current_turn_id += 1
 
     def add_generated_token(self, token_text: str, token_id: int) -> TokenAttention:
         """Add a newly generated token to the conversation"""
         position = len(self.tokens)
+
+        # Track sentence/line for generated tokens
+        # Get sentence/line from last token if available, or start fresh
+        if self.tokens:
+            last_token = self.tokens[-1]
+            sentence_id = last_token.sentence_id
+            line_id = last_token.line_id
+
+            # Update counters if token contains newline or punctuation
+            if '\n' in token_text:
+                line_id += 1
+                sentence_id += 1
+            elif any(punct in token_text for punct in ['.', '!', '?']):
+                sentence_id += 1
+        else:
+            sentence_id = 0
+            line_id = 0
+
         token_obj = TokenAttention(
             token=token_text,
             token_id=token_id,
             position=position,
-            attention_score=1.0  # FAIL BRIGHT
+            attention_score=1.0,  # FAIL BRIGHT
+            turn_id=self.current_turn_id,
+            message_role="assistant",  # Generated tokens are always assistant
+            sentence_id=sentence_id,
+            line_id=line_id
         )
         self.tokens.append(token_obj)
         return token_obj
@@ -163,6 +262,8 @@ class ConversationState:
         self.tokens = []
         self.processed_messages = []
         self.system_prompt = None
+        self.current_turn_id = 0
+        self.current_message_role = "user"
 
 
 class TextGenerator:
