@@ -29,8 +29,9 @@ class AttentionTracker:
 
         # Track cumulative attention for each token position
         # Format: {position: {"score": float, "last_update": float, "count": int}}
+        # All tokens start at 1.0 (fail bright principle)
         self.attention_history: Dict[int, Dict] = defaultdict(lambda: {
-            "score": 0.0,
+            "score": 1.0,
             "last_update": time.time(),
             "count": 0
         })
@@ -179,6 +180,13 @@ class AttentionTracker:
         # Extract attention scores for all tokens
         attention_scores = self.extract_attention(attentions, new_position)
 
+        # Debug: log attention statistics
+        import logging
+        logger = logging.getLogger(__name__)
+        if step == 0:
+            logger.info(f"[Step {step}] DECAY CONFIG - mode: {self.config.decay_mode}, rate: {self.config.decay_rate}")
+        logger.info(f"[Step {step}] Raw attention - min: {attention_scores.min():.6f}, max: {attention_scores.max():.6f}, mean: {attention_scores.mean():.6f}")
+
         # Update cumulative attention with decay for CONTEXT tokens only (not the new token)
         context_attentions = []
         for pos in range(new_position):  # Only process context, not the new token
@@ -186,25 +194,14 @@ class AttentionTracker:
             new_score = float(attention_scores[pos])
             old_data["count"] += 1
 
-            # Update score based on decay mode
-            if self.config.decay_mode == DecayMode.ADDITIVE:
-                # Additive mode: accumulate attention, subtract fixed decay
-                # First subtract decay from existing score
-                old_data["score"] = max(0.0, old_data["score"] - self.config.decay_rate)
-                # Then add new attention
-                updated_score = old_data["score"] + new_score
-            elif self.config.decay_mode == DecayMode.NONE:
-                # No decay or averaging - just use the latest attention score
-                updated_score = new_score
-            elif old_data["count"] == 1:
-                # First update for this token
-                updated_score = new_score
-            else:
-                # Apply time-based decay and moving average
-                time_since_update = current_time - old_data["last_update"]
-                decayed_score = self._apply_decay(old_data["score"], time_since_update)
-                alpha = 0.3  # Weight for new observation
-                updated_score = alpha * new_score + (1 - alpha) * decayed_score
+            # Simple: previous_attention + new_attention - decay = current_attention
+            # Clamp to [0, 1]
+            updated_score = old_data["score"] + new_score - self.config.decay_rate
+            updated_score = max(0.0, min(1.0, updated_score))
+
+            # Debug: log the PREVIOUS token (the one that just became context)
+            if pos == new_position - 1 and step < 10:  # Log the token that was just generated last step
+                logger.info(f"[Step {step}] PREVIOUS TOKEN[{pos}]: old={old_data['score']:.4f}, new_attn={new_score:.6f}, decay={self.config.decay_rate:.4f}, result={updated_score:.4f}")
 
             old_data["score"] = updated_score
             old_data["last_update"] = current_time
@@ -218,9 +215,9 @@ class AttentionTracker:
                 attention_score=updated_score
             ))
 
-        # Normalize if configured
-        if self.config.normalize:
-            context_attentions = self._normalize_scores(context_attentions)
+        # Skip normalization - scores are already in [0, 1] range
+        # Normalization was causing new tokens to drop to ~0.07
+        logger.info(f"[Step {step}] Normalize setting: {self.config.normalize}, Boost: {self.config.boost_multiplier}")
 
         # New token attention - ALWAYS 1.0 (fail bright principle)
         # New tokens start at maximum brightness until attention is computed

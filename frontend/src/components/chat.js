@@ -113,7 +113,7 @@ export class ChatInterface {
             { id: 'maxLength', valueId: 'maxLengthValue' },
             { id: 'temperature', valueId: 'temperatureValue', decimals: 1 },
             { id: 'topP', valueId: 'topPValue', decimals: 1 },
-            { id: 'decayRate', valueId: 'decayRateValue', decimals: 4 },
+            // decayRate is now a number input, not a range slider
             { id: 'scalingFactor', valueId: 'scalingFactorValue', decimals: 1 },
             { id: 'boostMultiplier', valueId: 'boostMultiplierValue', decimals: 1 },
         ];

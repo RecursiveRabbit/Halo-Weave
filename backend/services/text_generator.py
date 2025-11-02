@@ -355,6 +355,10 @@ class TextGenerator:
         # Create or reuse attention tracker (persists across conversation turns)
         if self.attention_tracker is None:
             self.attention_tracker = AttentionTracker(attn_config)
+
+        # CRITICAL: Update tracker config on each generation
+        # User may have changed settings (decay rate, etc.) in the UI
+        self.attention_tracker.config = attn_config
         tracker = self.attention_tracker
 
         # Sync conversation state tokens with attention tracker
@@ -411,6 +415,13 @@ class TextGenerator:
 
                 indices_to_remove = sorted_indices[sorted_indices_to_remove]
                 next_token_logits[:, indices_to_remove] = float('-inf')
+
+            # Ban special chat format tokens to prevent model from generating fake conversation
+            if hasattr(self.tokenizer, 'im_start_id'):
+                # Qwen models have im_start_id and im_end_id
+                next_token_logits[:, self.tokenizer.im_start_id] = float('-inf')
+                if hasattr(self.tokenizer, 'im_end_id'):
+                    next_token_logits[:, self.tokenizer.im_end_id] = float('-inf')
 
             # Sample or greedy
             if gen_config.do_sample:
