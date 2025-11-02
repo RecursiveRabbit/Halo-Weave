@@ -39,6 +39,8 @@ class ConversationState:
         # Track grouping metadata
         self.current_turn_id: int = 0
         self.current_message_role: str = "user"
+        self.current_sentence_id: int = 0
+        self.current_line_id: int = 0
 
     def add_new_messages(
         self,
@@ -70,6 +72,11 @@ class ConversationState:
 
         # Tokenize and add each new message
         for msg in new_messages:
+            # Increment turn at the start of each user message
+            # This way interruptions won't break turn counting
+            if msg.role == "user":
+                self.current_turn_id += 1
+
             self._add_message_tokens(msg)
             self.processed_messages.append(msg)
 
@@ -81,15 +88,6 @@ class ConversationState:
             # Add the start of assistant response: <|im_start|>assistant\n
             prompt_text = "<|im_start|>assistant\n"
             prompt_ids = self.tokenizer.encode(prompt_text, add_special_tokens=False)
-
-            # Get sentence/line from last token if available
-            if self.tokens:
-                last_token = self.tokens[-1]
-                sentence_id = last_token.sentence_id
-                line_id = last_token.line_id + 1  # New line for assistant
-            else:
-                sentence_id = 0
-                line_id = 0
 
             # Add these as temporary tokens (they get replaced by actual generation)
             for token_id in prompt_ids:
@@ -103,10 +101,15 @@ class ConversationState:
                     attention_score=1.0,
                     turn_id=self.current_turn_id,
                     message_role=self.current_message_role,
-                    sentence_id=sentence_id,
-                    line_id=line_id
+                    sentence_id=self.current_sentence_id,
+                    line_id=self.current_line_id
                 )
                 self.tokens.append(token_obj)
+
+                # Update counters like in other methods
+                if '\n' in token_text:
+                    self.current_line_id += 1
+                    self.current_sentence_id += 1
 
         # Build input_ids from all tokens
         input_ids = torch.tensor([[t.token_id for t in self.tokens]])
@@ -170,23 +173,11 @@ class ConversationState:
         # Tokenize the formatted message
         token_ids = self.tokenizer.encode(formatted, add_special_tokens=False)
 
-        # Simple sentence/line tracking by looking for punctuation and newlines
-        sentence_id = 0
-        line_id = 0
-
         # Create token objects (fail bright: start at 1.0)
         for token_id in token_ids:
             token_text = self.tokenizer.decode([token_id])
             # Remove control characters
             token_text = ''.join(char for char in token_text if ord(char) >= 32 or char in '\n\t')
-
-            # Update sentence/line counters based on token content
-            if '\n' in token_text:
-                line_id += 1
-                # Newline can also end a sentence
-                sentence_id += 1
-            elif any(punct in token_text for punct in ['.', '!', '?']):
-                sentence_id += 1
 
             position = len(self.tokens)
             token_obj = TokenAttention(
@@ -196,35 +187,23 @@ class ConversationState:
                 attention_score=1.0,  # FAIL BRIGHT: Start at maximum
                 turn_id=self.current_turn_id,
                 message_role=self.current_message_role,
-                sentence_id=sentence_id,
-                line_id=line_id
+                sentence_id=self.current_sentence_id,
+                line_id=self.current_line_id
             )
             self.tokens.append(token_obj)
 
-        # After processing a full user+assistant exchange, increment turn
-        if message.role == "assistant":
-            self.current_turn_id += 1
+            # Update sentence/line counters AFTER assigning token
+            # This way punctuation ends the current sentence, not starts the next
+            if '\n' in token_text:
+                self.current_line_id += 1
+                # Newline can also end a sentence
+                self.current_sentence_id += 1
+            elif any(punct in token_text for punct in ['.', '!', '?']):
+                self.current_sentence_id += 1
 
     def add_generated_token(self, token_text: str, token_id: int) -> TokenAttention:
         """Add a newly generated token to the conversation"""
         position = len(self.tokens)
-
-        # Track sentence/line for generated tokens
-        # Get sentence/line from last token if available, or start fresh
-        if self.tokens:
-            last_token = self.tokens[-1]
-            sentence_id = last_token.sentence_id
-            line_id = last_token.line_id
-
-            # Update counters if token contains newline or punctuation
-            if '\n' in token_text:
-                line_id += 1
-                sentence_id += 1
-            elif any(punct in token_text for punct in ['.', '!', '?']):
-                sentence_id += 1
-        else:
-            sentence_id = 0
-            line_id = 0
 
         token_obj = TokenAttention(
             token=token_text,
@@ -233,10 +212,19 @@ class ConversationState:
             attention_score=1.0,  # FAIL BRIGHT
             turn_id=self.current_turn_id,
             message_role="assistant",  # Generated tokens are always assistant
-            sentence_id=sentence_id,
-            line_id=line_id
+            sentence_id=self.current_sentence_id,
+            line_id=self.current_line_id
         )
         self.tokens.append(token_obj)
+
+        # Update counters AFTER assigning token (so punctuation ends current sentence)
+        if '\n' in token_text:
+            self.current_line_id += 1
+            # Newline can also end a sentence
+            self.current_sentence_id += 1
+        elif any(punct in token_text for punct in ['.', '!', '?']):
+            self.current_sentence_id += 1
+
         return token_obj
 
     def mark_assistant_response_complete(self, generated_text: str):
@@ -264,6 +252,8 @@ class ConversationState:
         self.system_prompt = None
         self.current_turn_id = 0
         self.current_message_role = "user"
+        self.current_sentence_id = 0
+        self.current_line_id = 0
 
 
 class TextGenerator:

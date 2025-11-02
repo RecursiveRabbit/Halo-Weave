@@ -267,9 +267,9 @@ body {
 }
 
 .attention-sentence {
-    display: block;
-    margin: 0.5rem 0;
-    padding: 0.25rem 0;
+    display: inline;
+    margin: 0;
+    padding: 0;
 }
 
 .attention-sentence:hover {
