@@ -428,6 +428,119 @@ sentence_score = max(token.attention_score for token in sentence)
 3. Test with long conversations (1000+ tokens)
 4. Measure context window extension vs attention quality trade-offs
 
+## Distance Weighting: Filtering Local Attention (WORKING)
+
+**Status**: ✅ WORKING - Implemented 2025-11-14
+
+**Core Insight**: The further a token is from the generation head, the more meaningful the attention becomes. Local attention (current sentence/paragraph) is structural noise. Backward references (looking back 50+ tokens) are the signal we need.
+
+### The Problem: Recency Bias
+
+**Before distance weighting:**
+- New tokens start at 1.0 (fail bright) and slowly decay
+- Recent tokens are bright simply because they haven't decayed yet
+- Old important tokens fade regardless of whether the model still references them
+- Result: **Brightness = Recency**, not importance
+
+**Example from real data:**
+```
+Turn 0 (system):  avg=0.071  ← Old, faded
+Turn 1 (user):    avg=0.021  ← Old, faded
+Turn 2 (user):    avg=0.352  ← Recent, brighter
+Turn 3 (current): avg=0.846  ← New, brightest (but not necessarily important!)
+```
+
+### The Solution: Distance-Weighted Attention
+
+**Key principle**: Only count attention from tokens that are FAR from the generation head.
+
+```python
+distance = generation_position - token_position
+
+# Filter out local attention (structural noise)
+if distance < min_distance:  # e.g., 20 tokens
+    weighted_attention = 0.0  # Just decay, no accumulation
+else:
+    # Amplify backward references
+    multiplier = log(distance) / log(scale)  # Logarithmic (recommended)
+    weighted_attention = raw_attention * multiplier
+
+updated_score = old_score + weighted_attention - decay_rate
+```
+
+**Result**: Tokens only stay bright if the model keeps looking BACK at them from distance.
+
+### Implementation
+
+**Backend** (`backend/services/attention_tracker.py:113-160`):
+- `_calculate_distance_weight()` - Apply distance-based multiplier to raw attention
+- Five modes: `none`, `threshold`, `linear`, `logarithmic`, `square_root`
+- Logarithmic recommended: captures diminishing returns (100→200 tokens less significant than 10→20)
+
+**Configuration** (`backend/models/config.py:42-65`):
+```python
+distance_weight_mode: DistanceWeightMode = "logarithmic"
+min_distance: int = 20  # Filter local attention within 20 tokens
+distance_scale: float = 10.0  # Scaling factor for multiplier
+```
+
+**Frontend Controls** (`frontend/public/index.html:122-146`):
+- Distance Mode dropdown (logarithmic default)
+- Min Distance slider (0-100 tokens, default 20)
+- Distance Scale slider (1-100, default 10)
+
+### Verified Results (2025-11-14)
+
+**Test conversation**: Cookie recipe + Dexter Michigan discussion
+
+**Prunable sentences identified** (peak brightness < 0.4):
+```
+- "- 1 tsp salt"           (0.370) ✓ Correct - ingredient list item
+- "- 2 tsp vanilla extract" (0.371) ✓ Correct - ingredient list item
+```
+
+**High-brightness sentences preserved** (peak > 0.9):
+```
+- "You are Qwen, an AI participating in a research project." (0.992)
+- "How can I assist you with your research..." (0.912)
+- User questions and conversational anchors
+```
+
+**Keyword tracking working**: "Dexter" stayed bright throughout discussion of Dexter Michigan, while surrounding filler text faded.
+
+**Pruning potential**: 2.3% of tokens identified as prunable at threshold 0.4 - exactly the low-value procedural content (recipe ingredients) not being referenced.
+
+### Configuration Guidelines
+
+**Recommended settings for pruning experiments:**
+- `distance_weight_mode: "logarithmic"`
+- `min_distance: 20` (filter out current sentence)
+- `distance_scale: 10.0` (reasonable multiplier range)
+- `decay_rate: 0.003` (slow fade, tested and working)
+
+**For aggressive pruning:**
+- Increase `min_distance` to 50+ (only count very long backward references)
+- Increase `distance_scale` to amplify far lookbacks more
+
+**For debugging:**
+- Set `distance_weight_mode: "none"` to see old behavior (recency bias)
+- Set `min_distance: 0` to disable filtering
+
+### What This Enables
+
+1. **Correct pruning targets**: Identifies procedural/filler content not being actively referenced
+2. **Preserves important context**: Keywords and conversational anchors stay bright through repeated backward references
+3. **Reduces recency bias**: Recent tokens must EARN their brightness through actual attention, not just newness
+4. **Foundation for automatic pruning**: Ready to delete sentences with peak brightness below threshold
+
+### Next: Automatic Pruning (TODO)
+
+With distance weighting working, we can now implement:
+1. Automatic sentence pruning when context exceeds target length
+2. Replace pruned sentences with `[...]` token
+3. Preserve last N turns regardless of brightness
+4. Track pruning statistics (tokens saved, sentences removed)
+
 ## Known Limitations
 
 1. **No quantization support** - 4-bit/8-bit quantization breaks attention extraction
@@ -447,10 +560,11 @@ sentence_score = max(token.attention_score for token in sentence)
 
 ---
 
-**Last Updated**: 2025-11-02
+**Last Updated**: 2025-11-14
 **GPU Tested On**: NVIDIA RTX 4090 (24GB VRAM)
 **Python Version**: 3.12
 **CUDA Version**: 12.8
 **Status**:
 - ✅ Attention visualization fully functional
 - ✅ Token grouping working (tested with real conversations)
+- ✅ Distance weighting implemented and tested (filters recency bias)

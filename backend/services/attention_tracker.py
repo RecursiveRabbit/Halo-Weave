@@ -9,7 +9,8 @@ from models.config import (
     DecayMode,
     AggregationMode,
     TokenAttention,
-    GenerationStep
+    GenerationStep,
+    DistanceWeightMode
 )
 
 
@@ -109,6 +110,55 @@ class AttentionTracker:
         # Convert to float32 for numpy compatibility (bfloat16 not supported)
         return aggregated.float().cpu().numpy()
 
+    def _calculate_distance_weight(self, raw_attention: float, distance: int) -> float:
+        """
+        Apply distance weighting to raw attention.
+
+        The further a token is from the generation head, the more interesting
+        the attention becomes. Local attention (current sentence/paragraph) is
+        structural noise. Backward references (looking back 50+ tokens) are gold.
+
+        Args:
+            raw_attention: Raw attention value from model (0.0-1.0)
+            distance: Distance in tokens from generation head
+
+        Returns:
+            Weighted attention value
+        """
+        mode = self.config.distance_weight_mode
+        min_dist = self.config.min_distance
+        scale = self.config.distance_scale
+
+        # Filter out local attention (structural noise)
+        if distance < min_dist:
+            return 0.0  # Ignore attention within minimum distance
+
+        if mode == DistanceWeightMode.NONE:
+            return raw_attention
+
+        elif mode == DistanceWeightMode.THRESHOLD:
+            # Simple threshold - count attention beyond min_distance at full value
+            return raw_attention
+
+        elif mode == DistanceWeightMode.LINEAR:
+            # Linear scaling: attention * (distance / scale)
+            multiplier = distance / scale
+            return raw_attention * multiplier
+
+        elif mode == DistanceWeightMode.LOGARITHMIC:
+            # Logarithmic scaling: attention * log(distance)
+            # This is recommended - captures diminishing returns of distance
+            multiplier = np.log(max(distance, 1)) / np.log(scale)
+            return raw_attention * multiplier
+
+        elif mode == DistanceWeightMode.SQUARE_ROOT:
+            # Square root scaling: attention * sqrt(distance)
+            multiplier = np.sqrt(distance) / np.sqrt(scale)
+            return raw_attention * multiplier
+
+        else:
+            return raw_attention
+
     def _aggregate_attention(self, attention: torch.Tensor) -> torch.Tensor:
         """
         Aggregate attention across layers and heads.
@@ -185,23 +235,30 @@ class AttentionTracker:
         logger = logging.getLogger(__name__)
         if step == 0:
             logger.info(f"[Step {step}] DECAY CONFIG - mode: {self.config.decay_mode}, rate: {self.config.decay_rate}")
+            logger.info(f"[Step {step}] DISTANCE WEIGHTING - mode: {self.config.distance_weight_mode}, min_dist: {self.config.min_distance}, scale: {self.config.distance_scale}")
         logger.info(f"[Step {step}] Raw attention - min: {attention_scores.min():.6f}, max: {attention_scores.max():.6f}, mean: {attention_scores.mean():.6f}")
 
         # Update cumulative attention with decay for CONTEXT tokens only (not the new token)
         context_attentions = []
         for pos in range(new_position):  # Only process context, not the new token
             old_data = self.attention_history[pos]
-            new_score = float(attention_scores[pos])
+            raw_attention = float(attention_scores[pos])
             old_data["count"] += 1
 
-            # Simple: previous_attention + new_attention - decay = current_attention
+            # Calculate distance from generation head
+            distance = new_position - pos
+
+            # Apply distance weighting - filter out local attention, amplify backward references
+            weighted_attention = self._calculate_distance_weight(raw_attention, distance)
+
+            # Update score: previous + weighted_attention - decay
             # Clamp to [0, 1]
-            updated_score = old_data["score"] + new_score - self.config.decay_rate
+            updated_score = old_data["score"] + weighted_attention - self.config.decay_rate
             updated_score = max(0.0, min(1.0, updated_score))
 
-            # Debug: log the PREVIOUS token (the one that just became context)
-            if pos == new_position - 1 and step < 10:  # Log the token that was just generated last step
-                logger.info(f"[Step {step}] PREVIOUS TOKEN[{pos}]: old={old_data['score']:.4f}, new_attn={new_score:.6f}, decay={self.config.decay_rate:.4f}, result={updated_score:.4f}")
+            # Debug: log interesting cases
+            if step < 10 and (pos == new_position - 1 or distance > 50):
+                logger.info(f"[Step {step}] TOKEN[{pos}]: dist={distance}, raw={raw_attention:.6f}, weighted={weighted_attention:.6f}, old={old_data['score']:.4f}, new={updated_score:.4f}")
 
             old_data["score"] = updated_score
             old_data["last_update"] = current_time
@@ -212,7 +269,8 @@ class AttentionTracker:
                 token=conv_token.token,
                 token_id=conv_token.token_id,
                 position=pos,
-                attention_score=updated_score,
+                attention_score=round(updated_score, 6),  # Round to 6 decimals for storage efficiency
+                raw_attention={"step": step, "value": round(raw_attention, 6)},  # Store raw attention from this step
                 turn_id=conv_token.turn_id,
                 message_role=conv_token.message_role,
                 sentence_id=conv_token.sentence_id,

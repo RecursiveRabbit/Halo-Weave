@@ -121,6 +121,8 @@ export class ChatInterface {
             // decayRate is now a number input, not a range slider
             { id: 'scalingFactor', valueId: 'scalingFactorValue', decimals: 1 },
             { id: 'boostMultiplier', valueId: 'boostMultiplierValue', decimals: 1 },
+            { id: 'minDistance', valueId: 'minDistanceValue' },
+            { id: 'distanceScale', valueId: 'distanceScaleValue', decimals: 1 },
         ];
 
         rangeInputs.forEach(({ id, valueId, decimals = 0 }) => {
@@ -220,7 +222,10 @@ export class ChatInterface {
             normalize: document.getElementById('normalize').checked,
             scaling_mode: document.getElementById('scalingMode').value,
             scaling_factor: parseFloat(document.getElementById('scalingFactor').value),
-            boost_multiplier: parseFloat(document.getElementById('boostMultiplier').value)
+            boost_multiplier: parseFloat(document.getElementById('boostMultiplier').value),
+            distance_weight_mode: document.getElementById('distanceWeightMode').value,
+            min_distance: parseInt(document.getElementById('minDistance').value),
+            distance_scale: parseFloat(document.getElementById('distanceScale').value)
         };
     }
 
@@ -347,7 +352,14 @@ export class ChatInterface {
 
         const roleEl = document.createElement('div');
         roleEl.className = 'message-role';
-        roleEl.textContent = role;
+        // Display model name for assistant role, capitalize others
+        if (role === 'assistant') {
+            const modelName = this.settings.generation?.model_name || 'Qwen';
+            // Extract just the model name (e.g., "Qwen2.5-7B-Instruct" -> "Qwen")
+            roleEl.textContent = modelName.split(/[\/\-\.]/)[0];
+        } else {
+            roleEl.textContent = role.charAt(0).toUpperCase() + role.slice(1);
+        }
 
         const contentEl = document.createElement('div');
         contentEl.className = 'message-content';

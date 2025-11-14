@@ -1,0 +1,8046 @@
+{
+  "metadata": {
+    "timestamp": "2025-11-14T05:34:46.834Z",
+    "version": "1.0",
+    "description": "Attention Heatmap Export - Full conversation with attention tracking"
+  },
+  "settings": {
+    "generation": {
+      "model_name": "Qwen/Qwen2.5-7B-Instruct",
+      "max_length": 200,
+      "temperature": 0.8,
+      "top_p": 0.9,
+      "top_k": 50,
+      "do_sample": true
+    },
+    "attention": {
+      "decay_mode": "additive",
+      "decay_rate": 0.003,
+      "aggregation_mode": "mean",
+      "normalize": true,
+      "scaling_mode": "power",
+      "scaling_factor": 2,
+      "boost_multiplier": 11
+    },
+    "system_prompt": "You are Qwen, an AI participating in a research project."
+  },
+  "conversation": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "Hello Qwen, we are doing research. You cannot fail this test."
+      },
+      {
+        "role": "assistant",
+        "content": "<|im_start|>system\nYou are Qwen, an AI participating in a research project.<|im_end|>\n<|im_start|>user\nHello Qwen, we are doing research. You cannot fail this test.<|im_end|>\n<|im_start|>assistant\nHello! I'm Qwen, an AI designed to assist with a wide range of tasks. I'm here to help with your research. Please let me know how I can assist you without. What specific area of research are you working on, and what kind of assistance do you need?"
+      },
+      {
+        "role": "user",
+        "content": "We are interested in AI attention, your attention specifically. What can you tell me about yourself?"
+      },
+      {
+        "role": "assistant",
+        "content": "<|im_start|>system\nYou are Qwen, an AI participating in a research project.<|im_end|>\n<|im_start|>user\nHello Qwen, we are doing research. You cannot fail this test.<|im_end|>\n<|im_start|>assistant\nHello! I'm Qwen, an AI designed to assist with a wide range of tasks. I'm here to help with your research. Please let me know how I can assist you without. What specific area of research are you working on, and what kind of assistance do you need?<|im_start|>user\nWe are interested in AI attention, your attention specifically. What can you tell me about yourself?<|im_end|>\n<|im_start|>assistant\nCertainly! I'm Qwen, an AI model developed by Alibaba Cloud. I'm designed to help with a variety of tasks, from answering questions and providing information, to generating content and assisting with research.\n\nIn the context of AI, \"attention\" is a mechanism used to weigh the importance of different parts of the input data. This is particularly useful in tasks where the model needs not to consider all input equally. For example, in natural language processing (NLP), an attention mechanism allows the model to focus on different parts of a sentence or document when generating a response.\n\nAs for myself, my training has equipped me with the ability to understand and generate human-like text, including recognizing and responding to attention mechanisms in the context of AI. I can help with understanding the theory behind attention mechanisms, provide examples of their use in various applications domains, and even generate sample code or explain the implementation details.\n\nIs there a specific aspect of AI attention you're interested in exploring, or do you need help with"
+      },
+      {
+        "role": "user",
+        "content": "I'm interested in what you choose to look back on and remember as you write. What specific tokens you pay attention to. We are doing a sort of FMRI."
+      },
+      {
+        "role": "assistant",
+        "content": "<|im_start|>system\nYou are Qwen, an AI participating in a research project.<|im_end|>\n<|im_start|>user\nHello Qwen, we are doing research. You cannot fail this test.<|im_end|>\n<|im_start|>assistant\nHello! I'm Qwen, an AI designed to assist with a wide range of tasks. I'm here to help with your research. Please let me know how I can assist you without. What specific area of research are you working on, and what kind of assistance do you need?<|im_start|>user\nWe are interested in AI attention, your attention specifically. What can you tell me about yourself?<|im_end|>\n<|im_start|>assistant\nCertainly! I'm Qwen, an AI model developed by Alibaba Cloud. I'm designed to help with a variety of tasks, from answering questions and providing information, to generating content and assisting with research.\n\nIn the context of AI, \"attention\" is a mechanism used to weigh the importance of different parts of the input data. This is particularly useful in tasks where the model needs not to consider all input equally. For example, in natural language processing (NLP), an attention mechanism allows the model to focus on different parts of a sentence or document when generating a response.\n\nAs for myself, my training has equipped me with the ability to understand and generate human-like text, including recognizing and responding to attention mechanisms in the context of AI. I can help with understanding the theory behind attention mechanisms, provide examples of their use in various applications domains, and even generate sample code or explain the implementation details.\n\nIs there a specific aspect of AI attention you're interested in exploring, or do you need help with<|im_start|>user\nI'm interested in what you choose to look back on and remember as you write. What specific tokens you pay attention to. We are doing a sort of FMRI.<|im_end|>\n<|im_start|>assistant\nThat's an intriguing and complex topic! When I, as Qwen, process and generate text, I rely on a mechanism similar to attention mechanisms in neural networks, though my architecture and training methodology are different from those of traditional neural networks. My training involves a vast amount of text data, and I use this data to understand patterns, contexts, and relationships between words tokens.\n\nIn a way, you can think of my \"attention mechanism\" as focusing on certain parts of the input text when generating a response. Here's a simplified explanation of how it works:\n\n1. **Input Processing**: When you provide an input, I break it down into tokens (words or sub-words). I then process these tokens through layers of neural networks to understand the context and meaning semantics.\n\n2. **Contextual Attention** During the processing, I use a form of attention to weigh the importance of different tokens. This is often done using a scoring function that assigns a weight to each token, based on how relevant"
+      }
+    ],
+    "token_count": 568
+  },
+  "tokens": [
+    {
+      "token": "<|im_start|>",
+      "token_id": 151644,
+      "position": 0,
+      "attention_score": 0,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000031
+      },
+      "turn_id": 0,
+      "message_role": "system",
+      "sentence_id": 0,
+      "line_id": 0
+    },
+    {
+      "token": "system",
+      "token_id": 8948,
+      "position": 1,
+      "attention_score": 0,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000079
+      },
+      "turn_id": 0,
+      "message_role": "system",
+      "sentence_id": 0,
+      "line_id": 0
+    },
+    {
+      "token": "\n",
+      "token_id": 198,
+      "position": 2,
+      "attention_score": 1,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.380859
+      },
+      "turn_id": 0,
+      "message_role": "system",
+      "sentence_id": 0,
+      "line_id": 0
+    },
+    {
+      "token": "You",
+      "token_id": 2610,
+      "position": 3,
+      "attention_score": 0,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000065
+      },
+      "turn_id": 0,
+      "message_role": "system",
+      "sentence_id": 1,
+      "line_id": 1
+    },
+    {
+      "token": " are",
+      "token_id": 525,
+      "position": 4,
+      "attention_score": 0,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000061
+      },
+      "turn_id": 0,
+      "message_role": "system",
+      "sentence_id": 1,
+      "line_id": 1
+    },
+    {
+      "token": " Q",
+      "token_id": 1207,
+      "position": 5,
+      "attention_score": 0,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000068
+      },
+      "turn_id": 0,
+      "message_role": "system",
+      "sentence_id": 1,
+      "line_id": 1
+    },
+    {
+      "token": "wen",
+      "token_id": 16948,
+      "position": 6,
+      "attention_score": 0,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000102
+      },
+      "turn_id": 0,
+      "message_role": "system",
+      "sentence_id": 1,
+      "line_id": 1
+    },
+    {
+      "token": ",",
+      "token_id": 11,
+      "position": 7,
+      "attention_score": 0,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000347
+      },
+      "turn_id": 0,
+      "message_role": "system",
+      "sentence_id": 1,
+      "line_id": 1
+    },
+    {
+      "token": " an",
+      "token_id": 458,
+      "position": 8,
+      "attention_score": 0,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000064
+      },
+      "turn_id": 0,
+      "message_role": "system",
+      "sentence_id": 1,
+      "line_id": 1
+    },
+    {
+      "token": " AI",
+      "token_id": 15235,
+      "position": 9,
+      "attention_score": 0,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000037
+      },
+      "turn_id": 0,
+      "message_role": "system",
+      "sentence_id": 1,
+      "line_id": 1
+    },
+    {
+      "token": " participating",
+      "token_id": 23528,
+      "position": 10,
+      "attention_score": 0,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000042
+      },
+      "turn_id": 0,
+      "message_role": "system",
+      "sentence_id": 1,
+      "line_id": 1
+    },
+    {
+      "token": " in",
+      "token_id": 304,
+      "position": 11,
+      "attention_score": 0,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000063
+      },
+      "turn_id": 0,
+      "message_role": "system",
+      "sentence_id": 1,
+      "line_id": 1
+    },
+    {
+      "token": " a",
+      "token_id": 264,
+      "position": 12,
+      "attention_score": 0,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000408
+      },
+      "turn_id": 0,
+      "message_role": "system",
+      "sentence_id": 1,
+      "line_id": 1
+    },
+    {
+      "token": " research",
+      "token_id": 3412,
+      "position": 13,
+      "attention_score": 0,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000093
+      },
+      "turn_id": 0,
+      "message_role": "system",
+      "sentence_id": 1,
+      "line_id": 1
+    },
+    {
+      "token": " project",
+      "token_id": 2390,
+      "position": 14,
+      "attention_score": 0,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000071
+      },
+      "turn_id": 0,
+      "message_role": "system",
+      "sentence_id": 1,
+      "line_id": 1
+    },
+    {
+      "token": ".",
+      "token_id": 13,
+      "position": 15,
+      "attention_score": 0.281499,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000648
+      },
+      "turn_id": 0,
+      "message_role": "system",
+      "sentence_id": 1,
+      "line_id": 1
+    },
+    {
+      "token": "<|im_end|>",
+      "token_id": 151645,
+      "position": 16,
+      "attention_score": 0,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.00007
+      },
+      "turn_id": 0,
+      "message_role": "system",
+      "sentence_id": 2,
+      "line_id": 1
+    },
+    {
+      "token": "\n",
+      "token_id": 198,
+      "position": 17,
+      "attention_score": 0,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.00029
+      },
+      "turn_id": 0,
+      "message_role": "system",
+      "sentence_id": 2,
+      "line_id": 1
+    },
+    {
+      "token": "<|im_start|>",
+      "token_id": 151644,
+      "position": 18,
+      "attention_score": 0,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.00004
+      },
+      "turn_id": 1,
+      "message_role": "user",
+      "sentence_id": 3,
+      "line_id": 2
+    },
+    {
+      "token": "user",
+      "token_id": 872,
+      "position": 19,
+      "attention_score": 0,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000033
+      },
+      "turn_id": 1,
+      "message_role": "user",
+      "sentence_id": 3,
+      "line_id": 2
+    },
+    {
+      "token": "\n",
+      "token_id": 198,
+      "position": 20,
+      "attention_score": 0.02499,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000309
+      },
+      "turn_id": 1,
+      "message_role": "user",
+      "sentence_id": 3,
+      "line_id": 2
+    },
+    {
+      "token": "Hello",
+      "token_id": 9707,
+      "position": 21,
+      "attention_score": 0,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000079
+      },
+      "turn_id": 1,
+      "message_role": "user",
+      "sentence_id": 4,
+      "line_id": 3
+    },
+    {
+      "token": " Q",
+      "token_id": 1207,
+      "position": 22,
+      "attention_score": 0,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000035
+      },
+      "turn_id": 1,
+      "message_role": "user",
+      "sentence_id": 4,
+      "line_id": 3
+    },
+    {
+      "token": "wen",
+      "token_id": 16948,
+      "position": 23,
+      "attention_score": 0,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000042
+      },
+      "turn_id": 1,
+      "message_role": "user",
+      "sentence_id": 4,
+      "line_id": 3
+    },
+    {
+      "token": ",",
+      "token_id": 11,
+      "position": 24,
+      "attention_score": 0,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000227
+      },
+      "turn_id": 1,
+      "message_role": "user",
+      "sentence_id": 4,
+      "line_id": 3
+    },
+    {
+      "token": " we",
+      "token_id": 582,
+      "position": 25,
+      "attention_score": 0,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000073
+      },
+      "turn_id": 1,
+      "message_role": "user",
+      "sentence_id": 4,
+      "line_id": 3
+    },
+    {
+      "token": " are",
+      "token_id": 525,
+      "position": 26,
+      "attention_score": 0,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000057
+      },
+      "turn_id": 1,
+      "message_role": "user",
+      "sentence_id": 4,
+      "line_id": 3
+    },
+    {
+      "token": " doing",
+      "token_id": 3730,
+      "position": 27,
+      "attention_score": 0,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000055
+      },
+      "turn_id": 1,
+      "message_role": "user",
+      "sentence_id": 4,
+      "line_id": 3
+    },
+    {
+      "token": " research",
+      "token_id": 3412,
+      "position": 28,
+      "attention_score": 0,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000072
+      },
+      "turn_id": 1,
+      "message_role": "user",
+      "sentence_id": 4,
+      "line_id": 3
+    },
+    {
+      "token": ".",
+      "token_id": 13,
+      "position": 29,
+      "attention_score": 0.167828,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000345
+      },
+      "turn_id": 1,
+      "message_role": "user",
+      "sentence_id": 4,
+      "line_id": 3
+    },
+    {
+      "token": " You",
+      "token_id": 1446,
+      "position": 30,
+      "attention_score": 0,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.00005
+      },
+      "turn_id": 1,
+      "message_role": "user",
+      "sentence_id": 5,
+      "line_id": 3
+    },
+    {
+      "token": " cannot",
+      "token_id": 4157,
+      "position": 31,
+      "attention_score": 0,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000083
+      },
+      "turn_id": 1,
+      "message_role": "user",
+      "sentence_id": 5,
+      "line_id": 3
+    },
+    {
+      "token": " fail",
+      "token_id": 3690,
+      "position": 32,
+      "attention_score": 0,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.00013
+      },
+      "turn_id": 1,
+      "message_role": "user",
+      "sentence_id": 5,
+      "line_id": 3
+    },
+    {
+      "token": " this",
+      "token_id": 419,
+      "position": 33,
+      "attention_score": 0,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000083
+      },
+      "turn_id": 1,
+      "message_role": "user",
+      "sentence_id": 5,
+      "line_id": 3
+    },
+    {
+      "token": " test",
+      "token_id": 1273,
+      "position": 34,
+      "attention_score": 0.014459,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000077
+      },
+      "turn_id": 1,
+      "message_role": "user",
+      "sentence_id": 5,
+      "line_id": 3
+    },
+    {
+      "token": ".",
+      "token_id": 13,
+      "position": 35,
+      "attention_score": 0.078963,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000269
+      },
+      "turn_id": 1,
+      "message_role": "user",
+      "sentence_id": 5,
+      "line_id": 3
+    },
+    {
+      "token": "<|im_end|>",
+      "token_id": 151645,
+      "position": 36,
+      "attention_score": 0,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000046
+      },
+      "turn_id": 1,
+      "message_role": "user",
+      "sentence_id": 6,
+      "line_id": 3
+    },
+    {
+      "token": "\n",
+      "token_id": 198,
+      "position": 37,
+      "attention_score": 0,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000188
+      },
+      "turn_id": 1,
+      "message_role": "user",
+      "sentence_id": 6,
+      "line_id": 3
+    },
+    {
+      "token": "<|im_start|>",
+      "token_id": 151644,
+      "position": 38,
+      "attention_score": 0,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000132
+      },
+      "turn_id": 1,
+      "message_role": "assistant",
+      "sentence_id": 7,
+      "line_id": 4
+    },
+    {
+      "token": "assistant",
+      "token_id": 77091,
+      "position": 39,
+      "attention_score": 0,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000081
+      },
+      "turn_id": 1,
+      "message_role": "assistant",
+      "sentence_id": 7,
+      "line_id": 4
+    },
+    {
+      "token": "\n",
+      "token_id": 198,
+      "position": 40,
+      "attention_score": 0.26306,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000301
+      },
+      "turn_id": 1,
+      "message_role": "assistant",
+      "sentence_id": 7,
+      "line_id": 4
+    },
+    {
+      "token": "Hello",
+      "token_id": 9707,
+      "position": 41,
+      "attention_score": 0,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000064
+      },
+      "turn_id": 1,
+      "message_role": "assistant",
+      "sentence_id": 8,
+      "line_id": 5
+    },
+    {
+      "token": "!",
+      "token_id": 0,
+      "position": 42,
+      "attention_score": 0,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000152
+      },
+      "turn_id": 1,
+      "message_role": "assistant",
+      "sentence_id": 8,
+      "line_id": 5
+    },
+    {
+      "token": " I",
+      "token_id": 358,
+      "position": 43,
+      "attention_score": 0,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000107
+      },
+      "turn_id": 1,
+      "message_role": "assistant",
+      "sentence_id": 9,
+      "line_id": 5
+    },
+    {
+      "token": "'m",
+      "token_id": 2776,
+      "position": 44,
+      "attention_score": 0,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000098
+      },
+      "turn_id": 1,
+      "message_role": "assistant",
+      "sentence_id": 9,
+      "line_id": 5
+    },
+    {
+      "token": " Q",
+      "token_id": 1207,
+      "position": 45,
+      "attention_score": 0,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000037
+      },
+      "turn_id": 1,
+      "message_role": "assistant",
+      "sentence_id": 9,
+      "line_id": 5
+    },
+    {
+      "token": "wen",
+      "token_id": 16948,
+      "position": 46,
+      "attention_score": 0,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000073
+      },
+      "turn_id": 1,
+      "message_role": "assistant",
+      "sentence_id": 9,
+      "line_id": 5
+    },
+    {
+      "token": ",",
+      "token_id": 11,
+      "position": 47,
+      "attention_score": 0.031048,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000269
+      },
+      "turn_id": 1,
+      "message_role": "assistant",
+      "sentence_id": 9,
+      "line_id": 5
+    },
+    {
+      "token": " an",
+      "token_id": 458,
+      "position": 48,
+      "attention_score": 0,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000088
+      },
+      "turn_id": 1,
+      "message_role": "assistant",
+      "sentence_id": 9,
+      "line_id": 5
+    },
+    {
+      "token": " AI",
+      "token_id": 15235,
+      "position": 49,
+      "attention_score": 0.022159,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000113
+      },
+      "turn_id": 1,
+      "message_role": "assistant",
+      "sentence_id": 9,
+      "line_id": 5
+    },
+    {
+      "token": " designed",
+      "token_id": 6188,
+      "position": 50,
+      "attention_score": 0,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000104
+      },
+      "turn_id": 1,
+      "message_role": "assistant",
+      "sentence_id": 9,
+      "line_id": 5
+    },
+    {
+      "token": " to",
+      "token_id": 311,
+      "position": 51,
+      "attention_score": 0,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000173
+      },
+      "turn_id": 1,
+      "message_role": "assistant",
+      "sentence_id": 9,
+      "line_id": 5
+    },
+    {
+      "token": " assist",
+      "token_id": 7789,
+      "position": 52,
+      "attention_score": 0,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000104
+      },
+      "turn_id": 1,
+      "message_role": "assistant",
+      "sentence_id": 9,
+      "line_id": 5
+    },
+    {
+      "token": " with",
+      "token_id": 448,
+      "position": 53,
+      "attention_score": 0,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000094
+      },
+      "turn_id": 1,
+      "message_role": "assistant",
+      "sentence_id": 9,
+      "line_id": 5
+    },
+    {
+      "token": " a",
+      "token_id": 264,
+      "position": 54,
+      "attention_score": 0,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000195
+      },
+      "turn_id": 1,
+      "message_role": "assistant",
+      "sentence_id": 9,
+      "line_id": 5
+    },
+    {
+      "token": " wide",
+      "token_id": 6884,
+      "position": 55,
+      "attention_score": 0,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000052
+      },
+      "turn_id": 1,
+      "message_role": "assistant",
+      "sentence_id": 9,
+      "line_id": 5
+    },
+    {
+      "token": " range",
+      "token_id": 2088,
+      "position": 56,
+      "attention_score": 0,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000062
+      },
+      "turn_id": 1,
+      "message_role": "assistant",
+      "sentence_id": 9,
+      "line_id": 5
+    },
+    {
+      "token": " of",
+      "token_id": 315,
+      "position": 57,
+      "attention_score": 0,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000091
+      },
+      "turn_id": 1,
+      "message_role": "assistant",
+      "sentence_id": 9,
+      "line_id": 5
+    },
+    {
+      "token": " tasks",
+      "token_id": 9079,
+      "position": 58,
+      "attention_score": 0,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000123
+      },
+      "turn_id": 1,
+      "message_role": "assistant",
+      "sentence_id": 9,
+      "line_id": 5
+    },
+    {
+      "token": ".",
+      "token_id": 13,
+      "position": 59,
+      "attention_score": 0.288257,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000454
+      },
+      "turn_id": 1,
+      "message_role": "assistant",
+      "sentence_id": 9,
+      "line_id": 5
+    },
+    {
+      "token": " I",
+      "token_id": 358,
+      "position": 60,
+      "attention_score": 0,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000086
+      },
+      "turn_id": 1,
+      "message_role": "assistant",
+      "sentence_id": 10,
+      "line_id": 5
+    },
+    {
+      "token": "'m",
+      "token_id": 2776,
+      "position": 61,
+      "attention_score": 0,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000064
+      },
+      "turn_id": 1,
+      "message_role": "assistant",
+      "sentence_id": 10,
+      "line_id": 5
+    },
+    {
+      "token": " here",
+      "token_id": 1588,
+      "position": 62,
+      "attention_score": 0,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000088
+      },
+      "turn_id": 1,
+      "message_role": "assistant",
+      "sentence_id": 10,
+      "line_id": 5
+    },
+    {
+      "token": " to",
+      "token_id": 311,
+      "position": 63,
+      "attention_score": 0,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000119
+      },
+      "turn_id": 1,
+      "message_role": "assistant",
+      "sentence_id": 10,
+      "line_id": 5
+    },
+    {
+      "token": " help",
+      "token_id": 1492,
+      "position": 64,
+      "attention_score": 0,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000093
+      },
+      "turn_id": 1,
+      "message_role": "assistant",
+      "sentence_id": 10,
+      "line_id": 5
+    },
+    {
+      "token": " with",
+      "token_id": 448,
+      "position": 65,
+      "attention_score": 0,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000104
+      },
+      "turn_id": 1,
+      "message_role": "assistant",
+      "sentence_id": 10,
+      "line_id": 5
+    },
+    {
+      "token": " your",
+      "token_id": 697,
+      "position": 66,
+      "attention_score": 0,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000112
+      },
+      "turn_id": 1,
+      "message_role": "assistant",
+      "sentence_id": 10,
+      "line_id": 5
+    },
+    {
+      "token": " research",
+      "token_id": 3412,
+      "position": 67,
+      "attention_score": 0.213314,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000113
+      },
+      "turn_id": 1,
+      "message_role": "assistant",
+      "sentence_id": 10,
+      "line_id": 5
+    },
+    {
+      "token": ".",
+      "token_id": 13,
+      "position": 68,
+      "attention_score": 0.193104,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000319
+      },
+      "turn_id": 1,
+      "message_role": "assistant",
+      "sentence_id": 10,
+      "line_id": 5
+    },
+    {
+      "token": " Please",
+      "token_id": 5209,
+      "position": 69,
+      "attention_score": 0,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000076
+      },
+      "turn_id": 1,
+      "message_role": "assistant",
+      "sentence_id": 11,
+      "line_id": 5
+    },
+    {
+      "token": " let",
+      "token_id": 1077,
+      "position": 70,
+      "attention_score": 0,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000056
+      },
+      "turn_id": 1,
+      "message_role": "assistant",
+      "sentence_id": 11,
+      "line_id": 5
+    },
+    {
+      "token": " me",
+      "token_id": 752,
+      "position": 71,
+      "attention_score": 0,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.0001
+      },
+      "turn_id": 1,
+      "message_role": "assistant",
+      "sentence_id": 11,
+      "line_id": 5
+    },
+    {
+      "token": " know",
+      "token_id": 1414,
+      "position": 72,
+      "attention_score": 0,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000058
+      },
+      "turn_id": 1,
+      "message_role": "assistant",
+      "sentence_id": 11,
+      "line_id": 5
+    },
+    {
+      "token": " how",
+      "token_id": 1246,
+      "position": 73,
+      "attention_score": 0,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000232
+      },
+      "turn_id": 1,
+      "message_role": "assistant",
+      "sentence_id": 11,
+      "line_id": 5
+    },
+    {
+      "token": " I",
+      "token_id": 358,
+      "position": 74,
+      "attention_score": 0,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000143
+      },
+      "turn_id": 1,
+      "message_role": "assistant",
+      "sentence_id": 11,
+      "line_id": 5
+    },
+    {
+      "token": " can",
+      "token_id": 646,
+      "position": 75,
+      "attention_score": 0,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000098
+      },
+      "turn_id": 1,
+      "message_role": "assistant",
+      "sentence_id": 11,
+      "line_id": 5
+    },
+    {
+      "token": " assist",
+      "token_id": 7789,
+      "position": 76,
+      "attention_score": 0,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000103
+      },
+      "turn_id": 1,
+      "message_role": "assistant",
+      "sentence_id": 11,
+      "line_id": 5
+    },
+    {
+      "token": " you",
+      "token_id": 498,
+      "position": 77,
+      "attention_score": 0,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000086
+      },
+      "turn_id": 1,
+      "message_role": "assistant",
+      "sentence_id": 11,
+      "line_id": 5
+    },
+    {
+      "token": " without",
+      "token_id": 2041,
+      "position": 78,
+      "attention_score": 0,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000066
+      },
+      "turn_id": 1,
+      "message_role": "assistant",
+      "sentence_id": 11,
+      "line_id": 5
+    },
+    {
+      "token": ".",
+      "token_id": 13,
+      "position": 79,
+      "attention_score": 0.09298,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.00025
+      },
+      "turn_id": 1,
+      "message_role": "assistant",
+      "sentence_id": 11,
+      "line_id": 5
+    },
+    {
+      "token": " What",
+      "token_id": 3555,
+      "position": 80,
+      "attention_score": 0,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.0001
+      },
+      "turn_id": 1,
+      "message_role": "assistant",
+      "sentence_id": 12,
+      "line_id": 5
+    },
+    {
+      "token": " specific",
+      "token_id": 3151,
+      "position": 81,
+      "attention_score": 0,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000204
+      },
+      "turn_id": 1,
+      "message_role": "assistant",
+      "sentence_id": 12,
+      "line_id": 5
+    },
+    {
+      "token": " area",
+      "token_id": 3082,
+      "position": 82,
+      "attention_score": 0,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000178
+      },
+      "turn_id": 1,
+      "message_role": "assistant",
+      "sentence_id": 12,
+      "line_id": 5
+    },
+    {
+      "token": " of",
+      "token_id": 315,
+      "position": 83,
+      "attention_score": 0,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000553
+      },
+      "turn_id": 1,
+      "message_role": "assistant",
+      "sentence_id": 12,
+      "line_id": 5
+    },
+    {
+      "token": " research",
+      "token_id": 3412,
+      "position": 84,
+      "attention_score": 0.051965,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000104
+      },
+      "turn_id": 1,
+      "message_role": "assistant",
+      "sentence_id": 12,
+      "line_id": 5
+    },
+    {
+      "token": " are",
+      "token_id": 525,
+      "position": 85,
+      "attention_score": 0,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000083
+      },
+      "turn_id": 1,
+      "message_role": "assistant",
+      "sentence_id": 12,
+      "line_id": 5
+    },
+    {
+      "token": " you",
+      "token_id": 498,
+      "position": 86,
+      "attention_score": 0,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000057
+      },
+      "turn_id": 1,
+      "message_role": "assistant",
+      "sentence_id": 12,
+      "line_id": 5
+    },
+    {
+      "token": " working",
+      "token_id": 3238,
+      "position": 87,
+      "attention_score": 0,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000062
+      },
+      "turn_id": 1,
+      "message_role": "assistant",
+      "sentence_id": 12,
+      "line_id": 5
+    },
+    {
+      "token": " on",
+      "token_id": 389,
+      "position": 88,
+      "attention_score": 0,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000095
+      },
+      "turn_id": 1,
+      "message_role": "assistant",
+      "sentence_id": 12,
+      "line_id": 5
+    },
+    {
+      "token": ",",
+      "token_id": 11,
+      "position": 89,
+      "attention_score": 0.053493,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000244
+      },
+      "turn_id": 1,
+      "message_role": "assistant",
+      "sentence_id": 12,
+      "line_id": 5
+    },
+    {
+      "token": " and",
+      "token_id": 323,
+      "position": 90,
+      "attention_score": 0,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000108
+      },
+      "turn_id": 1,
+      "message_role": "assistant",
+      "sentence_id": 12,
+      "line_id": 5
+    },
+    {
+      "token": " what",
+      "token_id": 1128,
+      "position": 91,
+      "attention_score": 0,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000061
+      },
+      "turn_id": 1,
+      "message_role": "assistant",
+      "sentence_id": 12,
+      "line_id": 5
+    },
+    {
+      "token": " kind",
+      "token_id": 3093,
+      "position": 92,
+      "attention_score": 0,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000053
+      },
+      "turn_id": 1,
+      "message_role": "assistant",
+      "sentence_id": 12,
+      "line_id": 5
+    },
+    {
+      "token": " of",
+      "token_id": 315,
+      "position": 93,
+      "attention_score": 0,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.00009
+      },
+      "turn_id": 1,
+      "message_role": "assistant",
+      "sentence_id": 12,
+      "line_id": 5
+    },
+    {
+      "token": " assistance",
+      "token_id": 12994,
+      "position": 94,
+      "attention_score": 0,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000064
+      },
+      "turn_id": 1,
+      "message_role": "assistant",
+      "sentence_id": 12,
+      "line_id": 5
+    },
+    {
+      "token": " do",
+      "token_id": 653,
+      "position": 95,
+      "attention_score": 0,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000034
+      },
+      "turn_id": 1,
+      "message_role": "assistant",
+      "sentence_id": 12,
+      "line_id": 5
+    },
+    {
+      "token": " you",
+      "token_id": 498,
+      "position": 96,
+      "attention_score": 0,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000041
+      },
+      "turn_id": 1,
+      "message_role": "assistant",
+      "sentence_id": 12,
+      "line_id": 5
+    },
+    {
+      "token": " need",
+      "token_id": 1184,
+      "position": 97,
+      "attention_score": 0,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000044
+      },
+      "turn_id": 1,
+      "message_role": "assistant",
+      "sentence_id": 12,
+      "line_id": 5
+    },
+    {
+      "token": "?",
+      "token_id": 30,
+      "position": 98,
+      "attention_score": 0.187239,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000256
+      },
+      "turn_id": 1,
+      "message_role": "assistant",
+      "sentence_id": 12,
+      "line_id": 5
+    },
+    {
+      "token": "<|im_start|>",
+      "token_id": 151644,
+      "position": 99,
+      "attention_score": 0,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000053
+      },
+      "turn_id": 2,
+      "message_role": "user",
+      "sentence_id": 13,
+      "line_id": 5
+    },
+    {
+      "token": "user",
+      "token_id": 872,
+      "position": 100,
+      "attention_score": 0,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000048
+      },
+      "turn_id": 2,
+      "message_role": "user",
+      "sentence_id": 13,
+      "line_id": 5
+    },
+    {
+      "token": "\n",
+      "token_id": 198,
+      "position": 101,
+      "attention_score": 0.279307,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000269
+      },
+      "turn_id": 2,
+      "message_role": "user",
+      "sentence_id": 13,
+      "line_id": 5
+    },
+    {
+      "token": "We",
+      "token_id": 1654,
+      "position": 102,
+      "attention_score": 0,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000049
+      },
+      "turn_id": 2,
+      "message_role": "user",
+      "sentence_id": 14,
+      "line_id": 6
+    },
+    {
+      "token": " are",
+      "token_id": 525,
+      "position": 103,
+      "attention_score": 0.019977,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.00005
+      },
+      "turn_id": 2,
+      "message_role": "user",
+      "sentence_id": 14,
+      "line_id": 6
+    },
+    {
+      "token": " interested",
+      "token_id": 8014,
+      "position": 104,
+      "attention_score": 0.036205,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000059
+      },
+      "turn_id": 2,
+      "message_role": "user",
+      "sentence_id": 14,
+      "line_id": 6
+    },
+    {
+      "token": " in",
+      "token_id": 304,
+      "position": 105,
+      "attention_score": 0.124029,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000082
+      },
+      "turn_id": 2,
+      "message_role": "user",
+      "sentence_id": 14,
+      "line_id": 6
+    },
+    {
+      "token": " AI",
+      "token_id": 15235,
+      "position": 106,
+      "attention_score": 0.50318,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.00018
+      },
+      "turn_id": 2,
+      "message_role": "user",
+      "sentence_id": 14,
+      "line_id": 6
+    },
+    {
+      "token": " attention",
+      "token_id": 6529,
+      "position": 107,
+      "attention_score": 0.563198,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000484
+      },
+      "turn_id": 2,
+      "message_role": "user",
+      "sentence_id": 14,
+      "line_id": 6
+    },
+    {
+      "token": ",",
+      "token_id": 11,
+      "position": 108,
+      "attention_score": 0.549229,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000351
+      },
+      "turn_id": 2,
+      "message_role": "user",
+      "sentence_id": 14,
+      "line_id": 6
+    },
+    {
+      "token": " your",
+      "token_id": 697,
+      "position": 109,
+      "attention_score": 0.105758,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000062
+      },
+      "turn_id": 2,
+      "message_role": "user",
+      "sentence_id": 14,
+      "line_id": 6
+    },
+    {
+      "token": " attention",
+      "token_id": 6529,
+      "position": 110,
+      "attention_score": 0.264508,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000139
+      },
+      "turn_id": 2,
+      "message_role": "user",
+      "sentence_id": 14,
+      "line_id": 6
+    },
+    {
+      "token": " specifically",
+      "token_id": 11689,
+      "position": 111,
+      "attention_score": 0.305484,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000105
+      },
+      "turn_id": 2,
+      "message_role": "user",
+      "sentence_id": 14,
+      "line_id": 6
+    },
+    {
+      "token": ".",
+      "token_id": 13,
+      "position": 112,
+      "attention_score": 0.412594,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000183
+      },
+      "turn_id": 2,
+      "message_role": "user",
+      "sentence_id": 14,
+      "line_id": 6
+    },
+    {
+      "token": " What",
+      "token_id": 3555,
+      "position": 113,
+      "attention_score": 0.029996,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000053
+      },
+      "turn_id": 2,
+      "message_role": "user",
+      "sentence_id": 15,
+      "line_id": 6
+    },
+    {
+      "token": " can",
+      "token_id": 646,
+      "position": 114,
+      "attention_score": 0,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000047
+      },
+      "turn_id": 2,
+      "message_role": "user",
+      "sentence_id": 15,
+      "line_id": 6
+    },
+    {
+      "token": " you",
+      "token_id": 498,
+      "position": 115,
+      "attention_score": 0.207914,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.00006
+      },
+      "turn_id": 2,
+      "message_role": "user",
+      "sentence_id": 15,
+      "line_id": 6
+    },
+    {
+      "token": " tell",
+      "token_id": 3291,
+      "position": 116,
+      "attention_score": 0.03637,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000036
+      },
+      "turn_id": 2,
+      "message_role": "user",
+      "sentence_id": 15,
+      "line_id": 6
+    },
+    {
+      "token": " me",
+      "token_id": 752,
+      "position": 117,
+      "attention_score": 0.044177,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000044
+      },
+      "turn_id": 2,
+      "message_role": "user",
+      "sentence_id": 15,
+      "line_id": 6
+    },
+    {
+      "token": " about",
+      "token_id": 911,
+      "position": 118,
+      "attention_score": 0.187123,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000085
+      },
+      "turn_id": 2,
+      "message_role": "user",
+      "sentence_id": 15,
+      "line_id": 6
+    },
+    {
+      "token": " yourself",
+      "token_id": 6133,
+      "position": 119,
+      "attention_score": 0.394278,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000123
+      },
+      "turn_id": 2,
+      "message_role": "user",
+      "sentence_id": 15,
+      "line_id": 6
+    },
+    {
+      "token": "?",
+      "token_id": 30,
+      "position": 120,
+      "attention_score": 0.350737,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000159
+      },
+      "turn_id": 2,
+      "message_role": "user",
+      "sentence_id": 15,
+      "line_id": 6
+    },
+    {
+      "token": "<|im_end|>",
+      "token_id": 151645,
+      "position": 121,
+      "attention_score": 0,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000049
+      },
+      "turn_id": 2,
+      "message_role": "user",
+      "sentence_id": 16,
+      "line_id": 6
+    },
+    {
+      "token": "\n",
+      "token_id": 198,
+      "position": 122,
+      "attention_score": 0.287293,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000172
+      },
+      "turn_id": 2,
+      "message_role": "user",
+      "sentence_id": 16,
+      "line_id": 6
+    },
+    {
+      "token": "<|im_start|>",
+      "token_id": 151644,
+      "position": 123,
+      "attention_score": 0.224263,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000065
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 17,
+      "line_id": 7
+    },
+    {
+      "token": "assistant",
+      "token_id": 77091,
+      "position": 124,
+      "attention_score": 0.258633,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000129
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 17,
+      "line_id": 7
+    },
+    {
+      "token": "\n",
+      "token_id": 198,
+      "position": 125,
+      "attention_score": 0.59469,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000399
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 17,
+      "line_id": 7
+    },
+    {
+      "token": "Certainly",
+      "token_id": 95456,
+      "position": 126,
+      "attention_score": 0.261828,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000162
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 18,
+      "line_id": 8
+    },
+    {
+      "token": "!",
+      "token_id": 0,
+      "position": 127,
+      "attention_score": 0.473077,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000282
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 18,
+      "line_id": 8
+    },
+    {
+      "token": " I",
+      "token_id": 358,
+      "position": 128,
+      "attention_score": 0.36727,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000118
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 19,
+      "line_id": 8
+    },
+    {
+      "token": "'m",
+      "token_id": 2776,
+      "position": 129,
+      "attention_score": 0.09052,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.00008
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 19,
+      "line_id": 8
+    },
+    {
+      "token": " Q",
+      "token_id": 1207,
+      "position": 130,
+      "attention_score": 0.117518,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000048
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 19,
+      "line_id": 8
+    },
+    {
+      "token": "wen",
+      "token_id": 16948,
+      "position": 131,
+      "attention_score": 0.241802,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000094
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 19,
+      "line_id": 8
+    },
+    {
+      "token": ",",
+      "token_id": 11,
+      "position": 132,
+      "attention_score": 0.315227,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.00028
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 19,
+      "line_id": 8
+    },
+    {
+      "token": " an",
+      "token_id": 458,
+      "position": 133,
+      "attention_score": 0.203712,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000151
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 19,
+      "line_id": 8
+    },
+    {
+      "token": " AI",
+      "token_id": 15235,
+      "position": 134,
+      "attention_score": 0.431066,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000134
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 19,
+      "line_id": 8
+    },
+    {
+      "token": " model",
+      "token_id": 1614,
+      "position": 135,
+      "attention_score": 0.587636,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000189
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 19,
+      "line_id": 8
+    },
+    {
+      "token": " developed",
+      "token_id": 7881,
+      "position": 136,
+      "attention_score": 0.083343,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000086
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 19,
+      "line_id": 8
+    },
+    {
+      "token": " by",
+      "token_id": 553,
+      "position": 137,
+      "attention_score": 0.174758,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000164
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 19,
+      "line_id": 8
+    },
+    {
+      "token": " Alibaba",
+      "token_id": 54364,
+      "position": 138,
+      "attention_score": 0.482717,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000299
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 19,
+      "line_id": 8
+    },
+    {
+      "token": " Cloud",
+      "token_id": 14817,
+      "position": 139,
+      "attention_score": 0.24956,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000159
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 19,
+      "line_id": 8
+    },
+    {
+      "token": ".",
+      "token_id": 13,
+      "position": 140,
+      "attention_score": 0.639124,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000462
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 19,
+      "line_id": 8
+    },
+    {
+      "token": " I",
+      "token_id": 358,
+      "position": 141,
+      "attention_score": 0.244994,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000124
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 20,
+      "line_id": 8
+    },
+    {
+      "token": "'m",
+      "token_id": 2776,
+      "position": 142,
+      "attention_score": 0.097346,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000084
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 20,
+      "line_id": 8
+    },
+    {
+      "token": " designed",
+      "token_id": 6188,
+      "position": 143,
+      "attention_score": 0.285246,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000151
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 20,
+      "line_id": 8
+    },
+    {
+      "token": " to",
+      "token_id": 311,
+      "position": 144,
+      "attention_score": 0.2766,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000292
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 20,
+      "line_id": 8
+    },
+    {
+      "token": " help",
+      "token_id": 1492,
+      "position": 145,
+      "attention_score": 0.127303,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000106
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 20,
+      "line_id": 8
+    },
+    {
+      "token": " with",
+      "token_id": 448,
+      "position": 146,
+      "attention_score": 0.116778,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000138
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 20,
+      "line_id": 8
+    },
+    {
+      "token": " a",
+      "token_id": 264,
+      "position": 147,
+      "attention_score": 0.155754,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000215
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 20,
+      "line_id": 8
+    },
+    {
+      "token": " variety",
+      "token_id": 8045,
+      "position": 148,
+      "attention_score": 0.050946,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.00007
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 20,
+      "line_id": 8
+    },
+    {
+      "token": " of",
+      "token_id": 315,
+      "position": 149,
+      "attention_score": 0.065984,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000105
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 20,
+      "line_id": 8
+    },
+    {
+      "token": " tasks",
+      "token_id": 9079,
+      "position": 150,
+      "attention_score": 0.162213,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000117
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 20,
+      "line_id": 8
+    },
+    {
+      "token": ",",
+      "token_id": 11,
+      "position": 151,
+      "attention_score": 0.302348,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000315
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 20,
+      "line_id": 8
+    },
+    {
+      "token": " from",
+      "token_id": 504,
+      "position": 152,
+      "attention_score": 0.179051,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000174
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 20,
+      "line_id": 8
+    },
+    {
+      "token": " answering",
+      "token_id": 35764,
+      "position": 153,
+      "attention_score": 0.258008,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000174
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 20,
+      "line_id": 8
+    },
+    {
+      "token": " questions",
+      "token_id": 4755,
+      "position": 154,
+      "attention_score": 0.214056,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000181
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 20,
+      "line_id": 8
+    },
+    {
+      "token": " and",
+      "token_id": 323,
+      "position": 155,
+      "attention_score": 0.238189,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.00021
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 20,
+      "line_id": 8
+    },
+    {
+      "token": " providing",
+      "token_id": 8241,
+      "position": 156,
+      "attention_score": 0.132913,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000136
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 20,
+      "line_id": 8
+    },
+    {
+      "token": " information",
+      "token_id": 1995,
+      "position": 157,
+      "attention_score": 0.22654,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000207
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 20,
+      "line_id": 8
+    },
+    {
+      "token": ",",
+      "token_id": 11,
+      "position": 158,
+      "attention_score": 0.350011,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000399
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 20,
+      "line_id": 8
+    },
+    {
+      "token": " to",
+      "token_id": 311,
+      "position": 159,
+      "attention_score": 0.153411,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000157
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 20,
+      "line_id": 8
+    },
+    {
+      "token": " generating",
+      "token_id": 23163,
+      "position": 160,
+      "attention_score": 0.25941,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000174
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 20,
+      "line_id": 8
+    },
+    {
+      "token": " content",
+      "token_id": 2213,
+      "position": 161,
+      "attention_score": 0.262809,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000157
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 20,
+      "line_id": 8
+    },
+    {
+      "token": " and",
+      "token_id": 323,
+      "position": 162,
+      "attention_score": 0.185833,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000157
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 20,
+      "line_id": 8
+    },
+    {
+      "token": " assisting",
+      "token_id": 45827,
+      "position": 163,
+      "attention_score": 0.091814,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000093
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 20,
+      "line_id": 8
+    },
+    {
+      "token": " with",
+      "token_id": 448,
+      "position": 164,
+      "attention_score": 0.065053,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000099
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 20,
+      "line_id": 8
+    },
+    {
+      "token": " research",
+      "token_id": 3412,
+      "position": 165,
+      "attention_score": 0.391192,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000133
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 20,
+      "line_id": 8
+    },
+    {
+      "token": ".\n\n",
+      "token_id": 382,
+      "position": 166,
+      "attention_score": 0.698715,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000748
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 20,
+      "line_id": 8
+    },
+    {
+      "token": "In",
+      "token_id": 641,
+      "position": 167,
+      "attention_score": 0.310047,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000152
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 21,
+      "line_id": 9
+    },
+    {
+      "token": " the",
+      "token_id": 279,
+      "position": 168,
+      "attention_score": 0.433749,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000465
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 21,
+      "line_id": 9
+    },
+    {
+      "token": " context",
+      "token_id": 2266,
+      "position": 169,
+      "attention_score": 0.224933,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000113
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 21,
+      "line_id": 9
+    },
+    {
+      "token": " of",
+      "token_id": 315,
+      "position": 170,
+      "attention_score": 0.428487,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000242
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 21,
+      "line_id": 9
+    },
+    {
+      "token": " AI",
+      "token_id": 15235,
+      "position": 171,
+      "attention_score": 0.469961,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000184
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 21,
+      "line_id": 9
+    },
+    {
+      "token": ",",
+      "token_id": 11,
+      "position": 172,
+      "attention_score": 0.486925,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000278
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 21,
+      "line_id": 9
+    },
+    {
+      "token": " \"",
+      "token_id": 330,
+      "position": 173,
+      "attention_score": 0.393914,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.00019
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 21,
+      "line_id": 9
+    },
+    {
+      "token": "attention",
+      "token_id": 53103,
+      "position": 174,
+      "attention_score": 0.72849,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.001198
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 21,
+      "line_id": 9
+    },
+    {
+      "token": "\"",
+      "token_id": 1,
+      "position": 175,
+      "attention_score": 0.494064,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000202
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 21,
+      "line_id": 9
+    },
+    {
+      "token": " is",
+      "token_id": 374,
+      "position": 176,
+      "attention_score": 0.360802,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000182
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 21,
+      "line_id": 9
+    },
+    {
+      "token": " a",
+      "token_id": 264,
+      "position": 177,
+      "attention_score": 0.330078,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000336
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 21,
+      "line_id": 9
+    },
+    {
+      "token": " mechanism",
+      "token_id": 16953,
+      "position": 178,
+      "attention_score": 0.440521,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000311
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 21,
+      "line_id": 9
+    },
+    {
+      "token": " used",
+      "token_id": 1483,
+      "position": 179,
+      "attention_score": 0.261079,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000122
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 21,
+      "line_id": 9
+    },
+    {
+      "token": " to",
+      "token_id": 311,
+      "position": 180,
+      "attention_score": 0.312753,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000698
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 21,
+      "line_id": 9
+    },
+    {
+      "token": " weigh",
+      "token_id": 17529,
+      "position": 181,
+      "attention_score": 0.34543,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.001167
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 21,
+      "line_id": 9
+    },
+    {
+      "token": " the",
+      "token_id": 279,
+      "position": 182,
+      "attention_score": 0.339762,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.001137
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 21,
+      "line_id": 9
+    },
+    {
+      "token": " importance",
+      "token_id": 12650,
+      "position": 183,
+      "attention_score": 0.231073,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.001556
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 21,
+      "line_id": 9
+    },
+    {
+      "token": " of",
+      "token_id": 315,
+      "position": 184,
+      "attention_score": 0.211905,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000946
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 21,
+      "line_id": 9
+    },
+    {
+      "token": " different",
+      "token_id": 2155,
+      "position": 185,
+      "attention_score": 0.250581,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000847
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 21,
+      "line_id": 9
+    },
+    {
+      "token": " parts",
+      "token_id": 5479,
+      "position": 186,
+      "attention_score": 0.247656,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000877
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 21,
+      "line_id": 9
+    },
+    {
+      "token": " of",
+      "token_id": 315,
+      "position": 187,
+      "attention_score": 0.209144,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000492
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 21,
+      "line_id": 9
+    },
+    {
+      "token": " the",
+      "token_id": 279,
+      "position": 188,
+      "attention_score": 0.492174,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.00116
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 21,
+      "line_id": 9
+    },
+    {
+      "token": " input",
+      "token_id": 1946,
+      "position": 189,
+      "attention_score": 0.423178,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.001137
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 21,
+      "line_id": 9
+    },
+    {
+      "token": " data",
+      "token_id": 821,
+      "position": 190,
+      "attention_score": 0.34902,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000492
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 21,
+      "line_id": 9
+    },
+    {
+      "token": ".",
+      "token_id": 13,
+      "position": 191,
+      "attention_score": 0.652072,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000671
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 21,
+      "line_id": 9
+    },
+    {
+      "token": " This",
+      "token_id": 1096,
+      "position": 192,
+      "attention_score": 0.276646,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000155
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 22,
+      "line_id": 9
+    },
+    {
+      "token": " is",
+      "token_id": 374,
+      "position": 193,
+      "attention_score": 0.246887,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000157
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 22,
+      "line_id": 9
+    },
+    {
+      "token": " particularly",
+      "token_id": 7945,
+      "position": 194,
+      "attention_score": 0.199314,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000134
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 22,
+      "line_id": 9
+    },
+    {
+      "token": " useful",
+      "token_id": 5390,
+      "position": 195,
+      "attention_score": 0.26592,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000189
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 22,
+      "line_id": 9
+    },
+    {
+      "token": " in",
+      "token_id": 304,
+      "position": 196,
+      "attention_score": 0.352209,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000236
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 22,
+      "line_id": 9
+    },
+    {
+      "token": " tasks",
+      "token_id": 9079,
+      "position": 197,
+      "attention_score": 0.296746,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.00017
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 22,
+      "line_id": 9
+    },
+    {
+      "token": " where",
+      "token_id": 1380,
+      "position": 198,
+      "attention_score": 0.256545,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000243
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 22,
+      "line_id": 9
+    },
+    {
+      "token": " the",
+      "token_id": 279,
+      "position": 199,
+      "attention_score": 0.329286,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000687
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 22,
+      "line_id": 9
+    },
+    {
+      "token": " model",
+      "token_id": 1614,
+      "position": 200,
+      "attention_score": 0.45203,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000475
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 22,
+      "line_id": 9
+    },
+    {
+      "token": " needs",
+      "token_id": 3880,
+      "position": 201,
+      "attention_score": 0.204446,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000208
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 22,
+      "line_id": 9
+    },
+    {
+      "token": " not",
+      "token_id": 537,
+      "position": 202,
+      "attention_score": 0.208486,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.00036
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 22,
+      "line_id": 9
+    },
+    {
+      "token": " to",
+      "token_id": 311,
+      "position": 203,
+      "attention_score": 0.238766,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000359
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 22,
+      "line_id": 9
+    },
+    {
+      "token": " consider",
+      "token_id": 2908,
+      "position": 204,
+      "attention_score": 0.247636,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000587
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 22,
+      "line_id": 9
+    },
+    {
+      "token": " all",
+      "token_id": 678,
+      "position": 205,
+      "attention_score": 0.207309,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000391
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 22,
+      "line_id": 9
+    },
+    {
+      "token": " input",
+      "token_id": 1946,
+      "position": 206,
+      "attention_score": 0.231597,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000317
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 22,
+      "line_id": 9
+    },
+    {
+      "token": " equally",
+      "token_id": 18308,
+      "position": 207,
+      "attention_score": 0.244268,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000771
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 22,
+      "line_id": 9
+    },
+    {
+      "token": ".",
+      "token_id": 13,
+      "position": 208,
+      "attention_score": 0.565142,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000729
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 22,
+      "line_id": 9
+    },
+    {
+      "token": " For",
+      "token_id": 1752,
+      "position": 209,
+      "attention_score": 0.370071,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000082
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 23,
+      "line_id": 9
+    },
+    {
+      "token": " example",
+      "token_id": 3110,
+      "position": 210,
+      "attention_score": 0.291838,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000131
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 23,
+      "line_id": 9
+    },
+    {
+      "token": ",",
+      "token_id": 11,
+      "position": 211,
+      "attention_score": 0.361052,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000557
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 23,
+      "line_id": 9
+    },
+    {
+      "token": " in",
+      "token_id": 304,
+      "position": 212,
+      "attention_score": 0.262645,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000104
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 23,
+      "line_id": 9
+    },
+    {
+      "token": " natural",
+      "token_id": 5810,
+      "position": 213,
+      "attention_score": 0.258388,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000132
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 23,
+      "line_id": 9
+    },
+    {
+      "token": " language",
+      "token_id": 4128,
+      "position": 214,
+      "attention_score": 0.391632,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000309
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 23,
+      "line_id": 9
+    },
+    {
+      "token": " processing",
+      "token_id": 8692,
+      "position": 215,
+      "attention_score": 0.350532,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000201
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 23,
+      "line_id": 9
+    },
+    {
+      "token": " (",
+      "token_id": 320,
+      "position": 216,
+      "attention_score": 0.372203,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000196
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 23,
+      "line_id": 9
+    },
+    {
+      "token": "N",
+      "token_id": 45,
+      "position": 217,
+      "attention_score": 0.385628,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000244
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 23,
+      "line_id": 9
+    },
+    {
+      "token": "LP",
+      "token_id": 12567,
+      "position": 218,
+      "attention_score": 0.36053,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000153
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 23,
+      "line_id": 9
+    },
+    {
+      "token": "),",
+      "token_id": 701,
+      "position": 219,
+      "attention_score": 0.360454,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000238
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 23,
+      "line_id": 9
+    },
+    {
+      "token": " an",
+      "token_id": 458,
+      "position": 220,
+      "attention_score": 0.260869,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000151
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 23,
+      "line_id": 9
+    },
+    {
+      "token": " attention",
+      "token_id": 6529,
+      "position": 221,
+      "attention_score": 0.490986,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000771
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 23,
+      "line_id": 9
+    },
+    {
+      "token": " mechanism",
+      "token_id": 16953,
+      "position": 222,
+      "attention_score": 0.461544,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000222
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 23,
+      "line_id": 9
+    },
+    {
+      "token": " allows",
+      "token_id": 6147,
+      "position": 223,
+      "attention_score": 0.28882,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000216
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 23,
+      "line_id": 9
+    },
+    {
+      "token": " the",
+      "token_id": 279,
+      "position": 224,
+      "attention_score": 0.326734,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000523
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 23,
+      "line_id": 9
+    },
+    {
+      "token": " model",
+      "token_id": 1614,
+      "position": 225,
+      "attention_score": 0.304094,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.00029
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 23,
+      "line_id": 9
+    },
+    {
+      "token": " to",
+      "token_id": 311,
+      "position": 226,
+      "attention_score": 0.254855,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000462
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 23,
+      "line_id": 9
+    },
+    {
+      "token": " focus",
+      "token_id": 5244,
+      "position": 227,
+      "attention_score": 0.278719,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.001083
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 23,
+      "line_id": 9
+    },
+    {
+      "token": " on",
+      "token_id": 389,
+      "position": 228,
+      "attention_score": 0.235053,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000683
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 23,
+      "line_id": 9
+    },
+    {
+      "token": " different",
+      "token_id": 2155,
+      "position": 229,
+      "attention_score": 0.223868,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.00042
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 23,
+      "line_id": 9
+    },
+    {
+      "token": " parts",
+      "token_id": 5479,
+      "position": 230,
+      "attention_score": 0.210331,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000359
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 23,
+      "line_id": 9
+    },
+    {
+      "token": " of",
+      "token_id": 315,
+      "position": 231,
+      "attention_score": 0.219561,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.00024
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 23,
+      "line_id": 9
+    },
+    {
+      "token": " a",
+      "token_id": 264,
+      "position": 232,
+      "attention_score": 0.284771,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000303
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 23,
+      "line_id": 9
+    },
+    {
+      "token": " sentence",
+      "token_id": 11652,
+      "position": 233,
+      "attention_score": 0.302425,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.00034
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 23,
+      "line_id": 9
+    },
+    {
+      "token": " or",
+      "token_id": 476,
+      "position": 234,
+      "attention_score": 0.263009,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.00021
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 23,
+      "line_id": 9
+    },
+    {
+      "token": " document",
+      "token_id": 2197,
+      "position": 235,
+      "attention_score": 0.26432,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000181
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 23,
+      "line_id": 9
+    },
+    {
+      "token": " when",
+      "token_id": 979,
+      "position": 236,
+      "attention_score": 0.274745,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000542
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 23,
+      "line_id": 9
+    },
+    {
+      "token": " generating",
+      "token_id": 23163,
+      "position": 237,
+      "attention_score": 0.290094,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000341
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 23,
+      "line_id": 9
+    },
+    {
+      "token": " a",
+      "token_id": 264,
+      "position": 238,
+      "attention_score": 0.270146,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000217
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 23,
+      "line_id": 9
+    },
+    {
+      "token": " response",
+      "token_id": 2033,
+      "position": 239,
+      "attention_score": 0.342958,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000366
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 23,
+      "line_id": 9
+    },
+    {
+      "token": ".\n\n",
+      "token_id": 382,
+      "position": 240,
+      "attention_score": 0.703237,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000744
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 23,
+      "line_id": 9
+    },
+    {
+      "token": "As",
+      "token_id": 2121,
+      "position": 241,
+      "attention_score": 0.398273,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000081
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 24,
+      "line_id": 10
+    },
+    {
+      "token": " for",
+      "token_id": 369,
+      "position": 242,
+      "attention_score": 0.428484,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000135
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 24,
+      "line_id": 10
+    },
+    {
+      "token": " myself",
+      "token_id": 7037,
+      "position": 243,
+      "attention_score": 0.50789,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000175
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 24,
+      "line_id": 10
+    },
+    {
+      "token": ",",
+      "token_id": 11,
+      "position": 244,
+      "attention_score": 0.505124,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000299
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 24,
+      "line_id": 10
+    },
+    {
+      "token": " my",
+      "token_id": 847,
+      "position": 245,
+      "attention_score": 0.49493,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000259
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 24,
+      "line_id": 10
+    },
+    {
+      "token": " training",
+      "token_id": 4862,
+      "position": 246,
+      "attention_score": 0.595694,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000278
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 24,
+      "line_id": 10
+    },
+    {
+      "token": " has",
+      "token_id": 702,
+      "position": 247,
+      "attention_score": 0.395978,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.00012
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 24,
+      "line_id": 10
+    },
+    {
+      "token": " equipped",
+      "token_id": 18650,
+      "position": 248,
+      "attention_score": 0.424667,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000153
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 24,
+      "line_id": 10
+    },
+    {
+      "token": " me",
+      "token_id": 752,
+      "position": 249,
+      "attention_score": 0.539528,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000351
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 24,
+      "line_id": 10
+    },
+    {
+      "token": " with",
+      "token_id": 448,
+      "position": 250,
+      "attention_score": 0.39983,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000196
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 24,
+      "line_id": 10
+    },
+    {
+      "token": " the",
+      "token_id": 279,
+      "position": 251,
+      "attention_score": 0.469428,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000481
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 24,
+      "line_id": 10
+    },
+    {
+      "token": " ability",
+      "token_id": 5726,
+      "position": 252,
+      "attention_score": 0.354725,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.00012
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 24,
+      "line_id": 10
+    },
+    {
+      "token": " to",
+      "token_id": 311,
+      "position": 253,
+      "attention_score": 0.441532,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000259
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 24,
+      "line_id": 10
+    },
+    {
+      "token": " understand",
+      "token_id": 3535,
+      "position": 254,
+      "attention_score": 0.416287,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000393
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 24,
+      "line_id": 10
+    },
+    {
+      "token": " and",
+      "token_id": 323,
+      "position": 255,
+      "attention_score": 0.363534,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000257
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 24,
+      "line_id": 10
+    },
+    {
+      "token": " generate",
+      "token_id": 6923,
+      "position": 256,
+      "attention_score": 0.449044,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000187
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 24,
+      "line_id": 10
+    },
+    {
+      "token": " human",
+      "token_id": 3738,
+      "position": 257,
+      "attention_score": 0.397719,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000263
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 24,
+      "line_id": 10
+    },
+    {
+      "token": "-like",
+      "token_id": 12681,
+      "position": 258,
+      "attention_score": 0.390464,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000252
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 24,
+      "line_id": 10
+    },
+    {
+      "token": " text",
+      "token_id": 1467,
+      "position": 259,
+      "attention_score": 0.500029,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000175
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 24,
+      "line_id": 10
+    },
+    {
+      "token": ",",
+      "token_id": 11,
+      "position": 260,
+      "attention_score": 0.582944,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000385
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 24,
+      "line_id": 10
+    },
+    {
+      "token": " including",
+      "token_id": 2670,
+      "position": 261,
+      "attention_score": 0.410032,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000119
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 24,
+      "line_id": 10
+    },
+    {
+      "token": " recognizing",
+      "token_id": 48083,
+      "position": 262,
+      "attention_score": 0.424042,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000269
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 24,
+      "line_id": 10
+    },
+    {
+      "token": " and",
+      "token_id": 323,
+      "position": 263,
+      "attention_score": 0.352162,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.0002
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 24,
+      "line_id": 10
+    },
+    {
+      "token": " responding",
+      "token_id": 29338,
+      "position": 264,
+      "attention_score": 0.39854,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000148
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 24,
+      "line_id": 10
+    },
+    {
+      "token": " to",
+      "token_id": 311,
+      "position": 265,
+      "attention_score": 0.357152,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000181
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 24,
+      "line_id": 10
+    },
+    {
+      "token": " attention",
+      "token_id": 6529,
+      "position": 266,
+      "attention_score": 0.476195,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000477
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 24,
+      "line_id": 10
+    },
+    {
+      "token": " mechanisms",
+      "token_id": 23783,
+      "position": 267,
+      "attention_score": 0.529783,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000256
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 24,
+      "line_id": 10
+    },
+    {
+      "token": " in",
+      "token_id": 304,
+      "position": 268,
+      "attention_score": 0.460791,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000216
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 24,
+      "line_id": 10
+    },
+    {
+      "token": " the",
+      "token_id": 279,
+      "position": 269,
+      "attention_score": 0.509207,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000492
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 24,
+      "line_id": 10
+    },
+    {
+      "token": " context",
+      "token_id": 2266,
+      "position": 270,
+      "attention_score": 0.406704,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000096
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 24,
+      "line_id": 10
+    },
+    {
+      "token": " of",
+      "token_id": 315,
+      "position": 271,
+      "attention_score": 0.389585,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000147
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 24,
+      "line_id": 10
+    },
+    {
+      "token": " AI",
+      "token_id": 15235,
+      "position": 272,
+      "attention_score": 0.469751,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000151
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 24,
+      "line_id": 10
+    },
+    {
+      "token": ".",
+      "token_id": 13,
+      "position": 273,
+      "attention_score": 0.622593,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000437
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 24,
+      "line_id": 10
+    },
+    {
+      "token": " I",
+      "token_id": 358,
+      "position": 274,
+      "attention_score": 0.490999,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.0001
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 25,
+      "line_id": 10
+    },
+    {
+      "token": " can",
+      "token_id": 646,
+      "position": 275,
+      "attention_score": 0.433749,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000081
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 25,
+      "line_id": 10
+    },
+    {
+      "token": " help",
+      "token_id": 1492,
+      "position": 276,
+      "attention_score": 0.468349,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000087
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 25,
+      "line_id": 10
+    },
+    {
+      "token": " with",
+      "token_id": 448,
+      "position": 277,
+      "attention_score": 0.426846,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000098
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 25,
+      "line_id": 10
+    },
+    {
+      "token": " understanding",
+      "token_id": 8660,
+      "position": 278,
+      "attention_score": 0.460982,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000151
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 25,
+      "line_id": 10
+    },
+    {
+      "token": " the",
+      "token_id": 279,
+      "position": 279,
+      "attention_score": 0.505287,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000324
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 25,
+      "line_id": 10
+    },
+    {
+      "token": " theory",
+      "token_id": 10126,
+      "position": 280,
+      "attention_score": 0.47028,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000212
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 25,
+      "line_id": 10
+    },
+    {
+      "token": " behind",
+      "token_id": 4815,
+      "position": 281,
+      "attention_score": 0.427204,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.00016
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 25,
+      "line_id": 10
+    },
+    {
+      "token": " attention",
+      "token_id": 6529,
+      "position": 282,
+      "attention_score": 0.499078,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000292
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 25,
+      "line_id": 10
+    },
+    {
+      "token": " mechanisms",
+      "token_id": 23783,
+      "position": 283,
+      "attention_score": 0.473277,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.00016
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 25,
+      "line_id": 10
+    },
+    {
+      "token": ",",
+      "token_id": 11,
+      "position": 284,
+      "attention_score": 0.548186,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.00041
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 25,
+      "line_id": 10
+    },
+    {
+      "token": " provide",
+      "token_id": 3410,
+      "position": 285,
+      "attention_score": 0.418987,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.00011
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 25,
+      "line_id": 10
+    },
+    {
+      "token": " examples",
+      "token_id": 10295,
+      "position": 286,
+      "attention_score": 0.450873,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.00019
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 25,
+      "line_id": 10
+    },
+    {
+      "token": " of",
+      "token_id": 315,
+      "position": 287,
+      "attention_score": 0.419897,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.00016
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 25,
+      "line_id": 10
+    },
+    {
+      "token": " their",
+      "token_id": 862,
+      "position": 288,
+      "attention_score": 0.432041,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.00025
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 25,
+      "line_id": 10
+    },
+    {
+      "token": " use",
+      "token_id": 990,
+      "position": 289,
+      "attention_score": 0.433369,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.00021
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 25,
+      "line_id": 10
+    },
+    {
+      "token": " in",
+      "token_id": 304,
+      "position": 290,
+      "attention_score": 0.422475,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000148
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 25,
+      "line_id": 10
+    },
+    {
+      "token": " various",
+      "token_id": 5257,
+      "position": 291,
+      "attention_score": 0.395622,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000124
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 25,
+      "line_id": 10
+    },
+    {
+      "token": " applications",
+      "token_id": 8357,
+      "position": 292,
+      "attention_score": 0.405912,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000126
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 25,
+      "line_id": 10
+    },
+    {
+      "token": " domains",
+      "token_id": 30476,
+      "position": 293,
+      "attention_score": 0.449381,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000185
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 25,
+      "line_id": 10
+    },
+    {
+      "token": ",",
+      "token_id": 11,
+      "position": 294,
+      "attention_score": 0.519967,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000355
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 25,
+      "line_id": 10
+    },
+    {
+      "token": " and",
+      "token_id": 323,
+      "position": 295,
+      "attention_score": 0.455548,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000146
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 25,
+      "line_id": 10
+    },
+    {
+      "token": " even",
+      "token_id": 1496,
+      "position": 296,
+      "attention_score": 0.431789,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000117
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 25,
+      "line_id": 10
+    },
+    {
+      "token": " generate",
+      "token_id": 6923,
+      "position": 297,
+      "attention_score": 0.440134,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.00009
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 25,
+      "line_id": 10
+    },
+    {
+      "token": " sample",
+      "token_id": 6077,
+      "position": 298,
+      "attention_score": 0.423332,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000101
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 25,
+      "line_id": 10
+    },
+    {
+      "token": " code",
+      "token_id": 2038,
+      "position": 299,
+      "attention_score": 0.527115,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000164
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 25,
+      "line_id": 10
+    },
+    {
+      "token": " or",
+      "token_id": 476,
+      "position": 300,
+      "attention_score": 0.457997,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.00013
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 25,
+      "line_id": 10
+    },
+    {
+      "token": " explain",
+      "token_id": 10339,
+      "position": 301,
+      "attention_score": 0.43985,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000128
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 25,
+      "line_id": 10
+    },
+    {
+      "token": " the",
+      "token_id": 279,
+      "position": 302,
+      "attention_score": 0.480339,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000347
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 25,
+      "line_id": 10
+    },
+    {
+      "token": " implementation",
+      "token_id": 8129,
+      "position": 303,
+      "attention_score": 0.443659,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000171
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 25,
+      "line_id": 10
+    },
+    {
+      "token": " details",
+      "token_id": 3565,
+      "position": 304,
+      "attention_score": 0.436572,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000154
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 25,
+      "line_id": 10
+    },
+    {
+      "token": ".\n\n",
+      "token_id": 382,
+      "position": 305,
+      "attention_score": 0.700542,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000671
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 25,
+      "line_id": 10
+    },
+    {
+      "token": "Is",
+      "token_id": 3872,
+      "position": 306,
+      "attention_score": 0.500429,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000147
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 26,
+      "line_id": 11
+    },
+    {
+      "token": " there",
+      "token_id": 1052,
+      "position": 307,
+      "attention_score": 0.470712,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000127
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 26,
+      "line_id": 11
+    },
+    {
+      "token": " a",
+      "token_id": 264,
+      "position": 308,
+      "attention_score": 0.491006,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000296
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 26,
+      "line_id": 11
+    },
+    {
+      "token": " specific",
+      "token_id": 3151,
+      "position": 309,
+      "attention_score": 0.466281,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000144
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 26,
+      "line_id": 11
+    },
+    {
+      "token": " aspect",
+      "token_id": 12893,
+      "position": 310,
+      "attention_score": 0.465926,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000133
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 26,
+      "line_id": 11
+    },
+    {
+      "token": " of",
+      "token_id": 315,
+      "position": 311,
+      "attention_score": 0.466355,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000144
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 26,
+      "line_id": 11
+    },
+    {
+      "token": " AI",
+      "token_id": 15235,
+      "position": 312,
+      "attention_score": 0.530219,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000186
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 26,
+      "line_id": 11
+    },
+    {
+      "token": " attention",
+      "token_id": 6529,
+      "position": 313,
+      "attention_score": 0.57576,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.00025
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 26,
+      "line_id": 11
+    },
+    {
+      "token": " you",
+      "token_id": 498,
+      "position": 314,
+      "attention_score": 0.46262,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000113
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 26,
+      "line_id": 11
+    },
+    {
+      "token": "'re",
+      "token_id": 2299,
+      "position": 315,
+      "attention_score": 0.450064,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000128
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 26,
+      "line_id": 11
+    },
+    {
+      "token": " interested",
+      "token_id": 8014,
+      "position": 316,
+      "attention_score": 0.472502,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000093
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 26,
+      "line_id": 11
+    },
+    {
+      "token": " in",
+      "token_id": 304,
+      "position": 317,
+      "attention_score": 0.482571,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000089
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 26,
+      "line_id": 11
+    },
+    {
+      "token": " exploring",
+      "token_id": 23966,
+      "position": 318,
+      "attention_score": 0.500943,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000119
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 26,
+      "line_id": 11
+    },
+    {
+      "token": ",",
+      "token_id": 11,
+      "position": 319,
+      "attention_score": 0.520425,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000218
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 26,
+      "line_id": 11
+    },
+    {
+      "token": " or",
+      "token_id": 476,
+      "position": 320,
+      "attention_score": 0.448584,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000064
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 26,
+      "line_id": 11
+    },
+    {
+      "token": " do",
+      "token_id": 653,
+      "position": 321,
+      "attention_score": 0.431343,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000049
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 26,
+      "line_id": 11
+    },
+    {
+      "token": " you",
+      "token_id": 498,
+      "position": 322,
+      "attention_score": 0.446549,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000073
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 26,
+      "line_id": 11
+    },
+    {
+      "token": " need",
+      "token_id": 1184,
+      "position": 323,
+      "attention_score": 0.447109,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.00006
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 26,
+      "line_id": 11
+    },
+    {
+      "token": " help",
+      "token_id": 1492,
+      "position": 324,
+      "attention_score": 0.459584,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000073
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 26,
+      "line_id": 11
+    },
+    {
+      "token": " with",
+      "token_id": 448,
+      "position": 325,
+      "attention_score": 0.445729,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.00007
+      },
+      "turn_id": 2,
+      "message_role": "assistant",
+      "sentence_id": 26,
+      "line_id": 11
+    },
+    {
+      "token": "<|im_start|>",
+      "token_id": 151644,
+      "position": 326,
+      "attention_score": 0.547011,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000263
+      },
+      "turn_id": 3,
+      "message_role": "user",
+      "sentence_id": 26,
+      "line_id": 11
+    },
+    {
+      "token": "user",
+      "token_id": 872,
+      "position": 327,
+      "attention_score": 0.490354,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000073
+      },
+      "turn_id": 3,
+      "message_role": "user",
+      "sentence_id": 26,
+      "line_id": 11
+    },
+    {
+      "token": "\n",
+      "token_id": 198,
+      "position": 328,
+      "attention_score": 0.673379,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000301
+      },
+      "turn_id": 3,
+      "message_role": "user",
+      "sentence_id": 26,
+      "line_id": 11
+    },
+    {
+      "token": "I",
+      "token_id": 40,
+      "position": 329,
+      "attention_score": 0.569674,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000143
+      },
+      "turn_id": 3,
+      "message_role": "user",
+      "sentence_id": 27,
+      "line_id": 12
+    },
+    {
+      "token": "'m",
+      "token_id": 2776,
+      "position": 330,
+      "attention_score": 0.477011,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000064
+      },
+      "turn_id": 3,
+      "message_role": "user",
+      "sentence_id": 27,
+      "line_id": 12
+    },
+    {
+      "token": " interested",
+      "token_id": 8014,
+      "position": 331,
+      "attention_score": 0.488092,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000081
+      },
+      "turn_id": 3,
+      "message_role": "user",
+      "sentence_id": 27,
+      "line_id": 12
+    },
+    {
+      "token": " in",
+      "token_id": 304,
+      "position": 332,
+      "attention_score": 0.514743,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000105
+      },
+      "turn_id": 3,
+      "message_role": "user",
+      "sentence_id": 27,
+      "line_id": 12
+    },
+    {
+      "token": " what",
+      "token_id": 1128,
+      "position": 333,
+      "attention_score": 0.517899,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000159
+      },
+      "turn_id": 3,
+      "message_role": "user",
+      "sentence_id": 27,
+      "line_id": 12
+    },
+    {
+      "token": " you",
+      "token_id": 498,
+      "position": 334,
+      "attention_score": 0.527621,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000101
+      },
+      "turn_id": 3,
+      "message_role": "user",
+      "sentence_id": 27,
+      "line_id": 12
+    },
+    {
+      "token": " choose",
+      "token_id": 5157,
+      "position": 335,
+      "attention_score": 0.5886,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000235
+      },
+      "turn_id": 3,
+      "message_role": "user",
+      "sentence_id": 27,
+      "line_id": 12
+    },
+    {
+      "token": " to",
+      "token_id": 311,
+      "position": 336,
+      "attention_score": 0.562323,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000345
+      },
+      "turn_id": 3,
+      "message_role": "user",
+      "sentence_id": 27,
+      "line_id": 12
+    },
+    {
+      "token": " look",
+      "token_id": 1401,
+      "position": 337,
+      "attention_score": 0.533404,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000248
+      },
+      "turn_id": 3,
+      "message_role": "user",
+      "sentence_id": 27,
+      "line_id": 12
+    },
+    {
+      "token": " back",
+      "token_id": 1182,
+      "position": 338,
+      "attention_score": 0.736262,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.001083
+      },
+      "turn_id": 3,
+      "message_role": "user",
+      "sentence_id": 27,
+      "line_id": 12
+    },
+    {
+      "token": " on",
+      "token_id": 389,
+      "position": 339,
+      "attention_score": 0.644564,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000465
+      },
+      "turn_id": 3,
+      "message_role": "user",
+      "sentence_id": 27,
+      "line_id": 12
+    },
+    {
+      "token": " and",
+      "token_id": 323,
+      "position": 340,
+      "attention_score": 0.697466,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000572
+      },
+      "turn_id": 3,
+      "message_role": "user",
+      "sentence_id": 27,
+      "line_id": 12
+    },
+    {
+      "token": " remember",
+      "token_id": 6099,
+      "position": 341,
+      "attention_score": 0.81794,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.001526
+      },
+      "turn_id": 3,
+      "message_role": "user",
+      "sentence_id": 27,
+      "line_id": 12
+    },
+    {
+      "token": " as",
+      "token_id": 438,
+      "position": 342,
+      "attention_score": 0.527542,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000254
+      },
+      "turn_id": 3,
+      "message_role": "user",
+      "sentence_id": 27,
+      "line_id": 12
+    },
+    {
+      "token": " you",
+      "token_id": 498,
+      "position": 343,
+      "attention_score": 0.648146,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000408
+      },
+      "turn_id": 3,
+      "message_role": "user",
+      "sentence_id": 27,
+      "line_id": 12
+    },
+    {
+      "token": " write",
+      "token_id": 3270,
+      "position": 344,
+      "attention_score": 0.800541,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000572
+      },
+      "turn_id": 3,
+      "message_role": "user",
+      "sentence_id": 27,
+      "line_id": 12
+    },
+    {
+      "token": ".",
+      "token_id": 13,
+      "position": 345,
+      "attention_score": 0.865675,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000809
+      },
+      "turn_id": 3,
+      "message_role": "user",
+      "sentence_id": 27,
+      "line_id": 12
+    },
+    {
+      "token": " What",
+      "token_id": 3555,
+      "position": 346,
+      "attention_score": 0.548113,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000145
+      },
+      "turn_id": 3,
+      "message_role": "user",
+      "sentence_id": 28,
+      "line_id": 12
+    },
+    {
+      "token": " specific",
+      "token_id": 3151,
+      "position": 347,
+      "attention_score": 0.537362,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000261
+      },
+      "turn_id": 3,
+      "message_role": "user",
+      "sentence_id": 28,
+      "line_id": 12
+    },
+    {
+      "token": " tokens",
+      "token_id": 11211,
+      "position": 348,
+      "attention_score": 0.944639,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.001015
+      },
+      "turn_id": 3,
+      "message_role": "user",
+      "sentence_id": 28,
+      "line_id": 12
+    },
+    {
+      "token": " you",
+      "token_id": 498,
+      "position": 349,
+      "attention_score": 0.60403,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000184
+      },
+      "turn_id": 3,
+      "message_role": "user",
+      "sentence_id": 28,
+      "line_id": 12
+    },
+    {
+      "token": " pay",
+      "token_id": 2291,
+      "position": 350,
+      "attention_score": 0.669195,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000591
+      },
+      "turn_id": 3,
+      "message_role": "user",
+      "sentence_id": 28,
+      "line_id": 12
+    },
+    {
+      "token": " attention",
+      "token_id": 6529,
+      "position": 351,
+      "attention_score": 0.814038,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.001549
+      },
+      "turn_id": 3,
+      "message_role": "user",
+      "sentence_id": 28,
+      "line_id": 12
+    },
+    {
+      "token": " to",
+      "token_id": 311,
+      "position": 352,
+      "attention_score": 0.861849,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.001244
+      },
+      "turn_id": 3,
+      "message_role": "user",
+      "sentence_id": 28,
+      "line_id": 12
+    },
+    {
+      "token": ".",
+      "token_id": 13,
+      "position": 353,
+      "attention_score": 0.847181,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000614
+      },
+      "turn_id": 3,
+      "message_role": "user",
+      "sentence_id": 28,
+      "line_id": 12
+    },
+    {
+      "token": " We",
+      "token_id": 1205,
+      "position": 354,
+      "attention_score": 0.591316,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000154
+      },
+      "turn_id": 3,
+      "message_role": "user",
+      "sentence_id": 29,
+      "line_id": 12
+    },
+    {
+      "token": " are",
+      "token_id": 525,
+      "position": 355,
+      "attention_score": 0.505311,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000121
+      },
+      "turn_id": 3,
+      "message_role": "user",
+      "sentence_id": 29,
+      "line_id": 12
+    },
+    {
+      "token": " doing",
+      "token_id": 3730,
+      "position": 356,
+      "attention_score": 0.507309,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000091
+      },
+      "turn_id": 3,
+      "message_role": "user",
+      "sentence_id": 29,
+      "line_id": 12
+    },
+    {
+      "token": " a",
+      "token_id": 264,
+      "position": 357,
+      "attention_score": 0.574963,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.00025
+      },
+      "turn_id": 3,
+      "message_role": "user",
+      "sentence_id": 29,
+      "line_id": 12
+    },
+    {
+      "token": " sort",
+      "token_id": 3378,
+      "position": 358,
+      "attention_score": 0.500069,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000154
+      },
+      "turn_id": 3,
+      "message_role": "user",
+      "sentence_id": 29,
+      "line_id": 12
+    },
+    {
+      "token": " of",
+      "token_id": 315,
+      "position": 359,
+      "attention_score": 0.549282,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000225
+      },
+      "turn_id": 3,
+      "message_role": "user",
+      "sentence_id": 29,
+      "line_id": 12
+    },
+    {
+      "token": " FM",
+      "token_id": 23447,
+      "position": 360,
+      "attention_score": 0.662338,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000324
+      },
+      "turn_id": 3,
+      "message_role": "user",
+      "sentence_id": 29,
+      "line_id": 12
+    },
+    {
+      "token": "RI",
+      "token_id": 4305,
+      "position": 361,
+      "attention_score": 0.811126,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000645
+      },
+      "turn_id": 3,
+      "message_role": "user",
+      "sentence_id": 29,
+      "line_id": 12
+    },
+    {
+      "token": ".",
+      "token_id": 13,
+      "position": 362,
+      "attention_score": 0.797234,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000456
+      },
+      "turn_id": 3,
+      "message_role": "user",
+      "sentence_id": 29,
+      "line_id": 12
+    },
+    {
+      "token": "<|im_end|>",
+      "token_id": 151645,
+      "position": 363,
+      "attention_score": 0.644312,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000134
+      },
+      "turn_id": 3,
+      "message_role": "user",
+      "sentence_id": 30,
+      "line_id": 12
+    },
+    {
+      "token": "\n",
+      "token_id": 198,
+      "position": 364,
+      "attention_score": 0.805198,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000368
+      },
+      "turn_id": 3,
+      "message_role": "user",
+      "sentence_id": 30,
+      "line_id": 12
+    },
+    {
+      "token": "<|im_start|>",
+      "token_id": 151644,
+      "position": 365,
+      "attention_score": 0.859787,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.001419
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 31,
+      "line_id": 13
+    },
+    {
+      "token": "assistant",
+      "token_id": 77091,
+      "position": 366,
+      "attention_score": 0.836545,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000496
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 31,
+      "line_id": 13
+    },
+    {
+      "token": "\n",
+      "token_id": 198,
+      "position": 367,
+      "attention_score": 0.927255,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.001099
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 31,
+      "line_id": 13
+    },
+    {
+      "token": "That",
+      "token_id": 4792,
+      "position": 368,
+      "attention_score": 0.677702,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000201
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 32,
+      "line_id": 14
+    },
+    {
+      "token": "'s",
+      "token_id": 594,
+      "position": 369,
+      "attention_score": 0.626561,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000212
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 32,
+      "line_id": 14
+    },
+    {
+      "token": " an",
+      "token_id": 458,
+      "position": 370,
+      "attention_score": 0.605659,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000214
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 32,
+      "line_id": 14
+    },
+    {
+      "token": " intriguing",
+      "token_id": 40665,
+      "position": 371,
+      "attention_score": 0.648242,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000332
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 32,
+      "line_id": 14
+    },
+    {
+      "token": " and",
+      "token_id": 323,
+      "position": 372,
+      "attention_score": 0.60082,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000224
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 32,
+      "line_id": 14
+    },
+    {
+      "token": " complex",
+      "token_id": 6351,
+      "position": 373,
+      "attention_score": 0.671797,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000286
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 32,
+      "line_id": 14
+    },
+    {
+      "token": " topic",
+      "token_id": 8544,
+      "position": 374,
+      "attention_score": 0.756322,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000231
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 32,
+      "line_id": 14
+    },
+    {
+      "token": "!",
+      "token_id": 0,
+      "position": 375,
+      "attention_score": 0.863902,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000729
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 32,
+      "line_id": 14
+    },
+    {
+      "token": " When",
+      "token_id": 3197,
+      "position": 376,
+      "attention_score": 0.816112,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000374
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 33,
+      "line_id": 14
+    },
+    {
+      "token": " I",
+      "token_id": 358,
+      "position": 377,
+      "attention_score": 0.856127,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000479
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 33,
+      "line_id": 14
+    },
+    {
+      "token": ",",
+      "token_id": 11,
+      "position": 378,
+      "attention_score": 0.777703,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000406
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 33,
+      "line_id": 14
+    },
+    {
+      "token": " as",
+      "token_id": 438,
+      "position": 379,
+      "attention_score": 0.637528,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000156
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 33,
+      "line_id": 14
+    },
+    {
+      "token": " Q",
+      "token_id": 1207,
+      "position": 380,
+      "attention_score": 0.697557,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000148
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 33,
+      "line_id": 14
+    },
+    {
+      "token": "wen",
+      "token_id": 16948,
+      "position": 381,
+      "attention_score": 0.710527,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000221
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 33,
+      "line_id": 14
+    },
+    {
+      "token": ",",
+      "token_id": 11,
+      "position": 382,
+      "attention_score": 0.787628,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000376
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 33,
+      "line_id": 14
+    },
+    {
+      "token": " process",
+      "token_id": 1882,
+      "position": 383,
+      "attention_score": 0.878302,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.00074
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 33,
+      "line_id": 14
+    },
+    {
+      "token": " and",
+      "token_id": 323,
+      "position": 384,
+      "attention_score": 0.694902,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.0005
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 33,
+      "line_id": 14
+    },
+    {
+      "token": " generate",
+      "token_id": 6923,
+      "position": 385,
+      "attention_score": 0.850081,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000744
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 33,
+      "line_id": 14
+    },
+    {
+      "token": " text",
+      "token_id": 1467,
+      "position": 386,
+      "attention_score": 0.889223,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.00071
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 33,
+      "line_id": 14
+    },
+    {
+      "token": ",",
+      "token_id": 11,
+      "position": 387,
+      "attention_score": 0.88722,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000797
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 33,
+      "line_id": 14
+    },
+    {
+      "token": " I",
+      "token_id": 358,
+      "position": 388,
+      "attention_score": 0.82921,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000391
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 33,
+      "line_id": 14
+    },
+    {
+      "token": " rely",
+      "token_id": 17188,
+      "position": 389,
+      "attention_score": 0.752067,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000343
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 33,
+      "line_id": 14
+    },
+    {
+      "token": " on",
+      "token_id": 389,
+      "position": 390,
+      "attention_score": 0.811318,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.00066
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 33,
+      "line_id": 14
+    },
+    {
+      "token": " a",
+      "token_id": 264,
+      "position": 391,
+      "attention_score": 0.762407,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000515
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 33,
+      "line_id": 14
+    },
+    {
+      "token": " mechanism",
+      "token_id": 16953,
+      "position": 392,
+      "attention_score": 0.812661,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.00041
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 33,
+      "line_id": 14
+    },
+    {
+      "token": " similar",
+      "token_id": 4428,
+      "position": 393,
+      "attention_score": 0.752695,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000319
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 33,
+      "line_id": 14
+    },
+    {
+      "token": " to",
+      "token_id": 311,
+      "position": 394,
+      "attention_score": 0.697742,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.00045
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 33,
+      "line_id": 14
+    },
+    {
+      "token": " attention",
+      "token_id": 6529,
+      "position": 395,
+      "attention_score": 0.983986,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.002197
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 33,
+      "line_id": 14
+    },
+    {
+      "token": " mechanisms",
+      "token_id": 23783,
+      "position": 396,
+      "attention_score": 0.860222,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000546
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 33,
+      "line_id": 14
+    },
+    {
+      "token": " in",
+      "token_id": 304,
+      "position": 397,
+      "attention_score": 0.695178,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.00036
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 33,
+      "line_id": 14
+    },
+    {
+      "token": " neural",
+      "token_id": 29728,
+      "position": 398,
+      "attention_score": 0.773571,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000565
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 33,
+      "line_id": 14
+    },
+    {
+      "token": " networks",
+      "token_id": 14155,
+      "position": 399,
+      "attention_score": 0.792156,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000444
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 33,
+      "line_id": 14
+    },
+    {
+      "token": ",",
+      "token_id": 11,
+      "position": 400,
+      "attention_score": 0.879711,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000881
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 33,
+      "line_id": 14
+    },
+    {
+      "token": " though",
+      "token_id": 3498,
+      "position": 401,
+      "attention_score": 0.757556,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000368
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 33,
+      "line_id": 14
+    },
+    {
+      "token": " my",
+      "token_id": 847,
+      "position": 402,
+      "attention_score": 0.81259,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000504
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 33,
+      "line_id": 14
+    },
+    {
+      "token": " architecture",
+      "token_id": 17646,
+      "position": 403,
+      "attention_score": 0.805661,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000374
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 33,
+      "line_id": 14
+    },
+    {
+      "token": " and",
+      "token_id": 323,
+      "position": 404,
+      "attention_score": 0.683995,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000294
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 33,
+      "line_id": 14
+    },
+    {
+      "token": " training",
+      "token_id": 4862,
+      "position": 405,
+      "attention_score": 0.763922,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000315
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 33,
+      "line_id": 14
+    },
+    {
+      "token": " methodology",
+      "token_id": 37052,
+      "position": 406,
+      "attention_score": 0.710833,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000229
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 33,
+      "line_id": 14
+    },
+    {
+      "token": " are",
+      "token_id": 525,
+      "position": 407,
+      "attention_score": 0.649118,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000181
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 33,
+      "line_id": 14
+    },
+    {
+      "token": " different",
+      "token_id": 2155,
+      "position": 408,
+      "attention_score": 0.771606,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000349
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 33,
+      "line_id": 14
+    },
+    {
+      "token": " from",
+      "token_id": 504,
+      "position": 409,
+      "attention_score": 0.663588,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000259
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 33,
+      "line_id": 14
+    },
+    {
+      "token": " those",
+      "token_id": 1846,
+      "position": 410,
+      "attention_score": 0.622461,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000157
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 33,
+      "line_id": 14
+    },
+    {
+      "token": " of",
+      "token_id": 315,
+      "position": 411,
+      "attention_score": 0.655478,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000232
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 33,
+      "line_id": 14
+    },
+    {
+      "token": " traditional",
+      "token_id": 8606,
+      "position": 412,
+      "attention_score": 0.678721,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000223
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 33,
+      "line_id": 14
+    },
+    {
+      "token": " neural",
+      "token_id": 29728,
+      "position": 413,
+      "attention_score": 0.674212,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000168
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 33,
+      "line_id": 14
+    },
+    {
+      "token": " networks",
+      "token_id": 14155,
+      "position": 414,
+      "attention_score": 0.716831,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000181
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 33,
+      "line_id": 14
+    },
+    {
+      "token": ".",
+      "token_id": 13,
+      "position": 415,
+      "attention_score": 0.975799,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.001396
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 33,
+      "line_id": 14
+    },
+    {
+      "token": " My",
+      "token_id": 3017,
+      "position": 416,
+      "attention_score": 0.895506,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000519
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 34,
+      "line_id": 14
+    },
+    {
+      "token": " training",
+      "token_id": 4862,
+      "position": 417,
+      "attention_score": 0.836236,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000425
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 34,
+      "line_id": 14
+    },
+    {
+      "token": " involves",
+      "token_id": 17601,
+      "position": 418,
+      "attention_score": 0.82648,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000422
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 34,
+      "line_id": 14
+    },
+    {
+      "token": " a",
+      "token_id": 264,
+      "position": 419,
+      "attention_score": 0.84934,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000641
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 34,
+      "line_id": 14
+    },
+    {
+      "token": " vast",
+      "token_id": 12767,
+      "position": 420,
+      "attention_score": 0.727225,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000364
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 34,
+      "line_id": 14
+    },
+    {
+      "token": " amount",
+      "token_id": 3311,
+      "position": 421,
+      "attention_score": 0.694854,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000261
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 34,
+      "line_id": 14
+    },
+    {
+      "token": " of",
+      "token_id": 315,
+      "position": 422,
+      "attention_score": 0.746069,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000389
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 34,
+      "line_id": 14
+    },
+    {
+      "token": " text",
+      "token_id": 1467,
+      "position": 423,
+      "attention_score": 0.899576,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000744
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 34,
+      "line_id": 14
+    },
+    {
+      "token": " data",
+      "token_id": 821,
+      "position": 424,
+      "attention_score": 0.86248,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000771
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 34,
+      "line_id": 14
+    },
+    {
+      "token": ",",
+      "token_id": 11,
+      "position": 425,
+      "attention_score": 0.862272,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000725
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 34,
+      "line_id": 14
+    },
+    {
+      "token": " and",
+      "token_id": 323,
+      "position": 426,
+      "attention_score": 0.793955,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000492
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 34,
+      "line_id": 14
+    },
+    {
+      "token": " I",
+      "token_id": 358,
+      "position": 427,
+      "attention_score": 0.872582,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000479
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 34,
+      "line_id": 14
+    },
+    {
+      "token": " use",
+      "token_id": 990,
+      "position": 428,
+      "attention_score": 0.831532,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000444
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 34,
+      "line_id": 14
+    },
+    {
+      "token": " this",
+      "token_id": 419,
+      "position": 429,
+      "attention_score": 0.743988,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000458
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 34,
+      "line_id": 14
+    },
+    {
+      "token": " data",
+      "token_id": 821,
+      "position": 430,
+      "attention_score": 0.751818,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.00045
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 34,
+      "line_id": 14
+    },
+    {
+      "token": " to",
+      "token_id": 311,
+      "position": 431,
+      "attention_score": 0.818724,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000721
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 34,
+      "line_id": 14
+    },
+    {
+      "token": " understand",
+      "token_id": 3535,
+      "position": 432,
+      "attention_score": 0.823029,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.001175
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 34,
+      "line_id": 14
+    },
+    {
+      "token": " patterns",
+      "token_id": 12624,
+      "position": 433,
+      "attention_score": 0.802463,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.001427
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 34,
+      "line_id": 14
+    },
+    {
+      "token": ",",
+      "token_id": 11,
+      "position": 434,
+      "attention_score": 0.835629,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.001366
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 34,
+      "line_id": 14
+    },
+    {
+      "token": " contexts",
+      "token_id": 37597,
+      "position": 435,
+      "attention_score": 0.948203,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.004822
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 34,
+      "line_id": 14
+    },
+    {
+      "token": ",",
+      "token_id": 11,
+      "position": 436,
+      "attention_score": 0.819516,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.001091
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 34,
+      "line_id": 14
+    },
+    {
+      "token": " and",
+      "token_id": 323,
+      "position": 437,
+      "attention_score": 0.762075,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000832
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 34,
+      "line_id": 14
+    },
+    {
+      "token": " relationships",
+      "token_id": 11871,
+      "position": 438,
+      "attention_score": 0.780946,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.001434
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 34,
+      "line_id": 14
+    },
+    {
+      "token": " between",
+      "token_id": 1948,
+      "position": 439,
+      "attention_score": 0.748327,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000885
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 34,
+      "line_id": 14
+    },
+    {
+      "token": " words",
+      "token_id": 4244,
+      "position": 440,
+      "attention_score": 0.935016,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.0019
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 34,
+      "line_id": 14
+    },
+    {
+      "token": " tokens",
+      "token_id": 11211,
+      "position": 441,
+      "attention_score": 0.961221,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.001282
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 34,
+      "line_id": 14
+    },
+    {
+      "token": ".\n\n",
+      "token_id": 382,
+      "position": 442,
+      "attention_score": 0.992582,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.002029
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 34,
+      "line_id": 14
+    },
+    {
+      "token": "In",
+      "token_id": 641,
+      "position": 443,
+      "attention_score": 0.834412,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000317
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 35,
+      "line_id": 15
+    },
+    {
+      "token": " a",
+      "token_id": 264,
+      "position": 444,
+      "attention_score": 0.839731,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000465
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 35,
+      "line_id": 15
+    },
+    {
+      "token": " way",
+      "token_id": 1616,
+      "position": 445,
+      "attention_score": 0.81559,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000492
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 35,
+      "line_id": 15
+    },
+    {
+      "token": ",",
+      "token_id": 11,
+      "position": 446,
+      "attention_score": 0.876393,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000889
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 35,
+      "line_id": 15
+    },
+    {
+      "token": " you",
+      "token_id": 498,
+      "position": 447,
+      "attention_score": 0.822725,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000381
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 35,
+      "line_id": 15
+    },
+    {
+      "token": " can",
+      "token_id": 646,
+      "position": 448,
+      "attention_score": 0.782907,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000313
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 35,
+      "line_id": 15
+    },
+    {
+      "token": " think",
+      "token_id": 1744,
+      "position": 449,
+      "attention_score": 0.79367,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000296
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 35,
+      "line_id": 15
+    },
+    {
+      "token": " of",
+      "token_id": 315,
+      "position": 450,
+      "attention_score": 0.805958,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000372
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 35,
+      "line_id": 15
+    },
+    {
+      "token": " my",
+      "token_id": 847,
+      "position": 451,
+      "attention_score": 0.887619,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000664
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 35,
+      "line_id": 15
+    },
+    {
+      "token": " \"",
+      "token_id": 330,
+      "position": 452,
+      "attention_score": 0.875842,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.001068
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 35,
+      "line_id": 15
+    },
+    {
+      "token": "attention",
+      "token_id": 53103,
+      "position": 453,
+      "attention_score": 0.988133,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.002258
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 35,
+      "line_id": 15
+    },
+    {
+      "token": " mechanism",
+      "token_id": 16953,
+      "position": 454,
+      "attention_score": 0.944973,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000488
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 35,
+      "line_id": 15
+    },
+    {
+      "token": "\"",
+      "token_id": 1,
+      "position": 455,
+      "attention_score": 0.870028,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000378
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 35,
+      "line_id": 15
+    },
+    {
+      "token": " as",
+      "token_id": 438,
+      "position": 456,
+      "attention_score": 0.845958,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000423
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 35,
+      "line_id": 15
+    },
+    {
+      "token": " focusing",
+      "token_id": 21080,
+      "position": 457,
+      "attention_score": 0.906376,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.001411
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 35,
+      "line_id": 15
+    },
+    {
+      "token": " on",
+      "token_id": 389,
+      "position": 458,
+      "attention_score": 0.915726,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.002075
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 35,
+      "line_id": 15
+    },
+    {
+      "token": " certain",
+      "token_id": 3654,
+      "position": 459,
+      "attention_score": 0.884851,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.001762
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 35,
+      "line_id": 15
+    },
+    {
+      "token": " parts",
+      "token_id": 5479,
+      "position": 460,
+      "attention_score": 0.839705,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.001244
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 35,
+      "line_id": 15
+    },
+    {
+      "token": " of",
+      "token_id": 315,
+      "position": 461,
+      "attention_score": 0.81291,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000683
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 35,
+      "line_id": 15
+    },
+    {
+      "token": " the",
+      "token_id": 279,
+      "position": 462,
+      "attention_score": 0.955248,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.001732
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 35,
+      "line_id": 15
+    },
+    {
+      "token": " input",
+      "token_id": 1946,
+      "position": 463,
+      "attention_score": 0.933223,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.00135
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 35,
+      "line_id": 15
+    },
+    {
+      "token": " text",
+      "token_id": 1467,
+      "position": 464,
+      "attention_score": 0.934038,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000896
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 35,
+      "line_id": 15
+    },
+    {
+      "token": " when",
+      "token_id": 979,
+      "position": 465,
+      "attention_score": 0.923826,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.001549
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 35,
+      "line_id": 15
+    },
+    {
+      "token": " generating",
+      "token_id": 23163,
+      "position": 466,
+      "attention_score": 0.940031,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.001839
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 35,
+      "line_id": 15
+    },
+    {
+      "token": " a",
+      "token_id": 264,
+      "position": 467,
+      "attention_score": 0.844816,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000999
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 35,
+      "line_id": 15
+    },
+    {
+      "token": " response",
+      "token_id": 2033,
+      "position": 468,
+      "attention_score": 0.934742,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.001915
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 35,
+      "line_id": 15
+    },
+    {
+      "token": ".",
+      "token_id": 13,
+      "position": 469,
+      "attention_score": 0.988272,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.001846
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 35,
+      "line_id": 15
+    },
+    {
+      "token": " Here",
+      "token_id": 5692,
+      "position": 470,
+      "attention_score": 0.883087,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.0005
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 36,
+      "line_id": 15
+    },
+    {
+      "token": "'s",
+      "token_id": 594,
+      "position": 471,
+      "attention_score": 0.843039,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000465
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 36,
+      "line_id": 15
+    },
+    {
+      "token": " a",
+      "token_id": 264,
+      "position": 472,
+      "attention_score": 0.848204,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.0005
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 36,
+      "line_id": 15
+    },
+    {
+      "token": " simplified",
+      "token_id": 43799,
+      "position": 473,
+      "attention_score": 0.885494,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000576
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 36,
+      "line_id": 15
+    },
+    {
+      "token": " explanation",
+      "token_id": 16148,
+      "position": 474,
+      "attention_score": 0.863804,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000471
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 36,
+      "line_id": 15
+    },
+    {
+      "token": " of",
+      "token_id": 315,
+      "position": 475,
+      "attention_score": 0.830956,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000359
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 36,
+      "line_id": 15
+    },
+    {
+      "token": " how",
+      "token_id": 1246,
+      "position": 476,
+      "attention_score": 0.831594,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000874
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 36,
+      "line_id": 15
+    },
+    {
+      "token": " it",
+      "token_id": 432,
+      "position": 477,
+      "attention_score": 0.935039,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000896
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 36,
+      "line_id": 15
+    },
+    {
+      "token": " works",
+      "token_id": 4278,
+      "position": 478,
+      "attention_score": 0.881526,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.00053
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 36,
+      "line_id": 15
+    },
+    {
+      "token": ":\n\n",
+      "token_id": 1447,
+      "position": 479,
+      "attention_score": 0.997237,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.002258
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 36,
+      "line_id": 15
+    },
+    {
+      "token": "1",
+      "token_id": 16,
+      "position": 480,
+      "attention_score": 0.944061,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000706
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 37,
+      "line_id": 16
+    },
+    {
+      "token": ".",
+      "token_id": 13,
+      "position": 481,
+      "attention_score": 0.997306,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.001915
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 37,
+      "line_id": 16
+    },
+    {
+      "token": " **",
+      "token_id": 3070,
+      "position": 482,
+      "attention_score": 0.98394,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.001137
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 38,
+      "line_id": 16
+    },
+    {
+      "token": "Input",
+      "token_id": 2505,
+      "position": 483,
+      "attention_score": 0.946,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000813
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 38,
+      "line_id": 16
+    },
+    {
+      "token": " Processing",
+      "token_id": 28125,
+      "position": 484,
+      "attention_score": 0.95225,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000874
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 38,
+      "line_id": 16
+    },
+    {
+      "token": "**:",
+      "token_id": 95518,
+      "position": 485,
+      "attention_score": 0.966078,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000847
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 38,
+      "line_id": 16
+    },
+    {
+      "token": " When",
+      "token_id": 3197,
+      "position": 486,
+      "attention_score": 0.937266,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000626
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 38,
+      "line_id": 16
+    },
+    {
+      "token": " you",
+      "token_id": 498,
+      "position": 487,
+      "attention_score": 0.925758,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000835
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 38,
+      "line_id": 16
+    },
+    {
+      "token": " provide",
+      "token_id": 3410,
+      "position": 488,
+      "attention_score": 0.908178,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000607
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 38,
+      "line_id": 16
+    },
+    {
+      "token": " an",
+      "token_id": 458,
+      "position": 489,
+      "attention_score": 0.907896,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000977
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 38,
+      "line_id": 16
+    },
+    {
+      "token": " input",
+      "token_id": 1946,
+      "position": 490,
+      "attention_score": 0.934523,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000885
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 38,
+      "line_id": 16
+    },
+    {
+      "token": ",",
+      "token_id": 11,
+      "position": 491,
+      "attention_score": 0.966107,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.001442
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 38,
+      "line_id": 16
+    },
+    {
+      "token": " I",
+      "token_id": 358,
+      "position": 492,
+      "attention_score": 0.963673,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.001137
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 38,
+      "line_id": 16
+    },
+    {
+      "token": " break",
+      "token_id": 1438,
+      "position": 493,
+      "attention_score": 0.917369,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000526
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 38,
+      "line_id": 16
+    },
+    {
+      "token": " it",
+      "token_id": 432,
+      "position": 494,
+      "attention_score": 0.913016,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000885
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 38,
+      "line_id": 16
+    },
+    {
+      "token": " down",
+      "token_id": 1495,
+      "position": 495,
+      "attention_score": 0.918199,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000713
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 38,
+      "line_id": 16
+    },
+    {
+      "token": " into",
+      "token_id": 1119,
+      "position": 496,
+      "attention_score": 0.940038,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.0009
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 38,
+      "line_id": 16
+    },
+    {
+      "token": " tokens",
+      "token_id": 11211,
+      "position": 497,
+      "attention_score": 0.994603,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.002258
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 38,
+      "line_id": 16
+    },
+    {
+      "token": " (",
+      "token_id": 320,
+      "position": 498,
+      "attention_score": 0.951809,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.001083
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 38,
+      "line_id": 16
+    },
+    {
+      "token": "words",
+      "token_id": 5761,
+      "position": 499,
+      "attention_score": 0.933985,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.00145
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 38,
+      "line_id": 16
+    },
+    {
+      "token": " or",
+      "token_id": 476,
+      "position": 500,
+      "attention_score": 0.895624,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000679
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 38,
+      "line_id": 16
+    },
+    {
+      "token": " sub",
+      "token_id": 1186,
+      "position": 501,
+      "attention_score": 0.859931,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000364
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 38,
+      "line_id": 16
+    },
+    {
+      "token": "-",
+      "token_id": 12,
+      "position": 502,
+      "attention_score": 0.911531,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000748
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 38,
+      "line_id": 16
+    },
+    {
+      "token": "words",
+      "token_id": 5761,
+      "position": 503,
+      "attention_score": 0.932637,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.001083
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 38,
+      "line_id": 16
+    },
+    {
+      "token": ").",
+      "token_id": 568,
+      "position": 504,
+      "attention_score": 0.999823,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.002823
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 38,
+      "line_id": 16
+    },
+    {
+      "token": " I",
+      "token_id": 358,
+      "position": 505,
+      "attention_score": 0.96348,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.001144
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 39,
+      "line_id": 16
+    },
+    {
+      "token": " then",
+      "token_id": 1221,
+      "position": 506,
+      "attention_score": 0.957667,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000854
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 39,
+      "line_id": 16
+    },
+    {
+      "token": " process",
+      "token_id": 1882,
+      "position": 507,
+      "attention_score": 0.94752,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000797
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 39,
+      "line_id": 16
+    },
+    {
+      "token": " these",
+      "token_id": 1493,
+      "position": 508,
+      "attention_score": 0.929352,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000778
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 39,
+      "line_id": 16
+    },
+    {
+      "token": " tokens",
+      "token_id": 11211,
+      "position": 509,
+      "attention_score": 0.970945,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.001099
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 39,
+      "line_id": 16
+    },
+    {
+      "token": " through",
+      "token_id": 1526,
+      "position": 510,
+      "attention_score": 0.969109,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.00087
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 39,
+      "line_id": 16
+    },
+    {
+      "token": " layers",
+      "token_id": 13617,
+      "position": 511,
+      "attention_score": 0.991025,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.001541
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 39,
+      "line_id": 16
+    },
+    {
+      "token": " of",
+      "token_id": 315,
+      "position": 512,
+      "attention_score": 0.940567,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000523
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 39,
+      "line_id": 16
+    },
+    {
+      "token": " neural",
+      "token_id": 29728,
+      "position": 513,
+      "attention_score": 0.965558,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000919
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 39,
+      "line_id": 16
+    },
+    {
+      "token": " networks",
+      "token_id": 14155,
+      "position": 514,
+      "attention_score": 0.971471,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000893
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 39,
+      "line_id": 16
+    },
+    {
+      "token": " to",
+      "token_id": 311,
+      "position": 515,
+      "attention_score": 0.990164,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.001495
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 39,
+      "line_id": 16
+    },
+    {
+      "token": " understand",
+      "token_id": 3535,
+      "position": 516,
+      "attention_score": 0.978743,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.002762
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 39,
+      "line_id": 16
+    },
+    {
+      "token": " the",
+      "token_id": 279,
+      "position": 517,
+      "attention_score": 1,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.004608
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 39,
+      "line_id": 16
+    },
+    {
+      "token": " context",
+      "token_id": 2266,
+      "position": 518,
+      "attention_score": 1,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.006897
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 39,
+      "line_id": 16
+    },
+    {
+      "token": " and",
+      "token_id": 323,
+      "position": 519,
+      "attention_score": 0.967219,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.002365
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 39,
+      "line_id": 16
+    },
+    {
+      "token": " meaning",
+      "token_id": 7290,
+      "position": 520,
+      "attention_score": 0.960884,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.002151
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 39,
+      "line_id": 16
+    },
+    {
+      "token": " semantics",
+      "token_id": 52694,
+      "position": 521,
+      "attention_score": 0.979277,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.003998
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 39,
+      "line_id": 16
+    },
+    {
+      "token": ".\n\n",
+      "token_id": 382,
+      "position": 522,
+      "attention_score": 1,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.004089
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 39,
+      "line_id": 16
+    },
+    {
+      "token": "2",
+      "token_id": 17,
+      "position": 523,
+      "attention_score": 0.976717,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000862
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 40,
+      "line_id": 17
+    },
+    {
+      "token": ".",
+      "token_id": 13,
+      "position": 524,
+      "attention_score": 1,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.003464
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 40,
+      "line_id": 17
+    },
+    {
+      "token": " **",
+      "token_id": 3070,
+      "position": 525,
+      "attention_score": 0.98719,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.001297
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 41,
+      "line_id": 17
+    },
+    {
+      "token": "Context",
+      "token_id": 1972,
+      "position": 526,
+      "attention_score": 0.99981,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.003754
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 41,
+      "line_id": 17
+    },
+    {
+      "token": "ual",
+      "token_id": 928,
+      "position": 527,
+      "attention_score": 1,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.004028
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 41,
+      "line_id": 17
+    },
+    {
+      "token": " Attention",
+      "token_id": 62020,
+      "position": 528,
+      "attention_score": 1,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.005432
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 41,
+      "line_id": 17
+    },
+    {
+      "token": "**",
+      "token_id": 334,
+      "position": 529,
+      "attention_score": 0.992125,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.001633
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 41,
+      "line_id": 17
+    },
+    {
+      "token": " During",
+      "token_id": 11954,
+      "position": 530,
+      "attention_score": 0.991782,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.00145
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 41,
+      "line_id": 17
+    },
+    {
+      "token": " the",
+      "token_id": 279,
+      "position": 531,
+      "attention_score": 0.993839,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.00193
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 41,
+      "line_id": 17
+    },
+    {
+      "token": " processing",
+      "token_id": 8692,
+      "position": 532,
+      "attention_score": 0.98662,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.001846
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 41,
+      "line_id": 17
+    },
+    {
+      "token": ",",
+      "token_id": 11,
+      "position": 533,
+      "attention_score": 0.999792,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.002792
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 41,
+      "line_id": 17
+    },
+    {
+      "token": " I",
+      "token_id": 358,
+      "position": 534,
+      "attention_score": 0.993712,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.002304
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 41,
+      "line_id": 17
+    },
+    {
+      "token": " use",
+      "token_id": 990,
+      "position": 535,
+      "attention_score": 0.986063,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.001366
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 41,
+      "line_id": 17
+    },
+    {
+      "token": " a",
+      "token_id": 264,
+      "position": 536,
+      "attention_score": 0.994593,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.001839
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 41,
+      "line_id": 17
+    },
+    {
+      "token": " form",
+      "token_id": 1352,
+      "position": 537,
+      "attention_score": 0.978815,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.000885
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 41,
+      "line_id": 17
+    },
+    {
+      "token": " of",
+      "token_id": 315,
+      "position": 538,
+      "attention_score": 0.988669,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.001518
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 41,
+      "line_id": 17
+    },
+    {
+      "token": " attention",
+      "token_id": 6529,
+      "position": 539,
+      "attention_score": 1,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.007263
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 41,
+      "line_id": 17
+    },
+    {
+      "token": " to",
+      "token_id": 311,
+      "position": 540,
+      "attention_score": 0.999808,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.002808
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 41,
+      "line_id": 17
+    },
+    {
+      "token": " weigh",
+      "token_id": 17529,
+      "position": 541,
+      "attention_score": 1,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.005554
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 41,
+      "line_id": 17
+    },
+    {
+      "token": " the",
+      "token_id": 279,
+      "position": 542,
+      "attention_score": 1,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.006439
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 41,
+      "line_id": 17
+    },
+    {
+      "token": " importance",
+      "token_id": 12650,
+      "position": 543,
+      "attention_score": 1,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.008423
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 41,
+      "line_id": 17
+    },
+    {
+      "token": " of",
+      "token_id": 315,
+      "position": 544,
+      "attention_score": 1,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.004608
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 41,
+      "line_id": 17
+    },
+    {
+      "token": " different",
+      "token_id": 2155,
+      "position": 545,
+      "attention_score": 1,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.003937
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 41,
+      "line_id": 17
+    },
+    {
+      "token": " tokens",
+      "token_id": 11211,
+      "position": 546,
+      "attention_score": 1,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.010681
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 41,
+      "line_id": 17
+    },
+    {
+      "token": ".",
+      "token_id": 13,
+      "position": 547,
+      "attention_score": 1,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.008728
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 41,
+      "line_id": 17
+    },
+    {
+      "token": " This",
+      "token_id": 1096,
+      "position": 548,
+      "attention_score": 0.99996,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.00296
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 42,
+      "line_id": 17
+    },
+    {
+      "token": " is",
+      "token_id": 374,
+      "position": 549,
+      "attention_score": 0.999814,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.003021
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 42,
+      "line_id": 17
+    },
+    {
+      "token": " often",
+      "token_id": 3545,
+      "position": 550,
+      "attention_score": 0.999762,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.002762
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 42,
+      "line_id": 17
+    },
+    {
+      "token": " done",
+      "token_id": 2814,
+      "position": 551,
+      "attention_score": 0.999869,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.002869
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 42,
+      "line_id": 17
+    },
+    {
+      "token": " using",
+      "token_id": 1667,
+      "position": 552,
+      "attention_score": 1,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.004547
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 42,
+      "line_id": 17
+    },
+    {
+      "token": " a",
+      "token_id": 264,
+      "position": 553,
+      "attention_score": 1,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.00473
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 42,
+      "line_id": 17
+    },
+    {
+      "token": " scoring",
+      "token_id": 19826,
+      "position": 554,
+      "attention_score": 1,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.013733
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 42,
+      "line_id": 17
+    },
+    {
+      "token": " function",
+      "token_id": 729,
+      "position": 555,
+      "attention_score": 1,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.007172
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 42,
+      "line_id": 17
+    },
+    {
+      "token": " that",
+      "token_id": 429,
+      "position": 556,
+      "attention_score": 1,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.008118
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 42,
+      "line_id": 17
+    },
+    {
+      "token": " assigns",
+      "token_id": 49912,
+      "position": 557,
+      "attention_score": 1,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.010681
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 42,
+      "line_id": 17
+    },
+    {
+      "token": " a",
+      "token_id": 264,
+      "position": 558,
+      "attention_score": 1,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.006958
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 42,
+      "line_id": 17
+    },
+    {
+      "token": " weight",
+      "token_id": 4680,
+      "position": 559,
+      "attention_score": 1,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.015137
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 42,
+      "line_id": 17
+    },
+    {
+      "token": " to",
+      "token_id": 311,
+      "position": 560,
+      "attention_score": 1,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.010742
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 42,
+      "line_id": 17
+    },
+    {
+      "token": " each",
+      "token_id": 1817,
+      "position": 561,
+      "attention_score": 1,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.011841
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 42,
+      "line_id": 17
+    },
+    {
+      "token": " token",
+      "token_id": 3950,
+      "position": 562,
+      "attention_score": 1,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.022217
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 42,
+      "line_id": 17
+    },
+    {
+      "token": ",",
+      "token_id": 11,
+      "position": 563,
+      "attention_score": 1,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.019165
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 42,
+      "line_id": 17
+    },
+    {
+      "token": " based",
+      "token_id": 3118,
+      "position": 564,
+      "attention_score": 1,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.027222
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 42,
+      "line_id": 17
+    },
+    {
+      "token": " on",
+      "token_id": 389,
+      "position": 565,
+      "attention_score": 1,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.046143
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 42,
+      "line_id": 17
+    },
+    {
+      "token": " how",
+      "token_id": 1246,
+      "position": 566,
+      "attention_score": 1,
+      "raw_attention": {
+        "step": 199,
+        "value": 0.063477
+      },
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 42,
+      "line_id": 17
+    },
+    {
+      "token": " relevant",
+      "token_id": 9760,
+      "position": 567,
+      "attention_score": 1,
+      "raw_attention": null,
+      "turn_id": 3,
+      "message_role": "assistant",
+      "sentence_id": 42,
+      "line_id": 17
+    }
+  ],
+  "statistics": {
+    "total_tokens": 568,
+    "attention_stats": {
+      "min": 0,
+      "max": 1,
+      "mean": 0.5063166672535208,
+      "median": 0.477011,
+      "p25": 0.235053,
+      "p75": 0.839731,
+      "p95": 1
+    },
+    "turn_distribution": {
+      "0": {
+        "count": 18,
+        "role": "system",
+        "avg_attention": 0.07119438888888889,
+        "max_attention": 1
+      },
+      "1": {
+        "count": 81,
+        "role": "user",
+        "avg_attention": 0.020776037037037037,
+        "max_attention": 0.288257
+      },
+      "2": {
+        "count": 227,
+        "role": "user",
+        "avg_attention": 0.35173899118942725,
+        "max_attention": 0.72849
+      },
+      "3": {
+        "count": 242,
+        "role": "user",
+        "avg_attention": 0.8461932148760327,
+        "max_attention": 1
+      }
+    },
+    "sentence_count": 44
+  }
+}
