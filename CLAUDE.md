@@ -6,6 +6,8 @@ This file provides guidance to Claude Code when working with the Attention Heatm
 
 **Attention Heatmap** ("Halo Weave") is an experimental tool for visualizing transformer attention patterns in real-time during text generation. The goal is to track which tokens in conversation history receive attention across multiple turns, helping understand what information language models find valuable.
 
+**Repository**: https://github.com/RecursiveRabbit/Halo-Weave
+
 **Critical Design Philosophy**: This is an experimental research tool for testing attention visualization theories. Avoid "clever" math or hidden transformations - expose all parameters as user-configurable settings so the user can experiment and learn.
 
 ## Model Switching & CUDA Memory Management
