@@ -28,6 +28,8 @@ Thumbs.db
 # Model cache
 backend/.cache/
 backend/models/
+# But track the config file
+!backend/models/config.py
 
 # Jupyter
 .ipynb_checkpoints/
