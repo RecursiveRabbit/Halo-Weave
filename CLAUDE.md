@@ -8,6 +8,34 @@ This file provides guidance to Claude Code when working with the Attention Heatm
 
 **Critical Design Philosophy**: This is an experimental research tool for testing attention visualization theories. Avoid "clever" math or hidden transformations - expose all parameters as user-configurable settings so the user can experiment and learn.
 
+## Model Switching & CUDA Memory Management
+
+**Problem**: Loading multiple models in sequence causes CUDA OOM errors because models aren't unloaded before new ones are loaded.
+
+**Solution**: Automatic backend restart on model change (implemented 2025-11-13)
+
+### How It Works:
+1. User changes model in UI dropdown
+2. Frontend calls `/api/restart` endpoint (NOT `/api/load_model`)
+3. Backend gracefully shuts down via SIGTERM
+4. Supervisor script (`run_supervised.sh`) detects exit and restarts backend
+5. CUDA memory is fully freed, new model can load cleanly
+6. Frontend waits up to 10 seconds for backend to come back online
+7. WebSocket reconnects automatically
+
+### Key Files:
+- `backend/routes/chat.py:212-231` - `/api/restart` endpoint
+- `backend/run_supervised.sh` - Supervisor that auto-restarts backend
+- `frontend/src/services/api.js:259-283` - `restartServer()` method
+- `frontend/src/components/chat.js:136-170` - Model change handler
+- `frontend/server.py` - Development server with no-cache headers (prevents stale JS)
+
+### Important Notes:
+- Uvicorn runs with `reload=False` (supervisor handles restarts)
+- Browser caching can prevent new code from loading - use `Ctrl+Shift+R` for hard refresh
+- Frontend server (`server.py`) adds no-cache headers to prevent JS caching during development
+- Old `start.sh` now uses `run_supervised.sh` instead of directly running `python main.py`
+
 ## Architecture
 
 ### Backend (FastAPI + PyTorch + Transformers)

@@ -98,6 +98,11 @@ export class ChatInterface {
             this.heatmap.setReplaySpeed(speed);
         });
 
+        // Export button
+        document.getElementById('exportButton').addEventListener('click', () => {
+            this.exportData();
+        });
+
         // Clear button
         document.getElementById('clearButton').addEventListener('click', () => {
             this.clearChat();
@@ -128,16 +133,38 @@ export class ChatInterface {
             });
         });
 
-        // Model change - reload model
+        // Model change - restart backend to avoid CUDA OOM
         document.getElementById('modelName').addEventListener('change', async (e) => {
             if (!this.isGenerating) {
                 try {
-                    this.updateStatus('loading', 'Loading model...');
-                    await apiService.loadModel(e.target.value);
-                    this.updateStatus('connected', 'Connected');
+                    this.updateStatus('loading', 'Restarting backend...');
+
+                    // Restart backend to free CUDA memory
+                    await apiService.restartServer();
+
+                    // Wait for backend to come back online
+                    let retries = 0;
+                    const maxRetries = 10;
+                    while (retries < maxRetries) {
+                        await new Promise(resolve => setTimeout(resolve, 1000));
+                        try {
+                            await apiService.healthCheck();
+                            // Reconnect WebSocket
+                            await apiService.connect();
+                            this.updateStatus('connected', 'Connected');
+                            console.log('Backend restarted successfully');
+                            return;
+                        } catch (err) {
+                            retries++;
+                            console.log(`Waiting for backend... (${retries}/${maxRetries})`);
+                        }
+                    }
+
+                    throw new Error('Backend restart timed out');
+
                 } catch (error) {
-                    console.error('Failed to load model:', error);
-                    this.updateStatus('error', 'Model load failed');
+                    console.error('Failed to restart backend:', error);
+                    this.updateStatus('error', 'Restart failed');
                 }
             }
         });
@@ -367,7 +394,13 @@ export class ChatInterface {
         errorEl.textContent = `Error: ${message}`;
         this.chatMessages.appendChild(errorEl);
 
-        setTimeout(() => errorEl.remove(), 5000);
+        // Don't auto-remove errors - let them stay visible
+        // User can clear them manually with Clear Chat button
+
+        // Reset generation state when error occurs
+        this.isGenerating = false;
+        this.sendButton.disabled = false;
+        this.updateStatus('connected', 'Connected');
     }
 
     /**
@@ -379,5 +412,101 @@ export class ChatInterface {
             this.statusIndicator.classList.add('connected');
         }
         this.statusText.textContent = text;
+    }
+
+    /**
+     * Export all data as JSON
+     */
+    exportData() {
+        const exportData = {
+            metadata: {
+                timestamp: new Date().toISOString(),
+                version: "1.0",
+                description: "Attention Heatmap Export - Full conversation with attention tracking"
+            },
+            settings: {
+                generation: this.getGenerationSettings(),
+                attention: this.getAttentionSettings(),
+                system_prompt: document.getElementById('systemPrompt').value.trim()
+            },
+            conversation: {
+                messages: this.messages,
+                token_count: this.heatmap.tokens.length
+            },
+            tokens: this.heatmap.tokens,
+            // NOTE: generation_steps excluded - they contain full context at each step
+            // causing exponential size growth. Use tokens array for analysis.
+            statistics: this.calculateStatistics()
+        };
+
+        // Create a blob and download
+        const blob = new Blob([JSON.stringify(exportData, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `attention_data_${new Date().toISOString().replace(/[:.]/g, '-')}.json`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+
+        console.log('Exported data:', exportData);
+        console.log(`File size: ~${(blob.size / 1024).toFixed(1)} KB`);
+    }
+
+    /**
+     * Calculate statistics for export
+     */
+    calculateStatistics() {
+        const tokens = this.heatmap.tokens;
+        if (tokens.length === 0) {
+            return null;
+        }
+
+        const scores = tokens.map(t => t.attention_score);
+        const sorted = [...scores].sort((a, b) => a - b);
+
+        return {
+            total_tokens: tokens.length,
+            attention_stats: {
+                min: Math.min(...scores),
+                max: Math.max(...scores),
+                mean: scores.reduce((a, b) => a + b, 0) / scores.length,
+                median: sorted[Math.floor(sorted.length / 2)],
+                p25: sorted[Math.floor(sorted.length * 0.25)],
+                p75: sorted[Math.floor(sorted.length * 0.75)],
+                p95: sorted[Math.floor(sorted.length * 0.95)]
+            },
+            turn_distribution: this.getTurnDistribution(tokens),
+            sentence_count: new Set(tokens.map(t => `${t.turn_id}-${t.sentence_id}`)).size
+        };
+    }
+
+    /**
+     * Get token distribution across turns
+     */
+    getTurnDistribution(tokens) {
+        const distribution = {};
+        for (const token of tokens) {
+            const turnId = token.turn_id || 0;
+            if (!distribution[turnId]) {
+                distribution[turnId] = {
+                    count: 0,
+                    role: token.message_role || 'unknown',
+                    avg_attention: 0,
+                    max_attention: 0
+                };
+            }
+            distribution[turnId].count++;
+            distribution[turnId].avg_attention += token.attention_score;
+            distribution[turnId].max_attention = Math.max(distribution[turnId].max_attention, token.attention_score);
+        }
+
+        // Calculate averages
+        for (const turnId in distribution) {
+            distribution[turnId].avg_attention /= distribution[turnId].count;
+        }
+
+        return distribution;
     }
 }

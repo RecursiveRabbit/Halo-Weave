@@ -2,6 +2,8 @@ from fastapi import APIRouter, WebSocket, WebSocketDisconnect, HTTPException
 from fastapi.responses import JSONResponse
 import json
 import logging
+import os
+import signal
 
 from models.config import (
     GenerationRequest,
@@ -205,3 +207,25 @@ async def reset_tracker():
     if text_generator.attention_tracker is not None:
         text_generator.attention_tracker.reset()
     return {"status": "success", "message": "Attention tracker reset"}
+
+
+@router.post("/restart")
+async def restart_server():
+    """
+    Restart the backend server to free CUDA memory and reload models.
+
+    This is useful when switching models to avoid CUDA OOM errors from stacking models.
+    """
+    logger.info("Restart requested - shutting down server...")
+
+    # Send response first
+    import asyncio
+    response = {"status": "success", "message": "Server restarting..."}
+
+    # Schedule shutdown after returning response
+    async def delayed_shutdown():
+        await asyncio.sleep(0.5)
+        os.kill(os.getpid(), signal.SIGTERM)
+
+    asyncio.create_task(delayed_shutdown())
+    return response

@@ -105,6 +105,15 @@ export class HeatmapVisualizer {
                 sentenceDiv.className = 'attention-sentence';
                 sentenceDiv.setAttribute('data-sentence', sentenceId);
 
+                // Calculate peak brightness for this sentence (MAX attention)
+                const maxAttention = Math.max(...sentenceTokens.map(t => t.attention_score));
+                const avgAttention = sentenceTokens.reduce((sum, t) => sum + t.attention_score, 0) / sentenceTokens.length;
+
+                // Add tooltip data (using data-tooltip for CSS ::before display)
+                const tooltipText = `Sentence ${sentenceId} • Peak: ${maxAttention.toFixed(3)} • Avg: ${avgAttention.toFixed(3)} • ${sentenceTokens.length} tokens`;
+                sentenceDiv.setAttribute('data-tooltip', tooltipText);
+                sentenceDiv.setAttribute('data-max-attention', maxAttention.toFixed(3));
+
                 // Add all tokens in this sentence
                 for (const token of sentenceTokens) {
                     const tokenElement = this.createTokenElement(token);

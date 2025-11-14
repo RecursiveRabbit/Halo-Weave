@@ -17,11 +17,10 @@ if [ ! -d "backend/venv" ]; then
     echo ""
 fi
 
-# Start backend in background
-echo "Starting backend server..."
+# Start backend with supervisor (auto-restarts on model changes)
+echo "Starting backend server with auto-restart..."
 cd backend
-source venv/bin/activate
-python main.py &
+./run_supervised.sh &
 BACKEND_PID=$!
 cd ..
 

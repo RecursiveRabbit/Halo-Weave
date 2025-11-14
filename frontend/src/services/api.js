@@ -255,6 +255,32 @@ class APIService {
             throw error;
         }
     }
+
+    /**
+     * Restart backend server (to free CUDA memory when switching models)
+     */
+    async restartServer() {
+        try {
+            const response = await fetch(`${this.httpUrl}/restart`, {
+                method: 'POST'
+            });
+
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+
+            const data = await response.json();
+
+            // Disconnect WebSocket since server is restarting
+            this.disconnect();
+
+            return data;
+
+        } catch (error) {
+            console.error('Restart server failed:', error);
+            throw error;
+        }
+    }
 }
 
 // Export singleton instance
