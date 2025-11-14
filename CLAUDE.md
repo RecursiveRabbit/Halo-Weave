@@ -550,8 +550,26 @@ With distance weighting working, we can now implement:
 5. **Min-max normalization** - Hides absolute accumulation values (by design for visual clarity)
 6. **Context length limited** - Without pruning, limited to ~500-700 tokens before OOM
 
+## Configuration Management (IMPORTANT)
+
+**Status**: ✅ FIXED - 2025-11-14
+
+**Critical File**: `backend/models/config.py`
+
+This file contains all Pydantic configuration models and is **now properly tracked in git** (as of commit b44ba9e).
+
+**History**: Previously, `backend/models/` was entirely gitignored (intended for model cache files). This caused `config.py` to be untracked, leading to catastrophic failures when the file was deleted. The `.gitignore` now has an exception: `!backend/models/config.py` to track this critical file while keeping model cache ignored.
+
+**Contains**:
+- Configuration models: `GenerationConfig`, `AttentionConfig`, `GenerationRequest`, `GenerationResponse`
+- Data models: `ChatMessage`, `TokenAttention`, `GenerationStep`
+- Enums: `DecayMode`, `AggregationMode`, `ScalingMode`, `DistanceWeightMode`
+
+**Never delete this file** - the entire backend imports from it. If you need to test changes, copy it elsewhere or use git stash.
+
 ## Future Improvements (Ideas)
 
+- Context pruning: brightness-based sentence deletion to extend effective context window
 - Optional absolute score display (raw numbers alongside colors)
 - Attention heatmap export (JSON, CSV)
 - Multiple normalization strategies (global vs local)
