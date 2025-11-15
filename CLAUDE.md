@@ -567,6 +567,126 @@ This file contains all Pydantic configuration models and is **now properly track
 
 **Never delete this file** - the entire backend imports from it. If you need to test changes, copy it elsewhere or use git stash.
 
+## Special Token Pinning (WORKING)
+
+**Status**: ✅ IMPLEMENTED - 2025-11-14
+
+**Goal**: Preserve conversation structure by keeping chat format markers at full brightness, ensuring pruning never breaks the turn structure.
+
+### What Gets Pinned
+
+**ONLY structural markers are pinned:**
+- `<|im_start|>` - Chat turn start marker
+- `<|im_end|>` - Chat turn end marker
+
+**NOT pinned (fade naturally based on attention):**
+- Role names: `user`, `Qwen`, `system`
+- Message content tokens
+
+### How It Works
+
+**Token Creation** (`backend/services/text_generator.py:164-194`):
+```python
+def _is_special_token(self, token_text: str, token_id: int) -> bool:
+    # Check against special token strings
+    if token_text in ['<|im_start|>', '<|im_end|>']:
+        return True
+    # Check tokenizer's special token IDs
+    if hasattr(self.tokenizer, 'all_special_ids'):
+        if token_id in self.tokenizer.all_special_ids:
+            return True
+    return False
+```
+
+**Attention Tracking** (`backend/services/attention_tracker.py:247-267`):
+- Pinned tokens bypass normal attention updates
+- Always set to `attention_score = 1.0`
+- Never decay, never affected by distance weighting
+- Preserved through normalization
+
+**Pruning Immunity**:
+- No special case needed in `PruningAnalyzer`
+- Pinned tokens stay at 1.0, naturally above any pruning threshold
+- Clean separation of concerns: AttentionTracker enforces pinning, PruningAnalyzer just looks at scores
+
+### Why This Matters
+
+Ensures pruned context maintains valid structure:
+```
+<|im_start|>user
+[...] <-- low-attention sentences pruned
+<|im_end|>
+<|im_start|>Qwen
+Still readable response structure
+<|im_end|>
+```
+
+Without pinning, structural markers could fade and be pruned, leaving broken conversation turns.
+
+## Qwen Role (Replacing "Assistant")
+
+**Status**: ✅ IMPLEMENTED - 2025-11-14
+
+**Philosophy**: The model generates from ANY perspective - "assistant" is just one role. We prefer to interact with the AI playing the role of "Qwen" rather than the generic "assistant" persona.
+
+### Implementation
+
+**Backend** (`backend/services/text_generator.py:95`):
+- Generation prompt: `<|im_start|>Qwen\n` instead of `<|im_start|>assistant\n`
+- Model receives "Qwen" role directly in chat template
+- All generated tokens tagged with `message_role="Qwen"`
+
+**Frontend**:
+- UI displays "Qwen" in message bubbles and turn headers
+- CSS styling: `.message.Qwen`, `.attention-turn.turn-Qwen`
+- Consistent throughout token stream and visualization
+
+**Model Compatibility**:
+- Model doesn't care about role string - `<|im_start|>Qwen\n` works exactly like `<|im_start|>assistant\n`
+- Chat template structure is what matters, not the role label
+- Model trained on "assistant" can generate perfectly as "Qwen"
+
+## Settings Persistence (localStorage)
+
+**Status**: ✅ IMPLEMENTED - 2025-11-14
+
+**Goal**: Improve testing workflow by persisting settings across page refreshes. No need to reconfigure settings for each test.
+
+### What Gets Saved
+
+**All user settings** (`frontend/src/components/chat.js:238-246`):
+- **Generation**: model name, max length, temperature, top-p
+- **Attention**: decay mode, decay rate, aggregation mode, normalize, scaling mode, scaling factor, boost multiplier
+- **Distance Weighting**: mode, min distance, scale
+- **Other**: system prompt, stream mode
+
+### How It Works
+
+**Auto-save on any change**:
+```javascript
+// Triggered on slider drag, dropdown change, checkbox toggle, text input
+input.addEventListener('input', () => this.saveSettings());
+```
+
+**Load on page initialization**:
+```javascript
+async initialize() {
+    this.loadSettings();  // Restore saved settings
+    await apiService.connect();
+    // ...
+}
+```
+
+**Storage location**: `localStorage['haloweave_settings']` (browser local storage, persists indefinitely)
+
+### Important: Normalization Default
+
+**Normalization is now OFF by default** (`frontend/public/index.html:150`):
+- Normalization makes brightness relative instead of absolute
+- Hides true attention accumulation values
+- Users should see raw scores [0-1] reflecting actual attention
+- Can be enabled if experimenting with relative visualization
+
 ## Future Improvements (Ideas)
 
 - Context pruning: brightness-based sentence deletion to extend effective context window
