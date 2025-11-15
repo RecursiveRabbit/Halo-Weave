@@ -241,6 +241,32 @@ class AttentionTracker:
         # Update cumulative attention with decay for CONTEXT tokens only (not the new token)
         context_attentions = []
         for pos in range(new_position):  # Only process context, not the new token
+            # Get token from conversation state to check if it's pinned
+            conv_token = conversation_tokens[pos]
+
+            # Pinned tokens (special tokens) always stay at brightness 1.0
+            if conv_token.pinned:
+                updated_score = 1.0
+                old_data = self.attention_history[pos]
+                old_data["score"] = 1.0
+                old_data["last_update"] = current_time
+                old_data["count"] += 1
+
+                context_attentions.append(TokenAttention(
+                    token=conv_token.token,
+                    token_id=conv_token.token_id,
+                    position=pos,
+                    attention_score=1.0,
+                    raw_attention={"step": step, "value": 0.0},
+                    turn_id=conv_token.turn_id,
+                    message_role=conv_token.message_role,
+                    sentence_id=conv_token.sentence_id,
+                    line_id=conv_token.line_id,
+                    pinned=True
+                ))
+                continue
+
+            # Regular token processing with decay
             old_data = self.attention_history[pos]
             raw_attention = float(attention_scores[pos])
             old_data["count"] += 1
@@ -263,8 +289,6 @@ class AttentionTracker:
             old_data["score"] = updated_score
             old_data["last_update"] = current_time
 
-            # Get token from conversation state and preserve all metadata
-            conv_token = conversation_tokens[pos]
             context_attentions.append(TokenAttention(
                 token=conv_token.token,
                 token_id=conv_token.token_id,
@@ -274,7 +298,8 @@ class AttentionTracker:
                 turn_id=conv_token.turn_id,
                 message_role=conv_token.message_role,
                 sentence_id=conv_token.sentence_id,
-                line_id=conv_token.line_id
+                line_id=conv_token.line_id,
+                pinned=False
             ))
 
         # Skip normalization - scores are already in [0, 1] range
@@ -291,7 +316,8 @@ class AttentionTracker:
             turn_id=token_obj.turn_id,
             message_role=token_obj.message_role,
             sentence_id=token_obj.sentence_id,
-            line_id=token_obj.line_id
+            line_id=token_obj.line_id,
+            pinned=token_obj.pinned  # Preserve pinned status
         )
 
         # Create generation step
@@ -383,6 +409,11 @@ class AttentionTracker:
         # Create new TokenAttention objects with scaled scores
         normalized = []
         for ta, scaled_score in zip(attentions, scaled_scores):
+            # Pinned tokens always stay at 1.0, skip normalization
+            if ta.pinned:
+                normalized.append(ta)
+                continue
+
             # Clamp to [0, 1]
             scaled_score = max(0.0, min(1.0, scaled_score))
             normalized.append(TokenAttention(
@@ -394,7 +425,8 @@ class AttentionTracker:
                 turn_id=ta.turn_id,
                 message_role=ta.message_role,
                 sentence_id=ta.sentence_id,
-                line_id=ta.line_id
+                line_id=ta.line_id,
+                pinned=False
             ))
 
         return normalized

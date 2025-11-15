@@ -124,7 +124,7 @@ body {
     margin-left: 2rem;
 }
 
-.message.assistant {
+.message.Qwen {
     background: var(--bg-primary);
     margin-right: 2rem;
 }
@@ -248,7 +248,7 @@ body {
     border-left-color: #22c55e;
 }
 
-.attention-turn.turn-assistant {
+.attention-turn.turn-Qwen {
     border-left-color: #6366f1;
 }
 

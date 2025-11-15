@@ -42,6 +42,12 @@ class ConversationState:
         self.current_sentence_id: int = 0
         self.current_line_id: int = 0
 
+        # Special tokens that should be pinned (never decay, never pruned)
+        # These preserve conversation structure - ONLY pin the markers, not role names
+        self.special_token_strings = {
+            '<|im_start|>', '<|im_end|>'
+        }
+
     def add_new_messages(
         self,
         all_messages: List[ChatMessage],
@@ -80,13 +86,13 @@ class ConversationState:
             self._add_message_tokens(msg)
             self.processed_messages.append(msg)
 
-        # Add generation prompt if requested (for starting assistant response)
+        # Add generation prompt if requested (for starting Qwen response)
         if add_generation_prompt and len(all_messages) > 0:
-            # Set role to assistant for generation prompt
-            self.current_message_role = "assistant"
+            # Set role to Qwen for generation prompt
+            self.current_message_role = "Qwen"
 
-            # Add the start of assistant response: <|im_start|>assistant\n
-            prompt_text = "<|im_start|>assistant\n"
+            # Add the start of Qwen response: <|im_start|>Qwen\n
+            prompt_text = "<|im_start|>Qwen\n"
             prompt_ids = self.tokenizer.encode(prompt_text, add_special_tokens=False)
 
             # Add these as temporary tokens (they get replaced by actual generation)
@@ -153,6 +159,38 @@ class ConversationState:
 
         return segments
 
+    def _is_special_token(self, token_text: str, token_id: int) -> bool:
+        """
+        Check if a token should be pinned at brightness 1.0.
+
+        Special tokens preserve conversation structure and should never decay or be pruned.
+        These include chat format markers (<|im_start|>, <|im_end|>) and role names.
+
+        Args:
+            token_text: Decoded token text
+            token_id: Token ID from tokenizer
+
+        Returns:
+            True if token should be pinned
+        """
+        # Check if token contains any special strings
+        for special in self.special_token_strings:
+            if special in token_text:
+                return True
+
+        # Check against tokenizer's special token IDs
+        if hasattr(self.tokenizer, 'all_special_ids'):
+            if token_id in self.tokenizer.all_special_ids:
+                return True
+
+        # Check specific Qwen special tokens
+        if hasattr(self.tokenizer, 'im_start_id') and token_id == self.tokenizer.im_start_id:
+            return True
+        if hasattr(self.tokenizer, 'im_end_id') and token_id == self.tokenizer.im_end_id:
+            return True
+
+        return False
+
     def _add_message_tokens(self, message: ChatMessage):
         """Tokenize a single message and add to token list"""
         # Update current role for this message
@@ -180,6 +218,10 @@ class ConversationState:
             token_text = ''.join(char for char in token_text if ord(char) >= 32 or char in '\n\t')
 
             position = len(self.tokens)
+
+            # Check if this is a special token that should be pinned
+            is_pinned = self._is_special_token(token_text, token_id)
+
             token_obj = TokenAttention(
                 token=token_text,
                 token_id=token_id,
@@ -188,7 +230,8 @@ class ConversationState:
                 turn_id=self.current_turn_id,
                 message_role=self.current_message_role,
                 sentence_id=self.current_sentence_id,
-                line_id=self.current_line_id
+                line_id=self.current_line_id,
+                pinned=is_pinned  # Pin special tokens
             )
             self.tokens.append(token_obj)
 
@@ -205,15 +248,19 @@ class ConversationState:
         """Add a newly generated token to the conversation"""
         position = len(self.tokens)
 
+        # Check if this is a special token that should be pinned
+        is_pinned = self._is_special_token(token_text, token_id)
+
         token_obj = TokenAttention(
             token=token_text,
             token_id=token_id,
             position=position,
             attention_score=1.0,  # FAIL BRIGHT
             turn_id=self.current_turn_id,
-            message_role="assistant",  # Generated tokens are always assistant
+            message_role="Qwen",  # Generated tokens are always Qwen
             sentence_id=self.current_sentence_id,
-            line_id=self.current_line_id
+            line_id=self.current_line_id,
+            pinned=is_pinned  # Pin special tokens
         )
         self.tokens.append(token_obj)
 
@@ -229,17 +276,17 @@ class ConversationState:
 
     def mark_assistant_response_complete(self, generated_text: str):
         """
-        Mark the assistant response as processed to avoid re-tokenization.
+        Mark the Qwen response as processed to avoid re-tokenization.
 
         Call this after generation completes with the full generated text.
-        This prevents the frontend's assistant message from being re-tokenized.
+        This prevents the frontend's Qwen message from being re-tokenized.
 
         Args:
-            generated_text: The complete generated assistant response
+            generated_text: The complete generated Qwen response
         """
-        assistant_message = ChatMessage(role="assistant", content=generated_text)
-        self.processed_messages.append(assistant_message)
-        logger.info(f"Marked assistant response as processed ({len(generated_text)} chars)")
+        qwen_message = ChatMessage(role="Qwen", content=generated_text)
+        self.processed_messages.append(qwen_message)
+        logger.info(f"Marked Qwen response as processed ({len(generated_text)} chars)")
 
     def get_input_ids(self) -> torch.Tensor:
         """Rebuild input_ids from token list"""
@@ -365,7 +412,7 @@ class TextGenerator:
         The new architecture maintains a token dictionary instead of formatting text.
 
         Args:
-            messages: List of chat messages (user/assistant exchanges)
+            messages: List of chat messages (user/Qwen exchanges)
             system_prompt: Optional system prompt to prepend
         """
         # Convert to format expected by apply_chat_template
@@ -375,8 +422,12 @@ class TextGenerator:
         if system_prompt:
             chat_messages.append({"role": "system", "content": system_prompt})
 
-        # Add user/assistant messages
-        chat_messages.extend([{"role": msg.role, "content": msg.content} for msg in messages])
+        # Add user/Qwen messages
+        # Note: Convert "Qwen" role to "assistant" for model compatibility
+        chat_messages.extend([
+            {"role": "assistant" if msg.role == "Qwen" else msg.role, "content": msg.content}
+            for msg in messages
+        ])
 
         # Try to use the tokenizer's chat template
         if hasattr(self.tokenizer, 'apply_chat_template') and self.tokenizer.chat_template:
@@ -398,9 +449,9 @@ class TextGenerator:
         for msg in messages:
             if msg.role == "user":
                 formatted += f"User: {msg.content}\n"
-            elif msg.role == "assistant":
-                formatted += f"Assistant: {msg.content}\n"
-        formatted += "Assistant:"
+            elif msg.role == "Qwen":
+                formatted += f"Qwen: {msg.content}\n"
+        formatted += "Qwen:"
         return formatted
 
     def generate_streaming(

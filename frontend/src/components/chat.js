@@ -36,6 +36,9 @@ export class ChatInterface {
     async initialize() {
         console.log('Initializing chat interface...');
 
+        // Load saved settings from localStorage
+        this.loadSettings();
+
         try {
             // Connect to WebSocket
             await apiService.connect();
@@ -132,7 +135,21 @@ export class ChatInterface {
             input.addEventListener('input', (e) => {
                 const value = parseFloat(e.target.value);
                 valueDisplay.textContent = decimals > 0 ? value.toFixed(decimals) : value;
+                this.saveSettings();
             });
+        });
+
+        // Save settings for all other inputs (selects, checkboxes, text inputs)
+        const settingInputs = [
+            'modelName', 'decayMode', 'decayRate', 'aggregationMode', 'normalize',
+            'scalingMode', 'distanceWeightMode', 'systemPrompt', 'streamMode'
+        ];
+        settingInputs.forEach(id => {
+            const input = document.getElementById(id);
+            if (input) {
+                const eventType = input.type === 'checkbox' ? 'change' : 'input';
+                input.addEventListener(eventType, () => this.saveSettings());
+            }
         });
 
         // Model change - restart backend to avoid CUDA OOM
@@ -230,6 +247,71 @@ export class ChatInterface {
     }
 
     /**
+     * Save settings to localStorage
+     */
+    saveSettings() {
+        const settings = {
+            generation: this.getGenerationSettings(),
+            attention: this.getAttentionSettings(),
+            system_prompt: document.getElementById('systemPrompt').value,
+            stream: document.getElementById('streamMode').checked
+        };
+        localStorage.setItem('haloweave_settings', JSON.stringify(settings));
+        console.log('Settings saved to localStorage');
+    }
+
+    /**
+     * Load settings from localStorage
+     */
+    loadSettings() {
+        try {
+            const saved = localStorage.getItem('haloweave_settings');
+            if (!saved) return;
+
+            const settings = JSON.parse(saved);
+            console.log('Loading saved settings:', settings);
+
+            // Generation settings
+            if (settings.generation) {
+                if (settings.generation.model_name) document.getElementById('modelName').value = settings.generation.model_name;
+                if (settings.generation.max_length) document.getElementById('maxLength').value = settings.generation.max_length;
+                if (settings.generation.temperature) document.getElementById('temperature').value = settings.generation.temperature;
+                if (settings.generation.top_p) document.getElementById('topP').value = settings.generation.top_p;
+            }
+
+            // Attention settings
+            if (settings.attention) {
+                if (settings.attention.decay_mode) document.getElementById('decayMode').value = settings.attention.decay_mode;
+                if (settings.attention.decay_rate !== undefined) document.getElementById('decayRate').value = settings.attention.decay_rate;
+                if (settings.attention.aggregation_mode) document.getElementById('aggregationMode').value = settings.attention.aggregation_mode;
+                if (settings.attention.normalize !== undefined) document.getElementById('normalize').checked = settings.attention.normalize;
+                if (settings.attention.scaling_mode) document.getElementById('scalingMode').value = settings.attention.scaling_mode;
+                if (settings.attention.scaling_factor) document.getElementById('scalingFactor').value = settings.attention.scaling_factor;
+                if (settings.attention.boost_multiplier) document.getElementById('boostMultiplier').value = settings.attention.boost_multiplier;
+                if (settings.attention.distance_weight_mode) document.getElementById('distanceWeightMode').value = settings.attention.distance_weight_mode;
+                if (settings.attention.min_distance !== undefined) document.getElementById('minDistance').value = settings.attention.min_distance;
+                if (settings.attention.distance_scale) document.getElementById('distanceScale').value = settings.attention.distance_scale;
+            }
+
+            // Other settings
+            if (settings.system_prompt) document.getElementById('systemPrompt').value = settings.system_prompt;
+            if (settings.stream !== undefined) document.getElementById('streamMode').checked = settings.stream;
+
+            // Update value displays for range inputs
+            document.getElementById('maxLengthValue').textContent = document.getElementById('maxLength').value;
+            document.getElementById('temperatureValue').textContent = parseFloat(document.getElementById('temperature').value).toFixed(1);
+            document.getElementById('topPValue').textContent = parseFloat(document.getElementById('topP').value).toFixed(1);
+            document.getElementById('scalingFactorValue').textContent = parseFloat(document.getElementById('scalingFactor').value).toFixed(1);
+            document.getElementById('boostMultiplierValue').textContent = parseFloat(document.getElementById('boostMultiplier').value).toFixed(1);
+            document.getElementById('minDistanceValue').textContent = document.getElementById('minDistance').value;
+            document.getElementById('distanceScaleValue').textContent = parseFloat(document.getElementById('distanceScale').value).toFixed(1);
+
+        } catch (error) {
+            console.error('Failed to load settings from localStorage:', error);
+        }
+    }
+
+    /**
      * Send a message
      */
     async sendMessage() {
@@ -280,8 +362,8 @@ export class ChatInterface {
                     systemPrompt
                 );
 
-                // Add assistant message
-                this.addMessage('assistant', response.message.content);
+                // Add Qwen message
+                this.addMessage('Qwen', response.message.content);
 
                 // Display all tokens
                 this.heatmap.updateTokens(response.tokens);
@@ -325,7 +407,7 @@ export class ChatInterface {
         const tokens = this.heatmap.tokens;
         if (tokens.length > 0) {
             const content = tokens.map(t => t.token).join('');
-            this.addMessage('assistant', content);
+            this.addMessage('Qwen', content);
         }
 
         this.isGenerating = false;
@@ -352,8 +434,8 @@ export class ChatInterface {
 
         const roleEl = document.createElement('div');
         roleEl.className = 'message-role';
-        // Display model name for assistant role, capitalize others
-        if (role === 'assistant') {
+        // Display model name for Qwen role, capitalize others
+        if (role === 'Qwen') {
             const modelName = this.settings.generation?.model_name || 'Qwen';
             // Extract just the model name (e.g., "Qwen2.5-7B-Instruct" -> "Qwen")
             roleEl.textContent = modelName.split(/[\/\-\.]/)[0];

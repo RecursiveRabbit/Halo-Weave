@@ -67,7 +67,7 @@ class AttentionConfig(BaseModel):
 
 class ChatMessage(BaseModel):
     """A chat message"""
-    role: str = Field(description="Role: 'user' or 'assistant'")
+    role: str = Field(description="Role: 'user', 'Qwen', or 'system'")
     content: str = Field(description="Message content")
 
 
@@ -93,9 +93,12 @@ class TokenAttention(BaseModel):
 
     # Grouping metadata for visualization and pruning
     turn_id: int = Field(default=0, description="Which conversation turn (0, 1, 2...)")
-    message_role: str = Field(default="user", description="Message role: system/user/assistant")
+    message_role: str = Field(default="user", description="Message role: system/user/Qwen")
     sentence_id: int = Field(default=0, description="Sentence number within this message")
     line_id: int = Field(default=0, description="Line number within this message")
+
+    # Special token handling
+    pinned: bool = Field(default=False, description="If True, this token's brightness is pinned at 1.0 (never decays, never pruned)")
 
 
 class GenerationStep(BaseModel):

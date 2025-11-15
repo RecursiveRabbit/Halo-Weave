@@ -44,7 +44,7 @@ async def generate_text(request: GenerationRequest):
         )
 
         # Create response message
-        response_message = ChatMessage(role="assistant", content=generated_text)
+        response_message = ChatMessage(role="Qwen", content=generated_text)
 
         # Get final token attentions
         final_tokens = steps[-1].context_attentions if steps else []
