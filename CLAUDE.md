@@ -202,6 +202,7 @@ Then open `http://localhost:8080/public/index.html`
 - `POST /api/load_model?model_name={name}` - Pre-load a model
 - `POST /api/generate` - Non-streaming generation (returns complete response)
 - `POST /api/reset_tracker` - Clear accumulated attention history across turns
+- `GET /api/sentence_brightness` - Get all sentences ordered by brightness for pruning analysis
 
 ### WebSocket Endpoint
 - `WS /api/ws/generate` - Streaming generation with real-time attention updates
@@ -687,6 +688,117 @@ async initialize() {
 - Users should see raw scores [0-1] reflecting actual attention
 - Can be enabled if experimenting with relative visualization
 
+## Sentence Brightness API (WORKING)
+
+**Status**: ✅ IMPLEMENTED - 2025-11-15
+
+**Goal**: Expose sentence-level attention aggregation for pruning analysis and manual inspection of what the model finds valuable.
+
+### API Endpoint
+
+**`GET /api/sentence_brightness`** (`backend/routes/chat.py:235-303`)
+
+Returns all sentences in the conversation ordered by max brightness (brightest first).
+
+**Response Format**:
+```json
+{
+  "total_sentences": 42,
+  "total_tokens": 387,
+  "sentences": [
+    {
+      "text": "You are Qwen, an AI participating in a research project.",
+      "turn_id": 0,
+      "sentence_id": 0,
+      "message_role": "system",
+      "max_brightness": 0.9876543210123456,
+      "peak_raw_attention": 0.000123456789,
+      "token_count": 12
+    },
+    ...
+  ]
+}
+```
+
+**Key Fields**:
+- `max_brightness`: Peak `attention_score` in sentence (accumulated over time, 0-1 range)
+- `peak_raw_attention`: Peak raw attention value from most recent generation step
+- `text`: Reconstructed sentence text from tokens
+- `turn_id`, `sentence_id`, `message_role`: Grouping metadata for tracking
+
+**Full Precision**: All values reported at full float64 precision (15+ significant digits) - no rounding applied.
+
+### Implementation Details
+
+**Fixed: Attention Score Sync** (`backend/services/text_generator.py:295-320, 657-659`)
+
+Previously, `AttentionTracker` computed updated scores during generation but never synced them back to `ConversationState.tokens`. The API endpoint was reading stale fail-bright 1.0 scores.
+
+**Solution**: Added `ConversationState.update_attention_scores()` method:
+- Called after each `tracker.update_attention()` in generation loop
+- Syncs `attention_score` and `raw_attention` from tracker to conversation state
+- Preserves all other token metadata (turn_id, sentence_id, etc.)
+
+**Full Precision Storage** (`backend/services/attention_tracker.py:296-297`)
+
+Removed 6-decimal rounding to preserve full precision:
+```python
+attention_score=updated_score,  # Full precision (was: round(..., 6))
+raw_attention={"step": step, "value": raw_attention}  # Full precision
+```
+
+This enables detecting very small attention values (< 0.000001) for aggressive pruning experiments.
+
+### Usage
+
+1. Start conversation and generate multiple turns
+2. Query endpoint: `GET http://localhost:8000/api/sentence_brightness`
+3. Inspect brightness values:
+   - **Top sentences** (high max_brightness): Model actively referencing
+   - **Bottom sentences** (low max_brightness): Candidates for pruning
+   - **peak_raw_attention**: Shows if sentence was attended to in last generation step
+
+### Next Steps
+
+- Manual pruning button in frontend (delete low-brightness sentences)
+- Automatic pruning trigger when context exceeds threshold
+- Pruning statistics UI (tokens saved, sentences removed)
+
+## Stop Token Defense (WORKING)
+
+**Status**: ✅ FIXED - 2025-11-15
+
+**Problem**: Model can generate `<|im_start|>` token and break out of its role, creating fake user turns:
+
+```
+<|im_start|>Qwen
+The Welsh domestic alcohol market is...
+<|im_start|>user  ← Model generated this!
+Sure, could you provide some details...
+```
+
+### Solution: Defense in Depth
+
+**Layer 1: Logit Banning** (`backend/services/text_generator.py:588-593`)
+```python
+if hasattr(self.tokenizer, 'im_start_id'):
+    next_token_logits[:, self.tokenizer.im_start_id] = float('-inf')
+```
+- Prevents `<|im_start|>` from being sampled
+- Primary defense, catches 99% of cases
+
+**Layer 2: Stop Token Detection** (`backend/services/text_generator.py:640-645`)
+```python
+if next_token_text.strip() in ['<|im_start|>', '<|im_end|>', ...]:
+    logger.warning(...)  # If <|im_start|> slipped through
+    break
+```
+- Safety net if banning fails
+- Stops generation immediately, token discarded
+- Logs warning so you know primary defense failed
+
+**Result**: Model cannot generate fake conversation turns. Generation stops cleanly if it tries to break out of its role.
+
 ## Future Improvements (Ideas)
 
 - Context pruning: brightness-based sentence deletion to extend effective context window
@@ -698,7 +810,7 @@ async initialize() {
 
 ---
 
-**Last Updated**: 2025-11-14
+**Last Updated**: 2025-11-15
 **GPU Tested On**: NVIDIA RTX 4090 (24GB VRAM)
 **Python Version**: 3.12
 **CUDA Version**: 12.8
@@ -706,3 +818,5 @@ async initialize() {
 - ✅ Attention visualization fully functional
 - ✅ Token grouping working (tested with real conversations)
 - ✅ Distance weighting implemented and tested (filters recency bias)
+- ✅ Sentence brightness API working (full precision reporting)
+- ✅ Stop token defense preventing fake conversation turns

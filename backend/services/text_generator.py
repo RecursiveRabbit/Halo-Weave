@@ -292,6 +292,33 @@ class ConversationState:
         """Rebuild input_ids from token list"""
         return torch.tensor([[t.token_id for t in self.tokens]])
 
+    def update_attention_scores(self, updated_tokens: List[TokenAttention]):
+        """
+        Update attention scores in our token list from the attention tracker.
+
+        The AttentionTracker computes updated scores during generation, but we need
+        to sync them back to ConversationState for API queries.
+
+        Args:
+            updated_tokens: List of tokens with updated attention scores from tracker
+        """
+        for updated_token in updated_tokens:
+            pos = updated_token.position
+            if pos < len(self.tokens):
+                # Update only the attention score and raw_attention, preserve everything else
+                self.tokens[pos] = TokenAttention(
+                    token=self.tokens[pos].token,
+                    token_id=self.tokens[pos].token_id,
+                    position=self.tokens[pos].position,
+                    attention_score=updated_token.attention_score,  # UPDATED
+                    raw_attention=updated_token.raw_attention,  # UPDATED
+                    turn_id=self.tokens[pos].turn_id,
+                    message_role=self.tokens[pos].message_role,
+                    sentence_id=self.tokens[pos].sentence_id,
+                    line_id=self.tokens[pos].line_id,
+                    pinned=self.tokens[pos].pinned
+                )
+
     def reset(self):
         """Clear all conversation state"""
         self.tokens = []
@@ -609,8 +636,12 @@ class TextGenerator:
             logger.info(f"Generated token {step}: id={next_token_id}, text={repr(next_token_text)}")
 
             # Check for other common stop tokens (like <|im_end|> for Qwen)
-            if next_token_text.strip() in ['<|im_end|>', '<|endoftext|>', '</s>', '<|end|>']:
+            # Also stop on <|im_start|> to prevent model from generating fake user turns
+            if next_token_text.strip() in ['<|im_start|>', '<|im_end|>', '<|endoftext|>', '</s>', '<|end|>']:
                 logger.info(f"Hit stop token '{next_token_text}', stopping generation")
+                # If <|im_start|> slipped through, it means the banning didn't work
+                if '<|im_start|>' in next_token_text:
+                    logger.warning(f"Model generated <|im_start|> token (id={next_token_id}) despite banning attempt")
                 break
 
             # Add generated token to conversation state
@@ -626,6 +657,10 @@ class TextGenerator:
                 step=step,
                 conversation_tokens=self.conversation_state.tokens
             )
+
+            # Sync updated attention scores back to ConversationState
+            # This ensures API endpoints reading conversation_state.tokens get current scores
+            self.conversation_state.update_attention_scores(generation_step.context_attentions)
 
             yield generation_step
 

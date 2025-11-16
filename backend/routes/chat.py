@@ -13,6 +13,7 @@ from models.config import (
     ChatMessage
 )
 from services.text_generator import TextGenerator
+from services.pruning_analyzer import PruningAnalyzer
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
@@ -229,3 +230,74 @@ async def restart_server():
 
     asyncio.create_task(delayed_shutdown())
     return response
+
+
+@router.get("/sentence_brightness")
+async def get_sentence_brightness():
+    """
+    Get all sentences ordered by max brightness (attention score).
+
+    Returns for each sentence:
+    - text: reconstructed sentence text
+    - turn_id: conversation turn number
+    - sentence_id: sentence number within turn
+    - message_role: role that generated this sentence
+    - max_brightness: peak attention_score in sentence (current)
+    - peak_raw_attention: peak raw attention value from most recent updates
+    - token_count: number of tokens in sentence
+
+    Sorted by max_brightness descending (brightest first).
+    """
+    try:
+        # Check if we have a conversation state
+        if text_generator.conversation_state is None:
+            return JSONResponse(
+                status_code=400,
+                content={"error": "No conversation state available. Generate some text first."}
+            )
+
+        tokens = text_generator.conversation_state.tokens
+
+        if not tokens:
+            return JSONResponse(
+                status_code=400,
+                content={"error": "No tokens in conversation state"}
+            )
+
+        # Use PruningAnalyzer to aggregate by sentence
+        analyzer = PruningAnalyzer()
+        sentences = analyzer.aggregate_by_sentence(tokens)
+
+        # Build result list with required fields
+        result = []
+        for (turn_id, sentence_id, message_role), data in sentences.items():
+            # Get peak raw attention from tokens in this sentence
+            peak_raw = max(
+                token.raw_attention.get("value", 0.0) if isinstance(token.raw_attention, dict) else 0.0
+                for token in data["tokens"]
+            )
+
+            result.append({
+                "text": data["text"],
+                "turn_id": turn_id,
+                "sentence_id": sentence_id,
+                "message_role": message_role,
+                "max_brightness": data["max_attention"],  # Full precision
+                "peak_raw_attention": peak_raw,  # Full precision
+                "token_count": data["token_count"]
+            })
+
+        # Sort by max_brightness descending (brightest first)
+        result.sort(key=lambda x: x["max_brightness"], reverse=True)
+
+        logger.info(f"Returning brightness data for {len(result)} sentences")
+
+        return {
+            "total_sentences": len(result),
+            "total_tokens": len(tokens),
+            "sentences": result
+        }
+
+    except Exception as e:
+        logger.error(f"Error generating sentence brightness report: {e}", exc_info=True)
+        raise HTTPException(status_code=500, detail=str(e))

@@ -293,8 +293,8 @@ class AttentionTracker:
                 token=conv_token.token,
                 token_id=conv_token.token_id,
                 position=pos,
-                attention_score=round(updated_score, 6),  # Round to 6 decimals for storage efficiency
-                raw_attention={"step": step, "value": round(raw_attention, 6)},  # Store raw attention from this step
+                attention_score=updated_score,  # Full precision
+                raw_attention={"step": step, "value": raw_attention},  # Full precision
                 turn_id=conv_token.turn_id,
                 message_role=conv_token.message_role,
                 sentence_id=conv_token.sentence_id,
