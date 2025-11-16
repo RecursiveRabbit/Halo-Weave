@@ -2,11 +2,25 @@
 
 This file provides guidance to Claude Code when working with the Attention Heatmap project.
 
+## Project Status: Reference Implementation
+
+**⚠️ THIS IS A REFERENCE/MODEL PROJECT**
+
+This is the **V1 proof of concept** using PyTorch for inference. It successfully demonstrates attention-based context pruning and serves as the reference implementation for the architecture.
+
+**Active development has moved to**: [Halo Weave V2](https://github.com/RecursiveRabbit/halo_weave) - Pure frontend edition using KoboldCPP
+
+**This repository is preserved as**:
+- Working proof of concept for attention extraction with PyTorch
+- Reference for attention tracking algorithms and token dictionary architecture
+- Testing ground for new attention visualization techniques
+- Educational resource for understanding the full pipeline
+
 ## Project Overview
 
-**Attention Heatmap** ("Halo Weave") is an experimental tool for visualizing transformer attention patterns in real-time during text generation. The goal is to track which tokens in conversation history receive attention across multiple turns, helping understand what information language models find valuable.
+**Attention Heatmap** is an experimental tool for visualizing transformer attention patterns in real-time during text generation. The goal is to track which tokens in conversation history receive attention across multiple turns, helping understand what information language models find valuable.
 
-**Repository**: https://github.com/RecursiveRabbit/Halo-Weave
+**Repository**: https://github.com/RecursiveRabbit/attention_heatmap
 
 **Critical Design Philosophy**: This is an experimental research tool for testing attention visualization theories. Avoid "clever" math or hidden transformations - expose all parameters as user-configurable settings so the user can experiment and learn.
 
