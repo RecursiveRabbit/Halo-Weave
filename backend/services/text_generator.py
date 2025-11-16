@@ -289,8 +289,9 @@ class ConversationState:
         logger.info(f"Marked Qwen response as processed ({len(generated_text)} chars)")
 
     def get_input_ids(self) -> torch.Tensor:
-        """Rebuild input_ids from token list"""
-        return torch.tensor([[t.token_id for t in self.tokens]])
+        """Rebuild input_ids from token list (excluding deleted tokens)"""
+        active_tokens = [t for t in self.tokens if not t.deleted]
+        return torch.tensor([[t.token_id for t in active_tokens]])
 
     def update_attention_scores(self, updated_tokens: List[TokenAttention]):
         """
@@ -316,8 +317,40 @@ class ConversationState:
                     message_role=self.tokens[pos].message_role,
                     sentence_id=self.tokens[pos].sentence_id,
                     line_id=self.tokens[pos].line_id,
-                    pinned=self.tokens[pos].pinned
+                    pinned=self.tokens[pos].pinned,
+                    deleted=self.tokens[pos].deleted  # Preserve soft-delete flag
                 )
+
+    def prune_sentence(self, turn_id: int, sentence_id: int, message_role: str) -> int:
+        """
+        Soft-delete all tokens in a sentence by marking them as deleted.
+
+        Deleted tokens remain in the list (preserving position numbering) but are
+        filtered out during context reconstruction and attention tracking.
+
+        Args:
+            turn_id: Turn number
+            sentence_id: Sentence number within that turn
+            message_role: Message role (user/Qwen/system)
+
+        Returns:
+            Number of tokens deleted
+        """
+        count = 0
+        for token in self.tokens:
+            if (token.turn_id == turn_id and
+                token.sentence_id == sentence_id and
+                token.message_role == message_role and
+                not token.deleted):  # Don't double-count already deleted
+                token.deleted = True
+                count += 1
+
+        logger.info(f"Pruned sentence (turn={turn_id}, sent={sentence_id}, role={message_role}): {count} tokens")
+        return count
+
+    def get_active_token_count(self) -> int:
+        """Count non-deleted tokens"""
+        return sum(1 for t in self.tokens if not t.deleted)
 
     def reset(self):
         """Clear all conversation state"""

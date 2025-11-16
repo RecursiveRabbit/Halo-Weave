@@ -81,6 +81,10 @@ class GenerationRequest(BaseModel):
         default="You are Qwen, an AI participating in a research project.",
         description="System prompt that sets the AI's behavior and personality"
     )
+    max_context_tokens: Optional[int] = Field(
+        default=None,
+        description="Maximum context tokens before pruning (None = no limit)"
+    )
 
 
 class TokenAttention(BaseModel):
@@ -99,6 +103,7 @@ class TokenAttention(BaseModel):
 
     # Special token handling
     pinned: bool = Field(default=False, description="If True, this token's brightness is pinned at 1.0 (never decays, never pruned)")
+    deleted: bool = Field(default=False, description="Soft-delete flag - token is excluded from context but preserved in history")
 
 
 class GenerationStep(BaseModel):

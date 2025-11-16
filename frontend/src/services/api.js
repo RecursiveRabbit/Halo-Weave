@@ -122,6 +122,13 @@ class APIService {
                     }
                     break;
 
+                case 'pruning':
+                    console.log('Pruning event:', message);
+                    if (this.onPruning) {
+                        this.onPruning(message);
+                    }
+                    break;
+
                 case 'error':
                     console.error('Server error:', message.error);
                     if (this.onError) {
@@ -141,7 +148,7 @@ class APIService {
     /**
      * Send generation request via WebSocket
      */
-    async generateStreaming(messages, generationConfig, attentionConfig, systemPrompt = null) {
+    async generateStreaming(messages, generationConfig, attentionConfig, systemPrompt = null, maxContextTokens = null) {
         if (!this.connected) {
             await this.connect();
         }
@@ -151,7 +158,8 @@ class APIService {
             generation_config: generationConfig,
             attention_config: attentionConfig,
             stream: true,
-            system_prompt: systemPrompt
+            system_prompt: systemPrompt,
+            max_context_tokens: maxContextTokens
         };
 
         console.log('Sending generation request:', request);
@@ -161,13 +169,14 @@ class APIService {
     /**
      * Send generation request via HTTP (non-streaming)
      */
-    async generateComplete(messages, generationConfig, attentionConfig, systemPrompt = null) {
+    async generateComplete(messages, generationConfig, attentionConfig, systemPrompt = null, maxContextTokens = null) {
         const request = {
             messages: messages,
             generation_config: generationConfig,
             attention_config: attentionConfig,
             stream: false,
-            system_prompt: systemPrompt
+            system_prompt: systemPrompt,
+            max_context_tokens: maxContextTokens
         };
 
         try {

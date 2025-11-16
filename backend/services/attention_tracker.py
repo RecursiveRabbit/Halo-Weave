@@ -238,16 +238,17 @@ class AttentionTracker:
             logger.info(f"[Step {step}] DISTANCE WEIGHTING - mode: {self.config.distance_weight_mode}, min_dist: {self.config.min_distance}, scale: {self.config.distance_scale}")
         logger.info(f"[Step {step}] Raw attention - min: {attention_scores.min():.6f}, max: {attention_scores.max():.6f}, mean: {attention_scores.mean():.6f}")
 
+        # Filter to active (non-deleted) context tokens only
+        # The attention tensor corresponds to these active tokens only
+        active_context_tokens = [t for t in conversation_tokens if not t.deleted and t.position < new_position]
+
         # Update cumulative attention with decay for CONTEXT tokens only (not the new token)
         context_attentions = []
-        for pos in range(new_position):  # Only process context, not the new token
-            # Get token from conversation state to check if it's pinned
-            conv_token = conversation_tokens[pos]
-
+        for tensor_idx, conv_token in enumerate(active_context_tokens):
             # Pinned tokens (special tokens) always stay at brightness 1.0
             if conv_token.pinned:
                 updated_score = 1.0
-                old_data = self.attention_history[pos]
+                old_data = self.attention_history[conv_token.position]
                 old_data["score"] = 1.0
                 old_data["last_update"] = current_time
                 old_data["count"] += 1
@@ -255,24 +256,25 @@ class AttentionTracker:
                 context_attentions.append(TokenAttention(
                     token=conv_token.token,
                     token_id=conv_token.token_id,
-                    position=pos,
+                    position=conv_token.position,
                     attention_score=1.0,
                     raw_attention={"step": step, "value": 0.0},
                     turn_id=conv_token.turn_id,
                     message_role=conv_token.message_role,
                     sentence_id=conv_token.sentence_id,
                     line_id=conv_token.line_id,
-                    pinned=True
+                    pinned=True,
+                    deleted=False
                 ))
                 continue
 
             # Regular token processing with decay
-            old_data = self.attention_history[pos]
-            raw_attention = float(attention_scores[pos])
+            old_data = self.attention_history[conv_token.position]
+            raw_attention = float(attention_scores[tensor_idx])  # Use tensor index
             old_data["count"] += 1
 
             # Calculate distance from generation head
-            distance = new_position - pos
+            distance = new_position - conv_token.position
 
             # Apply distance weighting - filter out local attention, amplify backward references
             weighted_attention = self._calculate_distance_weight(raw_attention, distance)
@@ -283,8 +285,8 @@ class AttentionTracker:
             updated_score = max(0.0, min(1.0, updated_score))
 
             # Debug: log interesting cases
-            if step < 10 and (pos == new_position - 1 or distance > 50):
-                logger.info(f"[Step {step}] TOKEN[{pos}]: dist={distance}, raw={raw_attention:.6f}, weighted={weighted_attention:.6f}, old={old_data['score']:.4f}, new={updated_score:.4f}")
+            if step < 10 and (conv_token.position == new_position - 1 or distance > 50):
+                logger.info(f"[Step {step}] TOKEN[{conv_token.position}]: dist={distance}, raw={raw_attention:.6f}, weighted={weighted_attention:.6f}, old={old_data['score']:.4f}, new={updated_score:.4f}")
 
             old_data["score"] = updated_score
             old_data["last_update"] = current_time
@@ -292,14 +294,15 @@ class AttentionTracker:
             context_attentions.append(TokenAttention(
                 token=conv_token.token,
                 token_id=conv_token.token_id,
-                position=pos,
+                position=conv_token.position,
                 attention_score=updated_score,  # Full precision
                 raw_attention={"step": step, "value": raw_attention},  # Full precision
                 turn_id=conv_token.turn_id,
                 message_role=conv_token.message_role,
                 sentence_id=conv_token.sentence_id,
                 line_id=conv_token.line_id,
-                pinned=False
+                pinned=False,
+                deleted=False
             ))
 
         # Skip normalization - scores are already in [0, 1] range
@@ -317,7 +320,8 @@ class AttentionTracker:
             message_role=token_obj.message_role,
             sentence_id=token_obj.sentence_id,
             line_id=token_obj.line_id,
-            pinned=token_obj.pinned  # Preserve pinned status
+            pinned=token_obj.pinned,  # Preserve pinned status
+            deleted=False  # New tokens are never deleted
         )
 
         # Create generation step

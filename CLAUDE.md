@@ -758,11 +758,185 @@ This enables detecting very small attention values (< 0.000001) for aggressive p
    - **Bottom sentences** (low max_brightness): Candidates for pruning
    - **peak_raw_attention**: Shows if sentence was attended to in last generation step
 
-### Next Steps
+## Brightness-Based Context Pruning (WORKING)
 
-- Manual pruning button in frontend (delete low-brightness sentences)
-- Automatic pruning trigger when context exceeds threshold
-- Pruning statistics UI (tokens saved, sentences removed)
+**Status**: ✅ IMPLEMENTED - 2025-11-15
+
+**Goal**: Extend effective context window by automatically deleting low-attention sentences when token count exceeds threshold.
+
+### The Problem
+
+Every conversation eventually grows too large for the context window. Traditional solutions suck:
+- **FIFO/Sliding Window**: Deletes oldest tokens regardless of importance. System prompt and early context often contain critical information.
+- **Summarization**: Model rewords everything, losing direct quotes and precise data. Introduces hallucinations and drift.
+
+**What we need**: Delete unimportant information while preserving important context.
+
+### The Solution: Brightness-Based Culling
+
+Harness the attention calculation the model already does on every forward pass. Average attention scores over time to give each token a "brightness" score (0.0-1.0). Delete whole sentences with uniformly low brightness.
+
+**Key principle**: Only prune sentences where ALL tokens are dim (low max brightness). A single bright token keeps the whole sentence alive.
+
+### Architecture: Soft-Delete
+
+**Core design decision**: Don't actually remove tokens from the list. Mark them `deleted=True` and filter them out.
+
+```python
+# backend/models/config.py
+class TokenAttention:
+    token: str
+    token_id: int
+    position: int              # Birth position, never changes
+    attention_score: float     # Accumulated brightness (0.0-1.0)
+    deleted: bool = False      # Soft-delete flag
+    # ... other metadata
+```
+
+**Why soft-delete?**
+1. **Position stability**: Token position numbers stay unique forever (no collisions after pruning)
+2. **Perfect audit trail**: Full conversation history preserved in the list
+3. **Can undelete**: Just flip the flag back to False
+4. **Clean filtering**: `active_tokens = [t for t in tokens if not t.deleted]`
+5. **Memory cheap**: Tokens are tiny, even 100k tokens = ~10MB
+
+### Implementation
+
+**Backend pruning loop** (`backend/routes/chat.py:145-204`):
+```python
+# After generation completes, check token count
+if max_context_tokens and active_count > max_context_tokens:
+    while active_count > max_context_tokens:
+        # Find sentence with lowest max brightness
+        sentences = analyzer.aggregate_by_sentence(active_tokens)
+        dimmest = min(sentences, key=lambda s: s["max_attention"])
+
+        # Mark all tokens in that sentence as deleted
+        conversation_state.prune_sentence(turn_id, sentence_id, role)
+
+        # Send pruning event to frontend for animation
+        await websocket.send("pruning", {...})
+```
+
+**Token filtering throughout pipeline**:
+- `ConversationState.get_input_ids()`: Filters deleted tokens before sending to model
+- `AttentionTracker.update_attention()`: Only processes active tokens
+- Context reconstruction: `[t for t in tokens if not t.deleted]`
+
+**Frontend animation** (`frontend/src/components/chat.js:428-468`):
+```javascript
+handlePruning(event) {
+    const sentenceElement = findSentence(event.turn_id, event.sentence_id);
+
+    // Red flash (0.1s) → fade out (0.3s) → remove from DOM
+    sentenceElement.style.backgroundColor = '#ff4444';
+    setTimeout(() => sentenceElement.style.opacity = '0', 100);
+    setTimeout(() => sentenceElement.remove(), 400);
+}
+```
+
+### Configuration
+
+**UI Setting**: Max Context Tokens (default: 500)
+- `frontend/public/index.html:92-97` - Input field
+- `0 = no pruning`
+- Recommendation: Start at 500, increase if you hit VRAM limits
+
+**Backend**:
+- `max_context_tokens` parameter in `GenerationRequest`
+- Pruning runs after each generation completes
+- Safety limit: max 100 iterations per generation
+
+### API Endpoints
+
+**`GET /api/sentence_brightness`** - Pruning analysis
+```json
+{
+  "total_sentences": 42,
+  "total_tokens": 520,
+  "sentences": [
+    {
+      "text": "You are Qwen, an AI...",
+      "turn_id": 0,
+      "sentence_id": 0,
+      "message_role": "system",
+      "max_brightness": 0.9876,
+      "peak_raw_attention": 0.000123,
+      "token_count": 12,
+      "deleted": false,
+      "partially_deleted": false
+    }
+  ]
+}
+```
+
+**`GET /api/raw_tokens`** - Complete audit trail
+```json
+{
+  "total_tokens": 520,
+  "active_tokens": 485,
+  "deleted_tokens": 35,
+  "tokens": [
+    {"token": "Hello", "position": 0, "deleted": false, ...},
+    {"token": "faded", "position": 147, "deleted": true, ...}
+  ]
+}
+```
+
+**Export Data button**: Fetches raw token list including deleted tokens for full audit trail.
+
+### How It Works (Example)
+
+1. User sets max context to 500 tokens
+2. Generation completes with 520 active tokens
+3. Backend finds lowest brightness sentence: `"- 1 tsp salt"` (brightness 0.15)
+4. Marks all tokens in that sentence as `deleted=True` (8 tokens)
+5. Sends pruning WebSocket event to frontend
+6. Frontend: red flash → fade out → remove from DOM (0.4s total)
+7. Now at 512 tokens, loop continues
+8. Next dimmest: `"- 2 tsp vanilla extract"` (brightness 0.17)
+9. Prune it (10 tokens deleted)
+10. Now at 502 tokens, loop continues
+11. Next dimmest: `"Preheat oven to 350°F"` (brightness 0.23)
+12. Prune it (6 tokens deleted)
+13. Now at 496 tokens, **under threshold**, pruning stops
+
+**Result**: 24 tokens pruned, 496 remain. Low-value procedural content removed, important context preserved.
+
+### Verified Behavior (2025-11-15)
+
+**Test conversation**: Cookie recipe + discussion about Dexter Michigan
+
+**Pruned sentences** (low brightness):
+```
+"- 1 tsp salt" (0.370)
+"- 2 tsp vanilla extract" (0.371)
+```
+✅ Correct - ingredient list items not being actively referenced
+
+**Preserved sentences** (high brightness):
+```
+"You are Qwen, an AI participating in a research project." (0.992)
+"How can I assist you with your research..." (0.912)
+User questions about Dexter Michigan
+Keywords like "Dexter" that were referenced multiple times
+```
+✅ Correct - system prompt, conversational anchors, and actively referenced content
+
+### Known Limitations
+
+1. **VRAM still an issue**: Pruning extends the conversation, but doesn't reduce VRAM usage during generation. Still limited by model size + context length in VRAM.
+2. **No undo**: Once pruned and new tokens generated, can't restore deleted context (soft-delete preserves history, but model never sees it again)
+3. **Aggressive pruning may lose context**: If threshold too low, may prune important background information
+4. **No [...] insertion yet**: Deleted sentences just disappear. Could insert `[...]` token to mark gaps.
+
+### Future Improvements
+
+- Insert `[...]` replacement token where sentences were pruned
+- Preserve last N turns regardless of brightness (protect recent context)
+- Pruning statistics UI (tokens saved, context window extension graph)
+- Manual pruning controls (click sentence to prune it)
+- Pruning presets (aggressive/balanced/conservative)
 
 ## Stop Token Defense (WORKING)
 
@@ -801,12 +975,15 @@ if next_token_text.strip() in ['<|im_start|>', '<|im_end|>', ...]:
 
 ## Future Improvements (Ideas)
 
-- Context pruning: brightness-based sentence deletion to extend effective context window
+- Insert `[...]` replacement token where sentences were pruned
 - Optional absolute score display (raw numbers alongside colors)
-- Attention heatmap export (JSON, CSV)
 - Multiple normalization strategies (global vs local)
 - Attention pattern analysis (which tokens attended to which)
 - Historical attention tracking across sessions
+- Manual pruning UI (click sentence to delete it)
+- Undo pruning (restore deleted sentences)
+- KV cache optimization to reduce VRAM usage
+- Quantization support for larger models
 
 ---
 
@@ -820,3 +997,5 @@ if next_token_text.strip() in ['<|im_start|>', '<|im_end|>', ...]:
 - ✅ Distance weighting implemented and tested (filters recency bias)
 - ✅ Sentence brightness API working (full precision reporting)
 - ✅ Stop token defense preventing fake conversation turns
+- ✅ **Brightness-based context pruning implemented and working** (soft-delete architecture)
+- ⚠️ VRAM management still challenging (pruning extends conversation, doesn't reduce VRAM usage)

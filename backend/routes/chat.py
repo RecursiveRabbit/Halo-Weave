@@ -142,6 +142,67 @@ async def websocket_generate(websocket: WebSocket):
                         logger.error(f"Problematic message: {message if 'message' in locals() else 'N/A'}")
                         continue
 
+                # Pruning check: if max_context_tokens is set and we're over limit, prune sentences
+                if request.max_context_tokens is not None:
+                    active_token_count = text_generator.conversation_state.get_active_token_count()
+
+                    if active_token_count > request.max_context_tokens:
+                        logger.info(f"Token count ({active_token_count}) exceeds limit ({request.max_context_tokens}), starting pruning")
+
+                        # Import PruningAnalyzer
+                        from services.pruning_analyzer import PruningAnalyzer
+                        analyzer = PruningAnalyzer()
+
+                        # Prune until we're back under the limit
+                        pruning_iteration = 0
+                        while active_token_count > request.max_context_tokens and pruning_iteration < 100:  # Safety limit
+                            # Get active tokens only (exclude deleted)
+                            active_tokens = [t for t in text_generator.conversation_state.tokens if not t.deleted]
+
+                            if not active_tokens:
+                                logger.warning("No active tokens left to prune!")
+                                break
+
+                            # Aggregate by sentence and find lowest brightness
+                            sentences = analyzer.aggregate_by_sentence(active_tokens)
+
+                            if not sentences:
+                                logger.warning("No sentences found to prune!")
+                                break
+
+                            # Sort by max_attention (lowest first)
+                            sorted_sentences = sorted(sentences.items(), key=lambda x: x[1]["max_attention"])
+
+                            # Get the dimmest sentence
+                            (turn_id, sentence_id, message_role), sent_data = sorted_sentences[0]
+
+                            # Prune it
+                            tokens_deleted = text_generator.conversation_state.prune_sentence(
+                                turn_id=turn_id,
+                                sentence_id=sentence_id,
+                                message_role=message_role
+                            )
+
+                            # Send pruning event to UI
+                            await websocket.send_text(json.dumps({
+                                "type": "pruning",
+                                "turn_id": turn_id,
+                                "sentence_id": sentence_id,
+                                "message_role": message_role,
+                                "tokens_deleted": tokens_deleted,
+                                "max_brightness": sent_data["max_attention"],
+                                "sentence_text": sent_data["text"][:100]  # Preview
+                            }, ensure_ascii=True))
+
+                            # Update count
+                            active_token_count = text_generator.conversation_state.get_active_token_count()
+                            logger.info(f"Pruned sentence (turn={turn_id}, sent={sentence_id}): {tokens_deleted} tokens, now at {active_token_count} tokens")
+
+                            pruning_iteration += 1
+
+                        if pruning_iteration >= 100:
+                            logger.error("Hit pruning iteration safety limit!")
+
                 # Send completion signal
                 await websocket.send_text(json.dumps({"type": "done"}, ensure_ascii=True))
                 logger.info(f"Generation completed, sent {step_count} total steps")
@@ -277,6 +338,10 @@ async def get_sentence_brightness():
                 for token in data["tokens"]
             )
 
+            # Check if this sentence is deleted (all tokens deleted)
+            all_deleted = all(token.deleted for token in data["tokens"])
+            any_deleted = any(token.deleted for token in data["tokens"])
+
             result.append({
                 "text": data["text"],
                 "turn_id": turn_id,
@@ -284,7 +349,9 @@ async def get_sentence_brightness():
                 "message_role": message_role,
                 "max_brightness": data["max_attention"],  # Full precision
                 "peak_raw_attention": peak_raw,  # Full precision
-                "token_count": data["token_count"]
+                "token_count": data["token_count"],
+                "deleted": all_deleted,  # True if entire sentence is deleted
+                "partially_deleted": any_deleted and not all_deleted  # True if some tokens deleted
             })
 
         # Sort by max_brightness descending (brightest first)
@@ -300,4 +367,56 @@ async def get_sentence_brightness():
 
     except Exception as e:
         logger.error(f"Error generating sentence brightness report: {e}", exc_info=True)
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+@router.get("/raw_tokens")
+async def get_raw_tokens():
+    """
+    Get the raw token list including deleted tokens.
+
+    This returns the complete conversation state with all tokens,
+    including those marked as deleted. Useful for export and analysis.
+
+    Returns:
+        {
+            "total_tokens": int,
+            "active_tokens": int,
+            "deleted_tokens": int,
+            "tokens": List[TokenAttention]  # Full list with deleted flags
+        }
+    """
+    try:
+        if text_generator.conversation_state is None:
+            return JSONResponse(
+                status_code=400,
+                content={"error": "No conversation state available. Generate some text first."}
+            )
+
+        tokens = text_generator.conversation_state.tokens
+
+        if not tokens:
+            return JSONResponse(
+                status_code=400,
+                content={"error": "No tokens in conversation state"}
+            )
+
+        # Count active vs deleted
+        deleted_count = sum(1 for t in tokens if t.deleted)
+        active_count = len(tokens) - deleted_count
+
+        # Convert tokens to dict format for JSON serialization
+        token_dicts = [token.model_dump() for token in tokens]
+
+        logger.info(f"Returning raw token data: {len(tokens)} total, {active_count} active, {deleted_count} deleted")
+
+        return {
+            "total_tokens": len(tokens),
+            "active_tokens": active_count,
+            "deleted_tokens": deleted_count,
+            "tokens": token_dicts
+        }
+
+    except Exception as e:
+        logger.error(f"Error getting raw tokens: {e}", exc_info=True)
         raise HTTPException(status_code=500, detail=str(e))

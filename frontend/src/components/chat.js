@@ -209,6 +209,10 @@ export class ChatInterface {
             this.handleGenerationComplete();
         };
 
+        apiService.onPruning = (pruningEvent) => {
+            this.handlePruning(pruningEvent);
+        };
+
         apiService.onError = (error) => {
             this.showError(error);
         };
@@ -254,7 +258,8 @@ export class ChatInterface {
             generation: this.getGenerationSettings(),
             attention: this.getAttentionSettings(),
             system_prompt: document.getElementById('systemPrompt').value,
-            stream: document.getElementById('streamMode').checked
+            stream: document.getElementById('streamMode').checked,
+            max_context_tokens: parseInt(document.getElementById('maxContextTokens').value) || 500
         };
         localStorage.setItem('haloweave_settings', JSON.stringify(settings));
         console.log('Settings saved to localStorage');
@@ -296,6 +301,7 @@ export class ChatInterface {
             // Other settings
             if (settings.system_prompt) document.getElementById('systemPrompt').value = settings.system_prompt;
             if (settings.stream !== undefined) document.getElementById('streamMode').checked = settings.stream;
+            if (settings.max_context_tokens !== undefined) document.getElementById('maxContextTokens').value = settings.max_context_tokens;
 
             // Update value displays for range inputs
             document.getElementById('maxLengthValue').textContent = document.getElementById('maxLength').value;
@@ -341,8 +347,9 @@ export class ChatInterface {
         // Show replay controls
         document.getElementById('replayControls').style.display = 'block';
 
-        // Get system prompt
+        // Get system prompt and max context tokens
         const systemPrompt = document.getElementById('systemPrompt').value.trim();
+        const maxContextTokens = parseInt(document.getElementById('maxContextTokens').value) || null;
 
         try {
             if (this.settings.stream) {
@@ -351,7 +358,8 @@ export class ChatInterface {
                     this.messages,
                     this.settings.generation,
                     this.settings.attention,
-                    systemPrompt
+                    systemPrompt,
+                    maxContextTokens
                 );
             } else {
                 // Non-streaming mode
@@ -359,7 +367,8 @@ export class ChatInterface {
                     this.messages,
                     this.settings.generation,
                     this.settings.attention,
-                    systemPrompt
+                    systemPrompt,
+                    maxContextTokens
                 );
 
                 // Add Qwen message
@@ -413,6 +422,51 @@ export class ChatInterface {
         this.isGenerating = false;
         this.sendButton.disabled = false;
         this.updateStatus('connected', 'Connected');
+    }
+
+    /**
+     * Handle sentence pruning event from server
+     */
+    handlePruning(event) {
+        console.log('Pruning sentence:', event);
+
+        // Find the sentence element in the heatmap
+        const turnSelector = `.attention-turn[data-turn="${event.turn_id}"]`;
+        const sentenceSelector = `.attention-sentence[data-sentence="${event.sentence_id}"]`;
+        const turnElement = this.heatmap.container.querySelector(turnSelector);
+
+        if (!turnElement) {
+            console.warn(`Turn ${event.turn_id} not found for pruning`);
+            return;
+        }
+
+        const sentenceElement = turnElement.querySelector(sentenceSelector);
+        if (!sentenceElement) {
+            console.warn(`Sentence ${event.sentence_id} in turn ${event.turn_id} not found for pruning`);
+            return;
+        }
+
+        // Apply pruning animation: red flash → fade out → remove
+        sentenceElement.style.transition = 'background-color 0.1s ease, opacity 0.3s ease 0.1s';
+        sentenceElement.style.backgroundColor = '#ff4444';  // Red flash
+
+        // After 100ms, start fade out
+        setTimeout(() => {
+            sentenceElement.style.opacity = '0';
+        }, 100);
+
+        // After animation completes (400ms total), remove element
+        setTimeout(() => {
+            sentenceElement.remove();
+
+            // If turn is now empty, remove it too
+            const remainingSentences = turnElement.querySelectorAll('.attention-sentence');
+            if (remainingSentences.length === 0) {
+                turnElement.remove();
+            }
+        }, 400);
+
+        console.log(`Pruned: ${event.tokens_deleted} tokens (brightness: ${event.max_brightness.toFixed(3)})`);
     }
 
     /**
@@ -511,41 +565,57 @@ export class ChatInterface {
     /**
      * Export all data as JSON
      */
-    exportData() {
-        const exportData = {
-            metadata: {
-                timestamp: new Date().toISOString(),
-                version: "1.0",
-                description: "Attention Heatmap Export - Full conversation with attention tracking"
-            },
-            settings: {
-                generation: this.getGenerationSettings(),
-                attention: this.getAttentionSettings(),
-                system_prompt: document.getElementById('systemPrompt').value.trim()
-            },
-            conversation: {
-                messages: this.messages,
-                token_count: this.heatmap.tokens.length
-            },
-            tokens: this.heatmap.tokens,
-            // NOTE: generation_steps excluded - they contain full context at each step
-            // causing exponential size growth. Use tokens array for analysis.
-            statistics: this.calculateStatistics()
-        };
+    async exportData() {
+        try {
+            // Fetch raw token data from backend (includes deleted tokens)
+            const response = await fetch('http://localhost:8000/api/raw_tokens');
+            if (!response.ok) {
+                throw new Error('Failed to fetch raw token data');
+            }
+            const rawTokenData = await response.json();
 
-        // Create a blob and download
-        const blob = new Blob([JSON.stringify(exportData, null, 2)], { type: 'application/json' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `attention_data_${new Date().toISOString().replace(/[:.]/g, '-')}.json`;
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        URL.revokeObjectURL(url);
+            const exportData = {
+                metadata: {
+                    timestamp: new Date().toISOString(),
+                    version: "1.0",
+                    description: "Attention Heatmap Export - Full conversation with attention tracking (includes deleted tokens)"
+                },
+                settings: {
+                    generation: this.getGenerationSettings(),
+                    attention: this.getAttentionSettings(),
+                    system_prompt: document.getElementById('systemPrompt').value.trim(),
+                    max_context_tokens: parseInt(document.getElementById('maxContextTokens').value) || null
+                },
+                conversation: {
+                    messages: this.messages,
+                    total_tokens: rawTokenData.total_tokens,
+                    active_tokens: rawTokenData.active_tokens,
+                    deleted_tokens: rawTokenData.deleted_tokens
+                },
+                tokens: rawTokenData.tokens,  // RAW list including deleted tokens
+                // NOTE: generation_steps excluded - they contain full context at each step
+                // causing exponential size growth. Use tokens array for analysis.
+                statistics: this.calculateStatistics()
+            };
 
-        console.log('Exported data:', exportData);
-        console.log(`File size: ~${(blob.size / 1024).toFixed(1)} KB`);
+            // Create a blob and download
+            const blob = new Blob([JSON.stringify(exportData, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `attention_data_${new Date().toISOString().replace(/[:.]/g, '-')}.json`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+
+            console.log('Exported data:', exportData);
+            console.log(`File size: ~${(blob.size / 1024).toFixed(1)} KB`);
+            console.log(`Tokens: ${rawTokenData.total_tokens} total, ${rawTokenData.active_tokens} active, ${rawTokenData.deleted_tokens} deleted`);
+        } catch (error) {
+            console.error('Export failed:', error);
+            alert('Failed to export data. Check console for details.');
+        }
     }
 
     /**
